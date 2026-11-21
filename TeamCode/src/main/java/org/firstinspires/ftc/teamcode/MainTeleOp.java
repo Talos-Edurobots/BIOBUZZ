@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -14,9 +15,14 @@ import io.github.manosfps1pt.ftclogger.protocol.ChannelRole;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 @TeleOp(name = "Main TeleOp")
 public class MainTeleOp extends OpMode {
     private static final int CAPTURE_HZ = 100;
+    private final Map<LynxModule, LynxModule.BulkCachingMode> previousBulkCachingModes =
+            new LinkedHashMap<>();
     private long lastDisplayNanos;
     private Robot robot;
     private StructuredRobotDataClient client;
@@ -72,6 +78,11 @@ public class MainTeleOp extends OpMode {
 
     @Override
     public void loop() {
+        // Control, logging, and display share the next bulk response from each hub.
+        for (LynxModule hub : previousBulkCachingModes.keySet()) {
+            hub.clearBulkCache();
+        }
+
         dt = runtime.seconds() - lastTime;
         lastTime = runtime.seconds();
 
@@ -160,6 +171,11 @@ public class MainTeleOp extends OpMode {
             } finally {
                 // Flush the stop commands before discarding this run's motor callbacks.
                 NextMotor.Companion.getMotorEventLoop().clear();
+                previousBulkCachingModes.forEach((hub, mode) -> {
+                    hub.clearBulkCache();
+                    hub.setBulkCachingMode(mode);
+                });
+                previousBulkCachingModes.clear();
                 if (client != null) client.close();
             }
         }
