@@ -52,6 +52,11 @@ public class MainTeleOp extends OpMode {
         client.addChannel(SignalChannel.flag("shooter.voltageValid", "Shooter voltage valid", "shooter", ChannelRole.STATUS, CAPTURE_HZ, robot.shooter::isVoltageValid));
 
         client.start();
+
+            for (LynxModule hub : hardwareMap.getAll(LynxModule.class)) {
+                previousBulkCachingModes.put(hub, hub.getBulkCachingMode());
+                hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+            }
         } catch (RuntimeException error) {
             try { stop(); } catch (RuntimeException cleanup) { error.addSuppressed(cleanup); }
             throw error;
