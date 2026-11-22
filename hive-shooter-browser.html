@@ -1,0 +1,3441 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Hive Shooter 3d</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Hive Shooter 3d" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Hive Shooter 3d&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select option {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;div id=&quot;hive-shot-lab&quot; lang=&quot;el&quot;&gt;
+  &lt;style&gt;
+    #hive-shot-lab { color:var(--foreground); }
+    #hive-shot-lab .head { padding-right:94px; margin-bottom:14px; }
+    #hive-shot-lab .head h2 { margin-bottom:4px; }
+    #hive-shot-lab .layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(210px,0.58fr); gap:16px; align-items:start; }
+    #hive-shot-lab .controls { display:grid; gap:13px; min-width:0; }
+    #hive-shot-lab .control-head { display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap; }
+    #hive-shot-lab .scene { min-width:0; }
+    #hive-shot-lab canvas { display:block; width:100%; height:390px; touch-action:pan-y; }
+    #hive-shot-lab .hive-settings { margin-bottom:12px; }
+    #hive-shot-lab .view-row { margin-top:6px; }
+    #hive-shot-lab .legend { display:flex; gap:14px; flex-wrap:wrap; margin:8px 0; }
+    #hive-shot-lab .legend span { display:inline-flex; gap:6px; align-items:center; }
+    #hive-shot-lab .swatch { width:23px; height:3px; display:inline-block; background:var(--viz-series-1); }
+    #hive-shot-lab .swatch.ghost { background:repeating-linear-gradient(to right,var(--viz-series-2) 0 5px,transparent 5px 8px); }
+    #hive-shot-lab .swatch.other { background:repeating-linear-gradient(to right,var(--viz-series-3) 0 2px,transparent 2px 5px); }
+    #hive-shot-lab .readout { margin-top:14px; }
+    #hive-shot-lab .viz-stat-value { white-space:nowrap; }
+    #hive-shot-lab .status { margin:10px 0; min-height:24px; }
+    #hive-shot-lab details { margin-top:12px; }
+    #hive-shot-lab summary { font-weight:500; }
+    #hive-shot-lab .details-content { padding-top:12px; }
+    #hive-shot-lab .equation { margin:9px 0; overflow-wrap:anywhere; }
+    #hive-shot-lab .equation math { max-width:100%; }
+    #hive-shot-lab .formula-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 22px; }
+    #hive-shot-lab .formula-grid section { min-width:0; }
+    #hive-shot-lab .formula-grid h3 { margin-top:16px; margin-bottom:6px; }
+    #hive-shot-lab p { margin:7px 0; }
+    #hive-shot-lab .comparison { margin-top:15px; }
+    #hive-shot-lab .comparison h3 { margin-bottom:6px; }
+    #hive-shot-lab .table .current { background:var(--accent); color:var(--accent-foreground); }
+    #hive-shot-lab .source-links { display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; }
+    #hive-shot-lab .search-steps { margin:8px 0; }
+    #hive-shot-lab .search-note { margin:8px 0; }
+    #hive-shot-lab .candidate-table { margin-top:12px; }
+    #hive-shot-lab .swatch.available { background:var(--muted-foreground); opacity:.5; }
+    #hive-shot-lab .swatch.inspect { background:var(--viz-series-3); }
+    #hive-shot-lab [hidden] { display:none !important; }
+    @media(max-width:600px) {
+      #hive-shot-lab .layout { grid-template-columns:minmax(0,1fr); }
+      #hive-shot-lab .controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #hive-shot-lab .full { grid-column:1/-1; }
+      #hive-shot-lab canvas { height:310px; }
+      #hive-shot-lab .formula-grid { grid-template-columns:minmax(0,1fr); }
+    }
+    @media(max-width:380px) { #hive-shot-lab .controls { grid-template-columns:minmax(0,1fr); } #hive-shot-lab canvas { height:240px; } }
+  &lt;/style&gt;
+
+  &lt;div class=&quot;head&quot;&gt;
+    &lt;h2&gt;Πώς επιλέγει βολή το ρομπότ&lt;/h2&gt;
+    &lt;div class=&quot;text-small text-muted&quot;&gt;HIVE από το &lt;a href=&quot;https://ftc-resources.firstinspires.org/ftc/game/manual#page=69&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;FTC manual TU05 · §9.6, σ. 69–72&lt;/a&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;viz-controls hive-settings&quot;&gt;
+    &lt;label class=&quot;form-label&quot;&gt;HIVE στόχευσης&lt;select class=&quot;form-select&quot; id=&quot;hs-team&quot;&gt;&lt;option value=&quot;red&quot;&gt;RED · κόκκινο&lt;/option&gt;&lt;option value=&quot;blue&quot;&gt;BLUE · μπλε&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;div class=&quot;form-label&quot;&gt;&lt;div class=&quot;control-head&quot;&gt;&lt;label for=&quot;hs-tilt&quot;&gt;Κλίση επιλεγμένου HIVE&lt;/label&gt;&lt;output class=&quot;tabular-nums&quot; id=&quot;hs-tilt-out&quot;&gt;−30°&lt;/output&gt;&lt;/div&gt;&lt;input class=&quot;form-range&quot; type=&quot;range&quot; id=&quot;hs-tilt&quot; min=&quot;-30&quot; max=&quot;30&quot; step=&quot;1&quot; value=&quot;-30&quot;&gt;&lt;/div&gt;
+    &lt;button class=&quot;btn&quot; type=&quot;button&quot; id=&quot;hs-flip&quot;&gt;Αλλαγή πλευράς ↑&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;text-small&quot; id=&quot;hs-cell-state&quot; aria-live=&quot;polite&quot;&gt;—&lt;/div&gt;
+  &lt;div class=&quot;text-small text-muted&quot; id=&quot;hs-calibration-note&quot;&gt;RPM με ενδεικτική βαθμονόμηση, όχι μετρήσεις του δικού σου shooter.&lt;/div&gt;
+
+  &lt;div class=&quot;layout&quot;&gt;
+    &lt;div class=&quot;scene&quot;&gt;
+      &lt;canvas role=&quot;img&quot; aria-label=&quot;Τρισδιάστατη τροχιά pollen από το ρομπότ στο Hive. Σύρε οριζόντια για περιστροφή.&quot; id=&quot;hs-canvas&quot;&gt;3D τροχιά, ρομπότ, χείλος Hive και διάνυσμα εκτόξευσης. Οι αριθμητικές τιμές εμφανίζονται παρακάτω.&lt;/canvas&gt;
+      &lt;div class=&quot;viz-row view-row&quot;&gt;
+        &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-view=&quot;three&quot; aria-pressed=&quot;true&quot;&gt;3D&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-view=&quot;side&quot; aria-pressed=&quot;false&quot;&gt;Πλάγια&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-view=&quot;top&quot; aria-pressed=&quot;false&quot;&gt;Κάτοψη&lt;/button&gt;
+        &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-view=&quot;hive&quot; aria-pressed=&quot;false&quot;&gt;Εστίαση HIVE&lt;/button&gt;
+        &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; id=&quot;hs-play&quot;&gt;Πτήση&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;legend text-small&quot;&gt;
+        &lt;span&gt;&lt;i class=&quot;swatch&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;span id=&quot;hs-main-legend&quot;&gt;Τρέχουσα βολή&lt;/span&gt;&lt;/span&gt;
+        &lt;span id=&quot;hs-candidates-legend&quot; hidden&gt;&lt;i class=&quot;swatch available&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;Άλλες υποψήφιες&lt;/span&gt;
+        &lt;span id=&quot;hs-rejected-legend&quot; hidden&gt;&lt;i class=&quot;swatch ghost&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;Απορρίπτονται&lt;/span&gt;
+        &lt;span id=&quot;hs-inspect-legend&quot; hidden&gt;&lt;i class=&quot;swatch inspect&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;Εξετάζεις&lt;/span&gt;
+        &lt;span id=&quot;hs-ghost-legend&quot; hidden&gt;&lt;i class=&quot;swatch ghost&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;Χωρίς διόρθωση hood&lt;/span&gt;
+        &lt;span id=&quot;hs-other-legend&quot; hidden&gt;&lt;i class=&quot;swatch other&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;Άλλη ρίζα&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;text-small text-muted&quot;&gt;Σύρε για περιστροφή · η θ μετριέται από τον ορίζοντα.&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;controls&quot;&gt;
+      &lt;div class=&quot;full&quot;&gt;
+        &lt;div class=&quot;control-head&quot;&gt;&lt;label class=&quot;form-label&quot; for=&quot;hs-distance&quot;&gt;Οριζόντια απόσταση ως το CELL&lt;/label&gt;&lt;output class=&quot;tabular-nums&quot; id=&quot;hs-distance-out&quot;&gt;2,00 m&lt;/output&gt;&lt;/div&gt;
+        &lt;input class=&quot;form-range&quot; type=&quot;range&quot; min=&quot;0.45&quot; max=&quot;3.5&quot; step=&quot;0.01&quot; value=&quot;2&quot; id=&quot;hs-distance&quot;&gt;
+      &lt;/div&gt;
+      &lt;label class=&quot;form-label full&quot;&gt;Κανόνας επιλογής ζεύγους
+        &lt;select class=&quot;form-select&quot; id=&quot;hs-policy&quot;&gt;
+          &lt;option value=&quot;search&quot;&gt;Αναζήτηση RPM + hood&lt;/option&gt;
+          &lt;option value=&quot;entry&quot;&gt;Παράδειγμα: σταθερή γωνία εισόδου&lt;/option&gt;
+          &lt;option value=&quot;rpm&quot;&gt;Παράδειγμα: σταθερά RPM&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;div id=&quot;hs-search-controls&quot; class=&quot;full&quot;&gt;
+        &lt;div class=&quot;control-head&quot;&gt;&lt;label class=&quot;form-label&quot; for=&quot;hs-limit&quot;&gt;Όριο RPM τροχών&lt;/label&gt;&lt;output id=&quot;hs-limit-out&quot; class=&quot;tabular-nums&quot;&gt;3.400 RPM&lt;/output&gt;&lt;/div&gt;
+        &lt;input class=&quot;form-range&quot; id=&quot;hs-limit&quot; type=&quot;range&quot; min=&quot;1800&quot; max=&quot;6000&quot; step=&quot;50&quot; value=&quot;3400&quot;&gt;
+        &lt;div class=&quot;control-head&quot;&gt;&lt;label class=&quot;form-label&quot; for=&quot;hs-ready&quot;&gt;RPM πριν από την προετοιμασία&lt;/label&gt;&lt;output id=&quot;hs-ready-out&quot; class=&quot;tabular-nums&quot;&gt;2.400 RPM&lt;/output&gt;&lt;/div&gt;
+        &lt;input class=&quot;form-range&quot; id=&quot;hs-ready&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;6000&quot; step=&quot;50&quot; value=&quot;2400&quot;&gt;
+        &lt;div class=&quot;viz-row&quot;&gt;&lt;button class=&quot;btn&quot; type=&quot;button&quot; id=&quot;hs-show-winner&quot; hidden&gt;Δείξε την επιλογή του ρομπότ&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;hs-entry-control&quot; class=&quot;full&quot;&gt;
+        &lt;div class=&quot;control-head&quot;&gt;&lt;label class=&quot;form-label&quot; for=&quot;hs-beta&quot;&gt;Γωνία καθόδου β στο Hive&lt;/label&gt;&lt;output id=&quot;hs-beta-out&quot; class=&quot;tabular-nums&quot;&gt;55°&lt;/output&gt;&lt;/div&gt;
+        &lt;input class=&quot;form-range&quot; id=&quot;hs-beta&quot; type=&quot;range&quot; min=&quot;25&quot; max=&quot;65&quot; step=&quot;1&quot; value=&quot;55&quot;&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;hs-rpm-control&quot; class=&quot;full&quot; hidden&gt;
+        &lt;div class=&quot;control-head&quot;&gt;&lt;label class=&quot;form-label&quot; for=&quot;hs-rpm&quot;&gt;RPM αναφοράς τροχών&lt;/label&gt;&lt;output id=&quot;hs-rpm-out&quot; class=&quot;tabular-nums&quot;&gt;3.300 RPM&lt;/output&gt;&lt;/div&gt;
+        &lt;input class=&quot;form-range&quot; id=&quot;hs-rpm&quot; type=&quot;range&quot; min=&quot;1200&quot; max=&quot;4800&quot; step=&quot;10&quot; value=&quot;3300&quot;&gt;
+        &lt;label class=&quot;form-label&quot;&gt;Λύση θ
+          &lt;select class=&quot;form-select&quot; id=&quot;hs-branch&quot;&gt;&lt;option value=&quot;high&quot;&gt;+ Ψηλή τροχιά&lt;/option&gt;&lt;option value=&quot;low&quot;&gt;− Χαμηλή τροχιά&lt;/option&gt;&lt;/select&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;full&quot; id=&quot;hs-drop-control&quot;&gt;
+        &lt;div class=&quot;control-head&quot;&gt;&lt;label class=&quot;form-label&quot; for=&quot;hs-drop&quot;&gt;Πτώση RPM από την αναφορά&lt;/label&gt;&lt;output id=&quot;hs-drop-out&quot; class=&quot;tabular-nums&quot;&gt;0%&lt;/output&gt;&lt;/div&gt;
+        &lt;input class=&quot;form-range&quot; id=&quot;hs-drop&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;25&quot; step=&quot;1&quot; value=&quot;0&quot;&gt;
+      &lt;/div&gt;
+      &lt;label class=&quot;form-check full&quot; id=&quot;hs-comp-control&quot;&gt;&lt;input class=&quot;form-check-input&quot; id=&quot;hs-comp&quot; type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;form-check-label&quot;&gt;Διόρθωση hood με τα τρέχοντα RPM&lt;/span&gt;&lt;/label&gt;
+      &lt;label class=&quot;form-check full&quot; id=&quot;hs-other-control&quot;&gt;&lt;input class=&quot;form-check-input&quot; id=&quot;hs-other&quot; type=&quot;checkbox&quot;&gt;&lt;span class=&quot;form-check-label&quot;&gt;Εμφάνιση και της άλλης ρίζας&lt;/span&gt;&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div id=&quot;hs-search-explainer&quot;&gt;
+    &lt;div class=&quot;viz-row search-steps&quot; aria-label=&quot;Στάδια επιλογής βολής&quot;&gt;
+      &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-stage=&quot;1&quot; aria-pressed=&quot;false&quot;&gt;1 · Υποψήφιες&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-stage=&quot;2&quot; aria-pressed=&quot;false&quot;&gt;2 · Έλεγχος ορίων&lt;/button&gt;
+      &lt;button class=&quot;btn&quot; type=&quot;button&quot; data-stage=&quot;3&quot; aria-pressed=&quot;true&quot;&gt;3 · Επιλογή&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;search-note&quot; id=&quot;hs-search-explanation&quot; aria-live=&quot;polite&quot;&gt;—&lt;/div&gt;
+    &lt;div class=&quot;text-small text-muted&quot;&gt;Κάθε διαφορετικός χρόνος T παράγει άλλο ζεύγος RPM–hood και άλλη γωνία εισόδου. Ο T επιλέγεται από την αναζήτηση.&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;details&gt;
+    &lt;summary class=&quot;cursor-interaction&quot;&gt;Γεωμετρία HIVE · επίσημες διαστάσεις και απλοποιήσεις&lt;/summary&gt;
+    &lt;div class=&quot;details-content&quot;&gt;
+      &lt;p class=&quot;text-small&quot;&gt;Δύο ανεξάρτητα HIVES, RED και BLUE, με δύο CELLS το καθένα, πάνω σε κοινό πλαίσιο. Στοχεύεται αυτόματα το CELL που κοιτάζει προς τα πάνω. Οι ακραίες θέσεις του επιλογέα είναι οι δύο σταθερές θέσεις ±30°.&lt;/p&gt;
+      &lt;table class=&quot;table table-sm&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th&gt;Άνοιγμα CELL&lt;/th&gt;&lt;td&gt;50,8 cm πλάτος · 35,55 cm ύψος · πενταγωνικό&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Βάθος / εσωτερικό διάκενο CELLS&lt;/th&gt;&lt;td&gt;30,58 cm / 47,85 cm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Πλαίσιο / ύψος άξονα&lt;/th&gt;&lt;td&gt;125,65 × 98,95 cm / 111,65 cm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Απόσταση κέντρων RED–BLUE&lt;/th&gt;&lt;td&gt;64,75 cm&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;Επάνω άνοιγμα στη σταθερή θέση&lt;/th&gt;&lt;td&gt;περίπου 135,9–166,6 cm πάνω από τα TILES&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;POLLEN&lt;/th&gt;&lt;td&gt;διάμετρος περίπου 7,1 cm&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+      &lt;p class=&quot;text-small text-muted&quot;&gt;Γεωμετρική ανακατασκευή από τα σχήματα 9-7 έως 9-11, όχι εισαγωγή του επίσημου CAD. Καμπύλες ακμές, πάχη, σύνδεσμοι και dampers απλοποιούνται. Τα τέσσερα σημάδια κάτω από κάθε CELL δείχνουν το AprilTag cluster σχηματικά και δεν είναι αναγνώσιμα tags. Το Hive παραμένει στην επιλεγμένη κλίση κατά την πτήση.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+
+  &lt;div class=&quot;viz-grid readout&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
+    &lt;div class=&quot;card viz-stat&quot;&gt;&lt;div class=&quot;text-small&quot;&gt;Ταχύτητα εξόδου μπάλας&lt;/div&gt;&lt;div class=&quot;viz-stat-value tabular-nums&quot; id=&quot;hs-speed-value&quot;&gt;—&lt;/div&gt;&lt;div class=&quot;text-small tabular-nums&quot; id=&quot;hs-speed-detail&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card viz-stat&quot;&gt;&lt;div class=&quot;text-small&quot;&gt;Γωνία εκτόξευσης θ · hood&lt;/div&gt;&lt;div class=&quot;viz-stat-value tabular-nums&quot; id=&quot;hs-angle-value&quot;&gt;—&lt;/div&gt;&lt;div class=&quot;text-small tabular-nums&quot; id=&quot;hs-angle-detail&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;card viz-stat&quot;&gt;&lt;div class=&quot;text-small&quot;&gt;Περιθώριο τοιχωμάτων&lt;/div&gt;&lt;div class=&quot;viz-stat-value tabular-nums&quot; id=&quot;hs-clear-value&quot;&gt;—&lt;/div&gt;&lt;div class=&quot;text-small&quot; id=&quot;hs-clear-detail&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;hs-status&quot; class=&quot;status&quot; aria-live=&quot;polite&quot;&gt;—&lt;/div&gt;
+
+  &lt;div class=&quot;candidate-table&quot; id=&quot;hs-candidate-panel&quot;&gt;
+    &lt;h3&gt;Πάτησε μια υποψήφια για να τη δεις&lt;/h3&gt;
+    &lt;div class=&quot;text-small text-muted&quot; id=&quot;hs-candidate-count&quot;&gt;—&lt;/div&gt;
+    &lt;div class=&quot;table-responsive&quot;&gt;&lt;table class=&quot;table table-sm&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;T πτήσης&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;RPM · hood&lt;/th&gt;&lt;th&gt;Έλεγχος / επιλογή&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;hs-candidate-table&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+    &lt;div class=&quot;text-small&quot; id=&quot;hs-candidate-detail&quot; aria-live=&quot;polite&quot;&gt;—&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;comparison&quot;&gt;
+    &lt;h3&gt;Άλλη απόσταση, άλλο ζεύγος αναφοράς&lt;/h3&gt;
+    &lt;div class=&quot;text-small text-muted&quot; id=&quot;hs-table-label&quot;&gt;Ίδια γωνία εισόδου · πριν από την πτώση RPM.&lt;/div&gt;
+    &lt;div class=&quot;table-responsive&quot;&gt;
+      &lt;table class=&quot;table table-sm&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Απόσταση&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;v₀ / RPM&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;θ hood&lt;/th&gt;&lt;th&gt;Έλεγχος&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;hs-table&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;details&gt;
+    &lt;summary class=&quot;cursor-interaction&quot;&gt;Βολή εν κινήσει &amp; παράμετροι μοντέλου&lt;/summary&gt;
+    &lt;div class=&quot;details-content&quot;&gt;
+      &lt;div class=&quot;viz-controls&quot;&gt;
+        &lt;div class=&quot;form-label&quot;&gt;&lt;div class=&quot;control-head&quot;&gt;&lt;label for=&quot;hs-motion&quot;&gt;Πλευρική ταχύτητα ρομπότ uᵧ&lt;/label&gt;&lt;output class=&quot;tabular-nums&quot; id=&quot;hs-motion-out&quot;&gt;0,00 m/s&lt;/output&gt;&lt;/div&gt;&lt;input class=&quot;form-range&quot; id=&quot;hs-motion&quot; type=&quot;range&quot; min=&quot;-1.5&quot; max=&quot;1.5&quot; step=&quot;0.05&quot; value=&quot;0&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;form-label&quot;&gt;&lt;div class=&quot;control-head&quot;&gt;&lt;label for=&quot;hs-gravity&quot;&gt;gₑ · προσεγγιστικό μοντέλο&lt;/label&gt;&lt;output class=&quot;tabular-nums&quot; id=&quot;hs-gravity-out&quot;&gt;9,81 m/s²&lt;/output&gt;&lt;/div&gt;&lt;input class=&quot;form-range&quot; id=&quot;hs-gravity&quot; type=&quot;range&quot; min=&quot;7&quot; max=&quot;13&quot; step=&quot;0.01&quot; value=&quot;9.81&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;form-label&quot;&gt;&lt;div class=&quot;control-head&quot;&gt;&lt;label for=&quot;hs-kappa&quot;&gt;Συντελεστής εξόδου κ&lt;/label&gt;&lt;output class=&quot;tabular-nums&quot; id=&quot;hs-kappa-out&quot;&gt;0,80&lt;/output&gt;&lt;/div&gt;&lt;input class=&quot;form-range&quot; id=&quot;hs-kappa&quot; type=&quot;range&quot; min=&quot;0.5&quot; max=&quot;1&quot; step=&quot;0.01&quot; value=&quot;0.8&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;form-label&quot;&gt;&lt;div class=&quot;control-head&quot;&gt;&lt;label for=&quot;hs-max&quot;&gt;Μέγιστη γωνία εκτόξευσης&lt;/label&gt;&lt;output class=&quot;tabular-nums&quot; id=&quot;hs-max-out&quot;&gt;75°&lt;/output&gt;&lt;/div&gt;&lt;input class=&quot;form-range&quot; id=&quot;hs-max&quot; type=&quot;range&quot; min=&quot;55&quot; max=&quot;85&quot; step=&quot;1&quot; value=&quot;75&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;form-label&quot;&gt;&lt;div class=&quot;control-head&quot;&gt;&lt;label for=&quot;hs-margin&quot;&gt;Επιπλέον καθαρό περιθώριο&lt;/label&gt;&lt;output class=&quot;tabular-nums&quot; id=&quot;hs-margin-out&quot;&gt;3 cm&lt;/output&gt;&lt;/div&gt;&lt;input class=&quot;form-range&quot; id=&quot;hs-margin&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;12&quot; step=&quot;0.5&quot; value=&quot;3&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;form-label&quot;&gt;&lt;div class=&quot;control-head&quot;&gt;&lt;label for=&quot;hs-entry-lo&quot;&gt;Ελάχιστη κάθοδος εισόδου&lt;/label&gt;&lt;output class=&quot;tabular-nums&quot; id=&quot;hs-entry-lo-out&quot;&gt;5°&lt;/output&gt;&lt;/div&gt;&lt;input class=&quot;form-range&quot; id=&quot;hs-entry-lo&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;40&quot; step=&quot;1&quot; value=&quot;5&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;form-label&quot;&gt;&lt;div class=&quot;control-head&quot;&gt;&lt;label for=&quot;hs-entry-hi&quot;&gt;Μέγιστη κάθοδος εισόδου&lt;/label&gt;&lt;output class=&quot;tabular-nums&quot; id=&quot;hs-entry-hi-out&quot;&gt;75°&lt;/output&gt;&lt;/div&gt;&lt;input class=&quot;form-range&quot; id=&quot;hs-entry-hi&quot; type=&quot;range&quot; min=&quot;45&quot; max=&quot;85&quot; step=&quot;1&quot; value=&quot;75&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;label class=&quot;form-check&quot;&gt;&lt;input class=&quot;form-check-input&quot; id=&quot;hs-lead&quot; type=&quot;checkbox&quot; checked&gt;&lt;span class=&quot;form-check-label&quot;&gt;Αντιστάθμιση κίνησης με τον πυργίσκο&lt;/span&gt;&lt;/label&gt;
+      &lt;p class=&quot;text-small&quot; id=&quot;hs-motion-detail&quot;&gt;—&lt;/p&gt;
+      &lt;p class=&quot;text-small text-muted&quot;&gt;POLLEN: r ≈ 0,0355 m από το manual §9.8. Ενδεικτικές παράμετροι ρομπότ: ύψος εξόδου 0,55 m, ακτίνα τροχού 0,024 m, περιθώριο 0,015 m, όριο 6.000 RPM, ελάχιστη θ = 20°. Το H του στόχου υπολογίζεται από τη γεωμετρία και την κλίση του CELL.&lt;/p&gt;
+      &lt;p class=&quot;text-small text-muted&quot;&gt;Στην αναζήτηση τα RPM είναι ενδεικτική μετατροπή με R = 0,024 m και κ = 0,80, όχι βαθμονόμηση του δικού σου shooter. Χρόνος προετοιμασίας: max(|ΔRPM|/3.000, |Δθ|/180°, |Δψ|/360°), με αρχικό hood 55° και πυργίσκο 0°. Οι ρυθμοί είναι παραδοχές του παραδείγματος. Ελαχιστοποιείται προετοιμασία + πτήση, αφού περάσουν οι έλεγχοι. Θεωρείται ότι τα RPM έχουν σταθεροποιηθεί πριν από τη βολή· η πτώση RPM εξετάζεται στις άλλες δύο λειτουργίες.&lt;/p&gt;
+      &lt;p class=&quot;text-small text-muted&quot;&gt;Το επιτρεπτό εύρος καθόδου είναι παράμετρος του παραδείγματος και χρειάζεται δοκιμές συγκράτησης με το πραγματικό CELL. Δεν είναι προδιαγραφή του manual και δεν εγγυάται αποφυγή bounce-out.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+
+  &lt;details&gt;
+    &lt;summary class=&quot;cursor-interaction&quot;&gt;Οι τύποι που συνδέουν απόσταση, shooter και hood&lt;/summary&gt;
+    &lt;div class=&quot;formula-grid&quot;&gt;
+      &lt;section&gt;
+        &lt;h3&gt;Αναζήτηση: πολλοί χρόνοι → πολλά ζεύγη&lt;/h3&gt;
+        &lt;div class=&quot;equation&quot;&gt;vₓ(T) = d/T&lt;br&gt;vz(T) = h/T + gₑT/2&lt;br&gt;v₀(T) = √(vₓ² + vz²)&lt;br&gt;θ(T) = atan2(vz, vₓ)&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;Για ακίνητο ρομπότ και στόχο, στο συγκεκριμένο μοντέλο επιτάχυνσης. Η αναζήτηση δοκιμάζει διαφορετικούς T και αφήνει τη γωνία εισόδου να προκύψει. Κρατά τις εφικτές βολές και επιλέγει την ταχύτερη σύμφωνα με την ενδεικτική κατάσταση των μηχανισμών. Η διακριτή αναζήτηση δεν αποτελεί απόδειξη παγκόσμιου βέλτιστου ούτε μοντέλο συγκράτησης της μπάλας μετά την είσοδο.&lt;/p&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3&gt;1 · Η τροχιά&lt;/h3&gt;
+        &lt;p class=&quot;text-small&quot;&gt;d: οριζόντια απόσταση ως το σημείο στόχευσης μέσα στο πενταγωνικό άνοιγμα. h = H − Hₛ: διαφορά ύψους. θ: γωνία εξόδου ως προς τον ορίζοντα. v₀: ταχύτητα μπάλας, όχι ταχύτητα μοτέρ.&lt;/p&gt;
+        &lt;div class=&quot;equation&quot;&gt;x(t) = v₀ cos(θ) t&lt;br&gt;z(t) = Hₛ + v₀ sin(θ) t − ½gₑt²&lt;/div&gt;
+        &lt;div class=&quot;equation&quot;&gt;h = d tan(θ) − gₑd² / [2v₀² cos²(θ)]&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;Μία εξίσωση, δύο άγνωστοι. Για να πάρεις ένα συγκεκριμένο ζεύγος (v₀, θ), επιλέγεις επιπλέον κανόνα.&lt;/p&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3&gt;2 · Αυτόματο ζεύγος με κάθοδο −β&lt;/h3&gt;
+        &lt;p class=&quot;text-small&quot;&gt;Η λειτουργία «σταθερή γωνία εισόδου» κρατά την ίδια γωνία καθόδου στον στόχο. Είναι εναλλακτικό παράδειγμα για σύγκριση με την αναζήτηση.&lt;/p&gt;
+        &lt;div class=&quot;equation&quot;&gt;tan(θ) = 2h/d + tan(β)&lt;/div&gt;
+        &lt;div class=&quot;equation&quot;&gt;vₓ² = gₑd² / [2(h + d tanβ)]&lt;br&gt;v₀ = vₓ √[1 + tan²(θ)]&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;Οι τύποι εδώ αφορούν ακίνητο ρομπότ και σταθερό gₑ. Δεν επιβάλλουν γραμμικό ή εκθετικό RPM(d). Άλλος κανόνας επιλογής δίνει άλλη συνάρτηση.&lt;/p&gt;
+        &lt;p class=&quot;text-small&quot;&gt;Εναλλακτικά, για μετρημένα ζεύγη απόστασης–RPM (dᵢ, nᵢ), χρησιμοποίησε παρεμβολή και μετά λύσε ως προς θ:&lt;/p&gt;
+        &lt;div class=&quot;equation&quot;&gt;λ = (d − dᵢ)/(dᵢ₊₁ − dᵢ)&lt;br&gt;nref(d) = (1 − λ)nᵢ + λnᵢ₊₁&lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3&gt;3 · Γνωστή ταχύτητα → δύο γωνίες&lt;/h3&gt;
+        &lt;div class=&quot;equation&quot;&gt;A = gₑd²/(2v₀²), &amp;nbsp; q = tanθ&lt;br&gt;Aq² − dq + (A + h) = 0&lt;br&gt;Δ = d² − 4A(A + h)&lt;/div&gt;
+        &lt;div class=&quot;equation&quot;&gt;&lt;math aria-label=&quot;θήτα συν πλην ίσον αντίστροφη εφαπτομένη του d συν πλην ρίζα δέλτα διά δύο A&quot;&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mo&gt;±&lt;/mo&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;arctan&lt;/mi&gt;&lt;mo&gt;(&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mo&gt;±&lt;/mo&gt;&lt;msqrt&gt;&lt;mi&gt;Δ&lt;/mi&gt;&lt;/msqrt&gt;&lt;/mrow&gt;&lt;mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mo&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/math&gt;&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;Δ &amp;gt; 0: δύο λύσεις. Δ = 0: μία. Δ &amp;lt; 0: καμία με αυτή την ταχύτητα. Όταν πέφτει το v₀, η θ₊ μειώνεται, η θ₋ αυξάνεται, μέχρι να συναντηθούν. Και οι δύο πρέπει να περάσουν έλεγχο γεωμετρίας και μηχανικών ορίων.&lt;/p&gt;
+        &lt;div class=&quot;equation&quot;&gt;vₘᵢₙ = √[gₑ(h + √(d² + h²))]&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;Το vₘᵢₙ αγνοεί το χείλος και τα όρια του hood. Δεν αποτελεί από μόνο του επιτρεπτή βολή.&lt;/p&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3&gt;4 · RPM → ταχύτητα εξόδου&lt;/h3&gt;
+        &lt;div class=&quot;equation&quot;&gt;v₀ ≈ κ · 2πR · n / 60&lt;br&gt;n ≈ 60v₀ / (κ · 2πR)&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;n: RPM τροχού. Για δύο rollers, χρησιμοποίησε βαθμονομημένο μοντέλο v₀ = f(n₁,n₂). Εδώ n είναι η κοινή ισοδύναμη αναφορά των τροχών. Ο κ χρειάζεται μέτρηση· δεν είναι ο συντελεστής kV του feedforward.&lt;/p&gt;
+        &lt;div class=&quot;equation&quot;&gt;θ = fₕₒₒd(s) &amp;nbsp; → &amp;nbsp; s = fₕₒₒd⁻¹(θ)&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;s: εντολή servo. Η γωνία εκτόξευσης και η μηχανική γωνία του hood συνδέονται με βαθμονόμηση. Η φορά κίνησης του servo δεν προκύπτει από τον τύπο της τροχιάς.&lt;/p&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3&gt;5 · Κεκλιμένο άνοιγμα &amp; τοιχώματα&lt;/h3&gt;
+        &lt;div class=&quot;equation&quot;&gt;n⃗ · [p⃗(tεισόδου) − P⃗ανοίγματος] = 0&lt;br&gt;n⃗ · v⃗εισόδου &amp;lt; 0&lt;br&gt;απόσταση από ακμές / τοιχώματα ≥ r + ε&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;n⃗: εξωτερική κάθετος του ανοίγματος. Ελέγχεται ότι η μπάλα πλησιάζει από έξω, διασχίζει το πενταγωνικό άνοιγμα και δεν συναντά τοιχώματα ή πλαίσιο μέχρι την είσοδο. Ένα μόνο ύψος «χείλους» δεν περιγράφει το πραγματικό κεκλιμένο CELL.&lt;/p&gt;
+        &lt;div class=&quot;equation&quot;&gt;Μη εφικτή θέση p ⇔&lt;br&gt;δεν υπάρχει επιτρεπτό (v₀, θ, ψ) με καθαρή τροχιά.&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;Αποτυχία της επιλεγμένης βολής δεν αποδεικνύει ότι αποτυγχάνουν όλοι οι συνδυασμοί. Η σχεδόν κατακόρυφη είσοδος δεν αποκλείεται από μόνη της· κρίνεται μαζί με ολόκληρη την τροχιά και τα τοιχώματα.&lt;/p&gt;
+      &lt;/section&gt;
+      &lt;section&gt;
+        &lt;h3&gt;6 · Κίνηση ρομπότ &amp; χρόνος πτήσης&lt;/h3&gt;
+        &lt;div class=&quot;equation&quot;&gt;v⃗κόσμου = v⃗εξόδου/ρομπότ + u⃗ρομπότ&lt;/div&gt;
+        &lt;div class=&quot;equation&quot;&gt;v⃗εξόδου/ρομπότ =&lt;br&gt;(ΔX/t − uₓ, ΔY/t − uᵧ, h/t + ½gₑt)&lt;/div&gt;
+        &lt;p class=&quot;text-small&quot;&gt;Ο πυργίσκος στοχεύει με ψ = atan2(vᵧ, vₓ). Το hood δίνει θ = atan2(vz, √(vₓ² + vᵧ²)). Η πλάγια ταχύτητα αντισταθμίζεται προς την αντίθετη πλευρά.&lt;/p&gt;
+        &lt;p class=&quot;text-small&quot;&gt;Στο πείραμα η κίνηση είναι μόνο πλευρική, σταθερή, και το Hive ακίνητο κατά την πτήση. Οι οριζόντιες συνιστώσες εκφράζονται ως προς την πλευρά στόχευσης. Σε πραγματικό ρομπότ χρειάζεται και η ταχύτητα του σημείου εξόδου λόγω περιστροφής, καθώς και πρόβλεψη για καθυστέρηση τροφοδοσίας.&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+
+  &lt;details&gt;
+    &lt;summary class=&quot;cursor-interaction&quot;&gt;PID + feedforward, spin και διευκρινίσεις της συζήτησης&lt;/summary&gt;
+    &lt;div class=&quot;details-content&quot;&gt;
+      &lt;h3&gt;Ο shooter ανακτά τα RPM · το hood προσαρμόζει την επόμενη βολή&lt;/h3&gt;
+      &lt;div class=&quot;equation&quot;&gt;e = ωref − ωmeas&lt;br&gt;V = kS sgn(ωref) + kV ωref + kA αref&lt;br&gt;+ kP e + kI ∫e dt + kD de/dt&lt;br&gt;εντολή = clip(V / Vμπαταρίας, −1, 1)&lt;/div&gt;
+      &lt;p class=&quot;text-small&quot;&gt;Οι συντελεστές και οι μονάδες πρέπει να συμφωνούν, π.χ. rad/s και volt. Το feedforward προβλέπει την απαιτούμενη τάση· το PID διορθώνει το υπόλοιπο σφάλμα. Η πτώση RPM εδώ είναι ελεγχόμενη διαταραχή, όχι προσομοίωση συγκεκριμένου μοτέρ ή συντονισμού PID.&lt;/p&gt;
+      &lt;p class=&quot;text-small&quot;&gt;Τροφοδότησε μπάλα όταν τα RPM, ο πυργίσκος και το πραγματικό hood έχουν σταθεροποιηθεί και η τροχιά είναι εφικτή. Η γρήγορη πράξη στον επεξεργαστή δεν εξαφανίζει την καθυστέρηση του servo. Διόρθωση μετά την έξοδο της μπάλας δεν αλλάζει εκείνη τη βολή.&lt;/p&gt;
+      &lt;h3&gt;Το gₑ είναι τοπική προσέγγιση, όχι πλήρες μοντέλο Magnus&lt;/h3&gt;
+      &lt;div class=&quot;equation&quot;&gt;m a⃗ = m g⃗ + F⃗drag + F⃗Magnus&lt;br&gt;|Fdrag| = ½ρ CD S |v⃗rel|²&lt;br&gt;|FMagnus| = ½ρ CL S |v⃗rel|²&lt;/div&gt;
+      &lt;p class=&quot;text-small&quot;&gt;Η αντίσταση δρα αντίθετα από τη σχετική ταχύτητα αέρα και το lift κάθετα σε αυτή. Οι συντελεστές εξαρτώνται από τη μπάλα, την ταχύτητα και το spin. Το backspin μπορεί να αυξήσει την άντωση και το topspin να αυξήσει την κάθοδο. Δεν προκύπτει εγγύηση αποφυγής bounce-out. Η αντικατάσταση του g με σταθερό gₑ ισχύει μόνο ως βαθμονομημένη προσέγγιση σε περιορισμένο εύρος.&lt;/p&gt;
+      &lt;p class=&quot;text-small&quot;&gt;Το μοντέλο αγνοεί drag και χρησιμοποιεί ομοιόμορφη κατακόρυφη επιτάχυνση. Μέτρησε v₀, spin, πραγματική γωνία εξόδου και σφάλμα στον στόχο. Μια μικρή εμπειρική διόρθωση πάνω στο μοντέλο είναι χρήσιμη· οι τρεις παράμετροι της προηγούμενης συζήτησης δεν εγγυώνται ακρίβεια παντού.&lt;/p&gt;
+      &lt;h3&gt;Vision και Hive που γέρνει&lt;/h3&gt;
+      &lt;p class=&quot;text-small&quot;&gt;Χώρισε την εκτίμηση θέσης ρομπότ από την εκτίμηση του κινούμενου στόχου. Ένα tag πάνω σε Hive που κινείται δεν είναι σταθερή άγκυρα του γηπέδου. Έλεγξε τις πλήρεις μετατροπές κάμερας–ρομπότ–tag και τους πραγματικούς χρόνους λήψης. Μόνο ένα όριο pitch δεν εγγυάται σωστή relocalization. Οι αριθμοί για latency, ακρίβεια ομάδων και idle RPM στο παλιό κείμενο δεν θεωρούνται επαληθευμένες προδιαγραφές εδώ.&lt;/p&gt;
+      &lt;div class=&quot;source-links text-small&quot;&gt;&lt;a href=&quot;https://ftc-resources.firstinspires.org/ftc/game/manual#page=69&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;FTC TU05 · HIVE &amp; CELL&lt;/a&gt;&lt;a href=&quot;https://openstax.org/books/college-physics-2e/pages/3-4-projectile-motion&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;OpenStax · κίνηση βλήματος&lt;/a&gt;&lt;a href=&quot;https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/forces-on-a-baseball/&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;NASA · βάρος, drag, lift&lt;/a&gt;&lt;a href=&quot;https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/feedforward.html&quot; target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;WPILib · feedforward&lt;/a&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+
+  &lt;script&gt;
+  (() =&gt; {
+    const root = document.getElementById(&#x27;hive-shot-lab&#x27;);
+    const el = id =&gt; root.querySelector(&#x27;#hs-&#x27; + id);
+    const canvas = el(&#x27;canvas&#x27;), ctx = canvas.getContext(&#x27;2d&#x27;);
+    const RAD = Math.PI / 180, HS = .55, R = .024, RB = .0355, EPS = .015;
+    const DIM = {pivot:1.1165,frameWidth:1.2565,frameDepth:.9895,hiveSpacing:.6475,gap:.4785,depth:.3058,width:.508,tall:.3555,shoulder:.1935};
+    // Derive the mouth&#x27;s local bottom from the manual&#x27;s 1.359 m lower edge at 30 degrees.
+    DIM.front=DIM.gap/2+DIM.depth;
+    DIM.bottom=(1.359-DIM.pivot-DIM.front*.5)/Math.cos(30*RAD);
+    const defaults = {d:1.72,policy:&#x27;search&#x27;,beta:46,rpm:3300,branch:&#x27;high&#x27;,drop:0,comp:true,other:false,motion:0,height:1.5,gravity:9.81,kappa:.8,max:75,lead:true,team:&#x27;red&#x27;,redTilt:-30,blueTilt:30,limit:3400,ready:2400,margin:3,stage:3,inspectT:-1,entryLo:5,entryHi:75};
+    const state = {...defaults};
+    const bindings = {d:&#x27;distance&#x27;,policy:&#x27;policy&#x27;,beta:&#x27;beta&#x27;,rpm:&#x27;rpm&#x27;,branch:&#x27;branch&#x27;,drop:&#x27;drop&#x27;,comp:&#x27;comp&#x27;,other:&#x27;other&#x27;,motion:&#x27;motion&#x27;,gravity:&#x27;gravity&#x27;,kappa:&#x27;kappa&#x27;,max:&#x27;max&#x27;,lead:&#x27;lead&#x27;,team:&#x27;team&#x27;,limit:&#x27;limit&#x27;,ready:&#x27;ready&#x27;,margin:&#x27;margin&#x27;,entryLo:&#x27;entry-lo&#x27;,entryHi:&#x27;entry-hi&#x27;};
+    let view=&#x27;three&#x27;, yaw=-.85, pitch=.27, width=1, height=390, scene=null, phase=null, anim=0, dragging=null;
+    let geometryCache=null,geometryKey=&#x27;&#x27;;
+    const plannerCache=new Map();
+    let palette = {};
+    const n = (x, digits=2) =&gt; Number.isFinite(x) ? x.toLocaleString(&#x27;el-GR&#x27;,{minimumFractionDigits:digits,maximumFractionDigits:digits}) : &#x27;—&#x27;;
+    const rpmOf = v =&gt; 60 * v / (state.kappa * 2 * Math.PI * R);
+    const speedOf = rpm =&gt; state.kappa * 2 * Math.PI * R * rpm / 60;
+    function colors() {
+      const probe = document.createElement(&#x27;span&#x27;); root.append(probe);
+      for (const [key,token] of Object.entries({fg:&#x27;--foreground&#x27;,muted:&#x27;--muted-foreground&#x27;,bg:&#x27;--background&#x27;,card:&#x27;--card&#x27;,border:&#x27;--border&#x27;,one:&#x27;--viz-series-1&#x27;,two:&#x27;--viz-series-2&#x27;,three:&#x27;--viz-series-3&#x27;,red:&#x27;--red&#x27;,blue:&#x27;--blue&#x27;,pollen:&#x27;--yellow&#x27;})) {
+        probe.style.color=&#x27;var(&#x27;+token+&#x27;)&#x27;; palette[key]=getComputedStyle(probe).color;
+      }
+      probe.remove();
+    }
+    function restore(saved) {
+      const candidate = saved?.modelContent?.parameters || saved?.parameters;
+      if (candidate &amp;&amp; typeof candidate === &#x27;object&#x27;) {
+        for(const key of Object.keys(defaults)) {
+          const value = candidate[key];
+          if (typeof value === typeof defaults[key] &amp;&amp; (typeof value !== &#x27;number&#x27; || Number.isFinite(value))) state[key]=value;
+        }
+      }
+      if(![&#x27;search&#x27;,&#x27;entry&#x27;,&#x27;rpm&#x27;].includes(state.policy)) state.policy=&#x27;search&#x27;;
+      if((saved?.modelContent?.plannerVersion??saved?.plannerVersion)!==1){state.policy=&#x27;search&#x27;;state.stage=3;state.inspectT=-1;}
+      if(![1,2,3].includes(state.stage))state.stage=3;
+      if(![&#x27;low&#x27;,&#x27;high&#x27;].includes(state.branch)) state.branch=&#x27;high&#x27;;
+      if(![&#x27;red&#x27;,&#x27;blue&#x27;].includes(state.team)) state.team=&#x27;red&#x27;;
+      state.redTilt=Math.max(-30,Math.min(30,state.redTilt)); state.blueTilt=Math.max(-30,Math.min(30,state.blueTilt));
+      for(const [key,id] of Object.entries(bindings)) {
+        const input=el(id);
+        if(input.type===&#x27;checkbox&#x27;) input.checked=state[key];
+        else {input.value=String(state[key]); if(input.type===&#x27;range&#x27;) state[key]=Number(input.value);}
+      }
+      const savedView=saved?.privateContent?.view;
+      if([&#x27;three&#x27;,&#x27;side&#x27;,&#x27;top&#x27;,&#x27;hive&#x27;].includes(savedView)) view=savedView;
+    }
+    function persist() {
+      if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{plannerVersion:1,parameters:{...state},result:scene ? {speed:scene.actual.v,angleDeg:scene.actual.theta/RAD,valid:scene.valid,reasons:scene.reasons,chosenTime:scene.plan?.winner?.shot.t??null}:null},privateContent:{view}}).catch(()=&gt;{});
+    }
+    function roots(d,v,u) {
+      const h=state.height-HS,g=state.gravity;
+      const B=v*v-u*u-g*h, disc=B*B-g*g*(d*d+h*h);
+      if(B&lt;=0 || disc &lt; -1e-8) return null;
+      const sq=Math.sqrt(Math.max(0,disc));
+      const long2=2*(B+sq)/(g*g), short2=2*(d*d+h*h)/(B+sq);
+      const make=t=&gt;({v,theta:Math.atan2(h/t+.5*g*t,Math.hypot(d/t,u)),psi:Math.atan2(-u,d/t),t,local:[d/t,-u,h/t+.5*g*t]});
+      return {high:make(Math.sqrt(long2)),low:make(Math.sqrt(short2)),disc};
+    }
+    function entry(d,u) {
+      const h=state.height-HS,g=state.gravity,b=Math.tan(state.beta*RAD);
+      const t=Math.sqrt(2*(h+d*b)/g), local=[d/t,-u,h/t+.5*g*t];
+      return {v:Math.hypot(...local),theta:Math.atan2(local[2],Math.hypot(local[0],local[1])),psi:Math.atan2(local[1],local[0]),t,local};
+    }
+    function baseline(d) {
+      const u=state.lead?state.motion:0;
+      if(state.policy===&#x27;entry&#x27;) return {shot:entry(d,u),possible:true};
+      const v=speedOf(state.rpm), solutions=roots(d,v,u);
+      if(solutions) return {shot:solutions[state.branch],possible:true};
+      const theta=(45+Math.atan2(state.height-HS,d)/RAD/2)*RAD;
+      const local=[v*Math.cos(theta),0,v*Math.sin(theta)];
+      return {shot:{v,theta,psi:0,t:d/local[0],local},possible:false};
+    }
+    const sub=(a,b)=&gt;a.map((v,i)=&gt;v-b[i]);
+    const dot=(a,b)=&gt;a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+    const add=(a,b)=&gt;a.map((v,i)=&gt;v+b[i]);
+    const mul=(a,s)=&gt;a.map(v=&gt;v*s);
+    const length=a=&gt;Math.hypot(...a);
+    function bounds(points,pad=0) {return {min:[0,1,2].map(i=&gt;Math.min(...points.map(p=&gt;p[i]))-pad),max:[0,1,2].map(i=&gt;Math.max(...points.map(p=&gt;p[i]))+pad)};}
+    function boxDistance(p,b) {return Math.hypot(...p.map((v,i)=&gt;Math.max(b.min[i]-v,0,v-b.max[i])));}
+    function segmentDistance(p,a,b) {
+      const v=sub(b,a),w=sub(p,a),t=Math.max(0,Math.min(1,dot(w,v)/dot(v,v)));
+      return length(sub(p,add(a,mul(v,t))));
+    }
+    function triangleDistance(p,a,b,c) {
+      const ab=sub(b,a),ac=sub(c,a),ap=sub(p,a),d1=dot(ab,ap),d2=dot(ac,ap);
+      if(d1&lt;=0&amp;&amp;d2&lt;=0)return length(ap);
+      const bp=sub(p,b),d3=dot(ab,bp),d4=dot(ac,bp);
+      if(d3&gt;=0&amp;&amp;d4&lt;=d3)return length(bp);
+      const vc=d1*d4-d3*d2;
+      if(vc&lt;=0&amp;&amp;d1&gt;=0&amp;&amp;d3&lt;=0)return length(sub(ap,mul(ab,d1/(d1-d3))));
+      const cp=sub(p,c),d5=dot(ab,cp),d6=dot(ac,cp);
+      if(d6&gt;=0&amp;&amp;d5&lt;=d6)return length(cp);
+      const vb=d5*d2-d1*d6;
+      if(vb&lt;=0&amp;&amp;d2&gt;=0&amp;&amp;d6&lt;=0)return length(sub(ap,mul(ac,d2/(d2-d6))));
+      const va=d3*d6-d5*d4;
+      if(va&lt;=0&amp;&amp;(d4-d3)&gt;=0&amp;&amp;(d5-d6)&gt;=0)return segmentDistance(p,b,c);
+      const denom=1/(va+vb+vc),v=vb*denom,w=vc*denom;
+      return length(sub(ap,add(mul(ab,v),mul(ac,w))));
+    }
+    function geometry() {
+      const key=state.redTilt+&#x27;,&#x27;+state.blueTilt;
+      if(geometryCache&amp;&amp;key===geometryKey)return geometryCache;
+      const cells=[],faces=[],beams=[],colliders=[];
+      const beam=(a,b,r=.014)=&gt;{beams.push({a,b,r});colliders.push({a,b,r,...bounds([a,b],r)});};
+      const fw=DIM.frameWidth/2,fd=DIM.frameDepth/2;
+      for(const y of [-fw,fw]) {
+        beam([-fd,y,.025],[0,y,DIM.pivot]);beam([fd,y,.025],[0,y,DIM.pivot]);
+        beam([-fd,y,.025],[fd,y,.025]);
+      }
+      beam([0,-fw,DIM.pivot],[0,fw,DIM.pivot]);
+      for(const x of [-fd,fd])beam([x,-fw,.006],[x,fw,.006],.007);
+      for(const team of [&#x27;red&#x27;,&#x27;blue&#x27;]) {
+        const angle=(team===&#x27;red&#x27;?state.redTilt:state.blueTilt)*RAD,y=(team===&#x27;red&#x27;?-1:1)*DIM.hiveSpacing/2;
+        const co=Math.cos(angle),si=Math.sin(angle);
+        const transform=([x,Y,z])=&gt;[co*x-si*z,y+Y,DIM.pivot+si*x+co*z];
+        const inverse=p=&gt;{const x=p[0],z=p[2]-DIM.pivot;return [co*x+si*z,p[1]-y,-si*x+co*z];};
+        const z=DIM.bottom,W=DIM.width/2;
+        const cross=[[-W,z],[W,z],[W,z+DIM.shoulder],[0,z+DIM.tall],[-W,z+DIM.shoulder]];
+        for(const side of [-1,1]) {
+          const front=cross.map(([Y,Z])=&gt;transform([side*DIM.front,Y,Z]));
+          const back=cross.map(([Y,Z])=&gt;transform([side*DIM.gap/2,Y,Z]));
+          const faceList=[];
+          for(let i=0;i&lt;5;i++) faceList.push([front[i],front[(i+1)%5],back[(i+1)%5],back[i]]);
+          faceList.push(back);
+          const triangles=[];
+          for(const poly of faceList) {faces.push({poly,team});for(let j=1;j&lt;poly.length-1;j++)triangles.push([poly[0],poly[j],poly[j+1]]);}
+          colliders.push({triangles,...bounds([...front,...back])});
+          const center=transform([side*DIM.front,0,z+.17]);
+          cells.push({team,side,angle,y,transform,inverse,cross,front,back,center,normal:[side*co,0,side*si],up:side*si&gt;0});
+        }
+      }
+      geometryKey=key;geometryCache={cells,faces,beams,colliders};return geometryCache;
+    }
+    function active() {return geometry().cells.find(c=&gt;c.team===state.team&amp;&amp;c.side===(c.angle&gt;0?1:-1));}
+    function origin(d) {const c=active();return [c.center[0]+c.side*d,c.center[1],HS];}
+    function velocity(shot) {const c=active();return [-c.side*shot.local[0],shot.local[1]+state.motion,shot.local[2]];}
+    function position(shot,d,t) {
+      const p=add(origin(d),mul(velocity(shot),t));p[2]-=.5*state.gravity*t*t;return p;
+    }
+    function planeTime(shot,d) {
+      const c=active(),C=dot(c.normal,sub(origin(d),c.center)),B=dot(c.normal,velocity(shot)),A=-.5*state.gravity*c.normal[2];
+      let values=[];
+      if(Math.abs(A)&lt;1e-10){if(Math.abs(B)&gt;1e-10)values=[-C/B];}
+      else {const D=B*B-4*A*C;if(D&gt;=0){const sq=Math.sqrt(D);values=[(-B+sq)/(2*A),(-B-sq)/(2*A)];}}
+      const time=values.filter(t=&gt;t&gt;0&amp;&amp;B+2*A*t&lt;0).sort((a,b)=&gt;a-b)[0];
+      return {time:Number.isFinite(time)?time:shot.t,exists:Number.isFinite(time),outside:C&gt;0};
+    }
+    function evaluate(shot,d,quality=&#x27;full&#x27;) {
+      const c=active(),g=geometry(),crossing=planeTime(shot,d),time=crossing.time;
+      let clearance=Infinity,hit=null;
+      const skip=quality===&#x27;skip&#x27;,coarse=quality===&#x27;search&#x27;;
+      const samples=skip?60:coarse?Math.max(90,Math.ceil(time/.006)):Math.max(240,Math.ceil(time/.002));const points=[];
+      for(let i=0;i&lt;=samples;i++) {
+        const t=time*i/samples,p=position(shot,d,t);points.push(p);
+        let nearest=clearance+RB+EPS;
+        for(const group of skip?[]:g.colliders) {
+          if(boxDistance(p,group)&gt;=nearest)continue;
+          let dist;
+          if(group.triangles){dist=Infinity;for(const tri of group.triangles)dist=Math.min(dist,triangleDistance(p,...tri));}
+          else dist=segmentDistance(p,group.a,group.b)-group.r;
+          nearest=Math.min(nearest,dist);
+        }
+        const margin=nearest-RB-EPS;clearance=Math.min(clearance,margin);
+        if(margin&lt;0&amp;&amp;!hit)hit=p;
+        if(p[2]&lt;RB&amp;&amp;!hit)hit=p;
+      }
+      const end=position(shot,d,time),q=c.inverse(end),worldV=velocity(shot);worldV[2]-=state.gravity*time;
+      let aperture=Infinity;
+      for(let i=0;i&lt;c.cross.length;i++) {
+        const a=c.cross[i],b=c.cross[(i+1)%c.cross.length],dy=b[0]-a[0],dz=b[1]-a[1];
+        aperture=Math.min(aperture,(dy*(q[2]-a[1])-dz*(q[1]-a[0]))/Math.hypot(dy,dz)-RB-EPS);
+      }
+      const entryAngle=Math.atan2(worldV[2],Math.hypot(worldV[0],worldV[1]))/RAD;
+      const miss=length(sub(end,c.center));
+      const samplingBound=coarse?Math.max(length(velocity(shot)),length(worldV))*time/(2*samples):0;
+      if(skip)clearance=aperture;
+      if(coarse)clearance-=samplingBound;
+      return {points,clearance,hit,end,entryAngle,miss,aperture,time,crossing,inward:dot(c.normal,worldV)&lt;0,samplingBound,geometryChecked:!skip};
+    }
+    function timeShot(d,t) {
+      const h=state.height-HS,u=state.lead?state.motion:0,local=[d/t,-u,h/t+.5*state.gravity*t];
+      return {v:length(local),theta:Math.atan2(local[2],Math.hypot(local[0],local[1])),psi:Math.atan2(local[1],local[0]),local,t};
+    }
+    function shotReasons(shot,trace,limit=state.limit,margin=0) {
+      const reasons=[];
+      if(rpmOf(shot.v)&gt;limit+.01)reasons.push(&#x27;RPM πάνω από &#x27;+n(limit,0));
+      if(shot.theta/RAD&gt;state.max+.001||shot.theta/RAD&lt;20)reasons.push(&#x27;Hood εκτός 20–&#x27;+n(state.max,0)+&#x27;°&#x27;);
+      if(trace.hit)reasons.push(&#x27;Σύγκρουση με τοίχωμα ή πλαίσιο&#x27;);
+      if(trace.aperture&lt;0)reasons.push(&#x27;Εκτός ανοίγματος CELL&#x27;);
+      if(!trace.crossing.exists||!trace.crossing.outside||!trace.inward)reasons.push(&#x27;Λάθος πλευρά προσέγγισης&#x27;);
+      if(!active().up)reasons.push(&#x27;CELL χωρίς ανοδικό άνοιγμα&#x27;);
+      const descent=-trace.entryAngle;
+      if(descent&lt;state.entryLo-.001||descent&gt;state.entryHi+.001)reasons.push(&#x27;Κάθοδος εκτός &#x27;+n(state.entryLo,0)+&#x27;–&#x27;+n(state.entryHi,0)+&#x27;°&#x27;);
+      if(Math.min(trace.clearance,trace.aperture)&lt;margin&amp;&amp;!reasons.length)reasons.push(&#x27;Μικρό περιθώριο: κάτω από &#x27;+n(margin*100,1)+&#x27; cm&#x27;);
+      return reasons;
+    }
+    function searchPlan(d) {
+      state.height=active().center[2];
+      const key=JSON.stringify([geometryKey,d,state.gravity,state.kappa,state.max,state.limit,state.margin,state.motion,state.lead,state.team,state.entryLo,state.entryHi]);
+      let record=plannerCache.get(key);
+      const u=state.lead?state.motion:0,h=state.height-HS,g=state.gravity;
+      if(!record){
+        const boundary=roots(d,speedOf(state.limit),u),minimumT=Math.sqrt(2*Math.hypot(d,h)/g);
+        const k=Math.tan(state.max*RAD),B=g*h-k*k*u*u,C=h*h-k*k*d*d,D=B*B-g*g*C;
+        const angleUpper=D&gt;=0?Math.sqrt(Math.max(0,2*(-B+Math.sqrt(D))/(g*g))):minimumT*1.2;
+        const lo=Math.max(.10,boundary?boundary.low.t*.72:minimumT*.4);
+        const hi=Math.max(lo+.2,Math.min(boundary?boundary.high.t*1.12:minimumT*2,Math.max(minimumT,angleUpper)*1.18));
+        record={lo,hi,minimumT,byTime:new Map()};plannerCache.set(key,record);
+        if(plannerCache.size&gt;14)plannerCache.delete(plannerCache.keys().next().value);
+      }
+      const get=t=&gt;{
+        t=Number(t.toFixed(6));const id=t.toFixed(6);
+        if(record.byTime.has(id))return record.byTime.get(id);
+        const shot=timeShot(d,t),rpm=rpmOf(shot.v),hardware=rpm&gt;state.limit+.01||shot.theta/RAD&gt;state.max+.001||shot.theta/RAD&lt;20;
+        let trace=evaluate(shot,d,hardware?&#x27;skip&#x27;:&#x27;search&#x27;);
+        if(!hardware&amp;&amp;Math.abs(Math.min(trace.clearance,trace.aperture)-state.margin/100)&lt;trace.samplingBound+.005)trace=evaluate(shot,d);
+        const reasons=shotReasons(shot,trace,state.limit,state.margin/100);
+        const candidate={shot,rpm,trace,reasons,valid:!reasons.length};record.byTime.set(id,candidate);return candidate;
+      };
+      const values=[];const addTime=t=&gt;{if(Number.isFinite(t)&amp;&amp;t&gt;=record.lo&amp;&amp;t&lt;=record.hi)values.push(t);};
+      for(let i=0;i&lt;=60;i++)addTime(record.lo+(record.hi-record.lo)*i/60);
+      addTime(record.minimumT);
+      const readyRoots=roots(d,speedOf(state.ready),u);if(readyRoots){addTime(readyRoots.low.t);addTime(readyRoots.high.t);}
+      const score=c=&gt;{c.ready=Math.max(Math.abs(c.rpm-state.ready)/3000,Math.abs(c.shot.theta/RAD-55)/180,Math.abs(c.shot.psi/RAD)/360);c.total=c.ready+c.shot.t;return c;};
+      let candidates=values.map(get).map(score);
+      let best=candidates.filter(c=&gt;c.valid).sort((a,b)=&gt;a.total-b.total||a.rpm-b.rpm)[0];
+      if(best){const step=(record.hi-record.lo)/60;for(let i=-8;i&lt;=8;i++)addTime(best.shot.t+step*i/8);}
+      candidates=[...new Map(values.map(get).map(c=&gt;[c.shot.t,score(c)])).values()].sort((a,b)=&gt;a.shot.t-b.shot.t);
+      let winner=candidates.filter(c=&gt;c.valid).sort((a,b)=&gt;a.total-b.total||a.rpm-b.rpm)[0];
+      if(winner){winner.trace=evaluate(winner.shot,d);winner.reasons=shotReasons(winner.shot,winner.trace,state.limit,state.margin/100);winner.valid=!winner.reasons.length;}
+      winner=candidates.filter(c=&gt;c.valid).sort((a,b)=&gt;a.total-b.total||a.rpm-b.rpm)[0]||null;
+      const fallback=[...candidates].sort((a,b)=&gt;a.reasons.length-b.reasons.length||a.shot.v-b.shot.v)[0];
+      const representative=new Map();for(let i=0;i&lt;=6;i++){const c=candidates[Math.round((candidates.length-1)*i/6)];representative.set(c.shot.t,c);}
+      if(winner)representative.set(winner.shot.t,winner);
+      if(![...representative.values()].some(c=&gt;c.valid)&amp;&amp;candidates.some(c=&gt;c.valid)){const c=candidates.find(c=&gt;c.valid);representative.set(c.shot.t,c);}
+      return {candidates,winner,fallback,representative:[...representative.values()].sort((a,b)=&gt;a.shot.t-b.shot.t),lo:record.lo,hi:record.hi};
+    }
+    function calculate(d=state.d,withDrop=true) {
+      state.height=active().center[2];
+      if(state.policy===&#x27;search&#x27;){
+        const plan=searchPlan(d);
+        const inspected=withDrop&amp;&amp;Math.abs(d-state.d)&lt;1e-7&amp;&amp;state.inspectT&gt;0?plan.candidates.reduce((best,c)=&gt;Math.abs(c.shot.t-state.inspectT)&lt;Math.abs(best.shot.t-state.inspectT)?c:best,plan.candidates[0]):null;
+        const choice=inspected||plan.winner||plan.fallback;
+        return {d,nominal:choice.shot,actual:choice.shot,possible:true,other:null,ghost:null,trace:choice.trace,reasons:choice.reasons,valid:choice.valid,plan,choice,inspected:!!inspected};
+      }
+      const base=baseline(d), nominal=base.shot;
+      const v=nominal.v*(1-(withDrop?state.drop:0)/100), u=state.lead?state.motion:0;
+      const all=roots(d,v,u);
+      let actual=nominal,possible=base.possible,other=null;
+      const baseRoots=roots(d,nominal.v,u);
+      const picked=state.policy===&#x27;rpm&#x27;?state.branch:baseRoots &amp;&amp; Math.abs(baseRoots.high.theta-nominal.theta)&lt;Math.abs(baseRoots.low.theta-nominal.theta)?&#x27;high&#x27;:&#x27;low&#x27;;
+      if(state.comp || !withDrop) {
+        possible=!!all;
+        if(all) {actual=all[picked]; other=all[picked===&#x27;high&#x27;?&#x27;low&#x27;:&#x27;high&#x27;];}
+        else actual={...nominal,v,local:nominal.local.map(c=&gt;c*v/nominal.v),t:nominal.t*nominal.v/v};
+      } else {
+        actual={...nominal,v,local:nominal.local.map(c=&gt;c*v/nominal.v),t:nominal.t*nominal.v/v};
+        possible=base.possible;
+        if(all) other=all[picked===&#x27;high&#x27;?&#x27;low&#x27;:&#x27;high&#x27;];
+      }
+      const trace=evaluate(actual,d),reasons=[];
+      if(!possible) reasons.push(&#x27;Δεν υπάρχει λύση με αυτή την ταχύτητα&#x27;);
+      if(actual.theta/RAD&gt;state.max+.001 || actual.theta/RAD&lt;20) reasons.push(&#x27;Εκτός ορίων hood&#x27;);
+      if(rpmOf(nominal.v)&gt;6000) reasons.push(&#x27;Πάνω από το όριο RPM&#x27;);
+      if(trace.hit) reasons.push(&#x27;Σύγκρουση με τοίχωμα ή πάτωμα&#x27;);
+      if(trace.aperture&lt;0) reasons.push(&#x27;Εκτός ασφαλούς πενταγωνικού ανοίγματος&#x27;);
+      if(!trace.crossing.exists||!trace.crossing.outside||!trace.inward) reasons.push(&#x27;Λάθος προσέγγιση στο επίπεδο του CELL&#x27;);
+      if(!active().up) reasons.push(&#x27;Το CELL δεν κοιτάζει προς τα πάνω&#x27;);
+      const ghost=state.drop&gt;0 &amp;&amp; state.comp ? {...nominal,v,local:nominal.local.map(c=&gt;c*v/nominal.v),t:nominal.t*nominal.v/v}:null;
+      return {d,nominal,actual,possible,other,ghost,trace,reasons,valid:reasons.length===0};
+    }
+    function update() {
+      if(anim) cancelAnimationFrame(anim); anim=0; phase=null; el(&#x27;play&#x27;).textContent=&#x27;Πτήση&#x27;;
+      scene=calculate();
+      const cell=active(),tilt=state.team===&#x27;red&#x27;?state.redTilt:state.blueTilt;
+      el(&#x27;tilt&#x27;).value=String(tilt);el(&#x27;tilt-out&#x27;).textContent=n(tilt,0)+&#x27;°&#x27;;
+      el(&#x27;cell-state&#x27;).textContent=state.team.toUpperCase()+&#x27; · CELL &#x27;+(cell.side&lt;0?&#x27;−X&#x27;:&#x27;+X&#x27;)+(cell.up?&#x27; ↑&#x27;:&#x27; · οριζόντιο&#x27;)+&#x27; · H στόχου = &#x27;+n(state.height)+&#x27; m · το ρομπότ ακολουθεί την πλευρά του ανοίγματος&#x27;;
+      el(&#x27;calibration-note&#x27;).textContent=&#x27;RPM με ενδεικτική βαθμονόμηση: R = 0,024 m, κ = &#x27;+n(state.kappa)+&#x27; · όχι μετρήσεις του δικού σου shooter.&#x27;;
+      el(&#x27;distance-out&#x27;).textContent=n(state.d)+&#x27; m&#x27;;
+      el(&#x27;beta-out&#x27;).textContent=n(state.beta,0)+&#x27;°&#x27;; el(&#x27;rpm-out&#x27;).textContent=n(state.rpm,0)+&#x27; RPM&#x27;;
+      el(&#x27;drop-out&#x27;).textContent=n(state.drop,0)+&#x27;%&#x27;; el(&#x27;motion-out&#x27;).textContent=n(state.motion)+&#x27; m/s&#x27;;
+      el(&#x27;gravity-out&#x27;).textContent=n(state.gravity)+&#x27; m/s²&#x27;;
+      el(&#x27;kappa-out&#x27;).textContent=n(state.kappa); el(&#x27;max-out&#x27;).textContent=n(state.max,0)+&#x27;°&#x27;;
+      el(&#x27;limit-out&#x27;).textContent=n(state.limit,0)+&#x27; RPM&#x27;;el(&#x27;ready-out&#x27;).textContent=n(state.ready,0)+&#x27; RPM&#x27;;
+      el(&#x27;margin-out&#x27;).textContent=n(state.margin,1)+&#x27; cm&#x27;;el(&#x27;entry-lo-out&#x27;).textContent=n(state.entryLo,0)+&#x27;°&#x27;;el(&#x27;entry-hi-out&#x27;).textContent=n(state.entryHi,0)+&#x27;°&#x27;;
+      el(&#x27;entry-control&#x27;).hidden=state.policy!==&#x27;entry&#x27;; el(&#x27;rpm-control&#x27;).hidden=state.policy!==&#x27;rpm&#x27;;
+      const searching=state.policy===&#x27;search&#x27;;
+      el(&#x27;search-controls&#x27;).hidden=!searching;el(&#x27;search-explainer&#x27;).hidden=!searching;el(&#x27;candidate-panel&#x27;).hidden=!searching;
+      for(const id of [&#x27;drop-control&#x27;,&#x27;comp-control&#x27;,&#x27;other-control&#x27;])el(id).hidden=searching;
+      el(&#x27;speed-value&#x27;).textContent=n(scene.actual.v)+&#x27; m/s&#x27;;
+      el(&#x27;speed-detail&#x27;).textContent=n(rpmOf(scene.actual.v),0)+&#x27; RPM τώρα · &#x27;+n(rpmOf(scene.nominal.v),0)+&#x27; στόχος&#x27;;
+      if(searching)el(&#x27;speed-detail&#x27;).textContent=n(rpmOf(scene.actual.v),0)+&#x27; RPM στόχος · &#x27;+n(state.ready,0)+&#x27; πριν&#x27;;
+      el(&#x27;angle-value&#x27;).textContent=scene.possible?n(scene.actual.theta/RAD,1)+&#x27;°&#x27;:&#x27;Καμία λύση&#x27;;
+      el(&#x27;angle-detail&#x27;).textContent=scene.possible?&#x27;είσοδος &#x27;+n(scene.trace.entryAngle,1)+&#x27;° · πτήση &#x27;+n(scene.trace.time)+&#x27; s&#x27;:&#x27;η σχεδιασμένη τροχιά είναι αποτυχημένη δοκιμή&#x27;;
+      el(&#x27;clear-value&#x27;).textContent=(scene.trace.clearance&gt;=0?&#x27;+&#x27;:&#x27;&#x27;)+n(100*scene.trace.clearance,1)+&#x27; cm&#x27;;
+      el(&#x27;clear-detail&#x27;).textContent=scene.trace.clearance&gt;0?&#x27;με ακτίνα μπάλας και περιθώριο&#x27;:&#x27;επικάλυψη με τοίχωμα / περιθώριο&#x27;;
+      if(searching&amp;&amp;!scene.trace.geometryChecked){el(&#x27;clear-value&#x27;).textContent=&#x27;—&#x27;;el(&#x27;clear-detail&#x27;).textContent=&#x27;απορρίφθηκε πριν από τον έλεγχο γεωμετρίας&#x27;;}
+      el(&#x27;status&#x27;).textContent=scene.valid?&#x27;✓ Καθαρή είσοδος στο επιλεγμένο CELL · ο έλεγχος σταματά στο άνοιγμα, χωρίς προσομοίωση αναπηδήσεων.&#x27;:&#x27;× &#x27;+scene.reasons.join(&#x27; · &#x27;)+&#x27;.&#x27;;
+      el(&#x27;ghost-legend&#x27;).hidden=!scene.ghost;
+      el(&#x27;other-legend&#x27;).hidden=!(state.other&amp;&amp;scene.other);
+      el(&#x27;motion-detail&#x27;).textContent=&#x27;Πυργίσκος ψ = &#x27;+n(scene.actual.psi/RAD,1)+&#x27;° · απόκλιση από στόχο = &#x27;+n(scene.trace.miss*100,1)+&#x27; cm.&#x27;;
+      el(&#x27;table-label&#x27;).textContent=searching?&#x27;Σε κάθε απόσταση γίνεται νέα αναζήτηση με τα ίδια όρια και αρχικά RPM. Η γωνία εισόδου προκύπτει από την επιλεγμένη τροχιά.&#x27;:state.policy===&#x27;entry&#x27;?&#x27;Ίδια γωνία καθόδου β = &#x27;+n(state.beta,0)+&#x27;° · ζεύγη αναφοράς πριν από την πτώση RPM.&#x27;:&#x27;Ίδια RPM · αλλάζει η απαιτούμενη γωνία. Για να αλλάζουν και τα δύο, επίλεξε αναζήτηση.&#x27;;
+      el(&#x27;table&#x27;).replaceChildren();
+      for(const d of [1,2,3]) {
+        const r=calculate(d,false),tr=document.createElement(&#x27;tr&#x27;);
+        if(Math.abs(d-state.d)&lt;.015) tr.className=&#x27;current&#x27;;
+        const td=document.createElement(&#x27;td&#x27;),button=document.createElement(&#x27;button&#x27;);
+        button.className=&#x27;btn btn-ghost&#x27;;button.type=&#x27;button&#x27;;button.textContent=n(d,1)+&#x27; m&#x27;;
+        button.addEventListener(&#x27;click&#x27;,()=&gt;{state.d=d;state.inspectT=-1;el(&#x27;distance&#x27;).value=d;update();persist();});td.append(button);tr.append(td);
+        for(const [value,cls] of [[n(r.nominal.v)+&#x27; m/s\n&#x27;+n(rpmOf(r.nominal.v),0)+&#x27; RPM&#x27;,&#x27;text-end tabular-nums&#x27;],[r.possible?n(r.actual.theta/RAD,1)+&#x27;°&#x27;+(searching?&#x27;\nείσοδος &#x27;+n(r.trace.entryAngle,1)+&#x27;°&#x27;:&#x27;&#x27;):&#x27;—&#x27;,&#x27;text-end tabular-nums&#x27;],[r.valid?&#x27;✓ Εφικτό&#x27;:r.reasons[0],&#x27;text-small&#x27;]]) { const cell=document.createElement(&#x27;td&#x27;);cell.className=cls;cell.textContent=value;cell.style.whiteSpace=&#x27;pre-line&#x27;;tr.append(cell); }
+        el(&#x27;table&#x27;).append(tr);
+      }
+      renderSearch();
+      root.querySelectorAll(&#x27;[data-view]&#x27;).forEach(b=&gt;b.setAttribute(&#x27;aria-pressed&#x27;,String(b.dataset.view===view)));
+      canvas.setAttribute(&#x27;aria-label&#x27;,&#x27;Τροχιά σε απόσταση &#x27;+n(state.d)+&#x27; μέτρα, ταχύτητα &#x27;+n(scene.actual.v)+&#x27; μέτρα ανά δευτερόλεπτο, γωνία &#x27;+n(scene.actual.theta/RAD,1)+&#x27; μοίρες. &#x27;+el(&#x27;status&#x27;).textContent);
+      draw();
+    }
+
+    function renderSearch() {
+      const plan=scene.plan,searching=!!plan;
+      el(&#x27;candidates-legend&#x27;).hidden=!searching;el(&#x27;rejected-legend&#x27;).hidden=!searching||state.stage===1;
+      el(&#x27;inspect-legend&#x27;).hidden=!searching||!scene.inspected;
+      el(&#x27;main-legend&#x27;).textContent=searching?&#x27;Επιλογή ρομπότ&#x27;:&#x27;Τρέχουσα βολή&#x27;;
+      el(&#x27;main-legend&#x27;).parentElement.hidden=searching&amp;&amp;(state.stage!==3||!plan.winner);
+      el(&#x27;show-winner&#x27;).hidden=!searching||!scene.inspected;
+      if(!plan)return;
+      const valid=plan.candidates.filter(c=&gt;c.valid),winner=plan.winner,choice=scene.choice;
+      root.querySelectorAll(&#x27;[data-stage]&#x27;).forEach(button=&gt;button.setAttribute(&#x27;aria-pressed&#x27;,String(Number(button.dataset.stage)===state.stage)));
+      if(state.stage===1){
+        el(&#x27;search-explanation&#x27;).textContent=&#x27;1 · Δοκιμάζονται &#x27;+plan.candidates.length+&#x27; διαφορετικοί χρόνοι πτήσης. Κάθε T υπολογίζει άλλο ζεύγος RPM–hood για το ίδιο σημείο στόχευσης.&#x27;;
+        el(&#x27;status&#x27;).textContent=&#x27;Βλέπεις μία υποψήφια βολή. Στο βήμα 2 εμφανίζονται οι έλεγχοι.&#x27;;
+        el(&#x27;clear-value&#x27;).textContent=&#x27;—&#x27;;el(&#x27;clear-detail&#x27;).textContent=&#x27;έλεγχος στο βήμα 2&#x27;;
+      } else if(state.stage===2){
+        el(&#x27;search-explanation&#x27;).textContent=&#x27;2 · Μένουν &#x27;+valid.length+&#x27; από &#x27;+plan.candidates.length+&#x27; υποψήφιες: εντός RPM, hood, εύρους εισόδου και καθαρού περάσματος. Οι διακεκομμένες απορρίπτονται.&#x27;;
+      } else {
+        el(&#x27;search-explanation&#x27;).textContent=winner?&#x27;3 · Επιλέχθηκε T = &#x27;+n(winner.shot.t,3)+&#x27; s: προετοιμασία &#x27;+n(winner.ready,3)+&#x27; + πτήση &#x27;+n(winner.shot.t,3)+&#x27; = &#x27;+n(winner.total,3)+&#x27; s, ο μικρότερος χρόνος μεταξύ των εφικτών δοκιμών.&#x27;:&#x27;3 · Δεν βρέθηκε εφικτή βολή στις δοκιμές για αυτό το σημείο στόχευσης. Οι αιτίες εμφανίζονται στον πίνακα· μπορεί να απαιτείται άλλη θέση ή άλλες ρυθμίσεις.&#x27;;
+        if(!scene.inspected&amp;&amp;!winner)el(&#x27;status&#x27;).textContent=&#x27;× Καμία εφικτή υποψήφια με τα επιλεγμένα όρια. Η καμπύλη δείχνει αποτυχημένη δοκιμή.&#x27;;
+      }
+      if(scene.inspected&amp;&amp;state.stage&gt;1)el(&#x27;status&#x27;).textContent=(choice.valid?&#x27;✓ Εξετάζεις εφικτή υποψήφια&#x27;:&#x27;× Εξετάζεις απορριπτέα υποψήφια&#x27;)+&#x27; · &#x27;+(choice.valid?&#x27;συνολικός χρόνος &#x27;+n(choice.total,3)+&#x27; s&#x27;:choice.reasons.join(&#x27; · &#x27;))+&#x27;.&#x27;;
+      el(&#x27;candidate-count&#x27;).textContent=&#x27;Ενδεικτικές γραμμές από &#x27;+plan.candidates.length+&#x27; δοκιμές, T = &#x27;+n(plan.lo,2)+&#x27;–&#x27;+n(plan.hi,2)+&#x27; s&#x27;+(state.stage&gt;1?&#x27; · &#x27;+valid.length+&#x27; εφικτές&#x27;:&#x27;&#x27;)+&#x27;.&#x27;;
+      const rows=[...plan.representative];if(!rows.some(c=&gt;c.shot.t===choice.shot.t))rows.push(choice);rows.sort((a,b)=&gt;a.shot.t-b.shot.t);
+      el(&#x27;candidate-table&#x27;).replaceChildren();
+      for(const c of rows){
+        const tr=document.createElement(&#x27;tr&#x27;),td=document.createElement(&#x27;td&#x27;),button=document.createElement(&#x27;button&#x27;);
+        if((scene.inspected&amp;&amp;c.shot.t===choice.shot.t)||(!scene.inspected&amp;&amp;state.stage===3&amp;&amp;c===winner))tr.className=&#x27;current&#x27;;
+        button.type=&#x27;button&#x27;;button.className=&#x27;btn btn-ghost&#x27;;button.textContent=n(c.shot.t,3)+&#x27; s&#x27;;button.setAttribute(&#x27;aria-label&#x27;,&#x27;Εξέτασε χρόνο πτήσης &#x27;+n(c.shot.t,3)+&#x27; δευτερόλεπτα&#x27;);
+        button.addEventListener(&#x27;click&#x27;,()=&gt;{state.inspectT=c.shot.t;update();persist();});td.append(button);tr.append(td);
+        const values=document.createElement(&#x27;td&#x27;);values.className=&#x27;text-end tabular-nums&#x27;;values.textContent=n(c.rpm,0)+&#x27; RPM\n&#x27;+n(c.shot.theta/RAD,1)+&#x27;°&#x27;;values.style.whiteSpace=&#x27;pre-line&#x27;;tr.append(values);
+        const check=document.createElement(&#x27;td&#x27;);check.className=&#x27;text-small&#x27;;
+        check.textContent=state.stage===1?&#x27;Υποψήφια&#x27;:c.valid?(state.stage===3&amp;&amp;c===winner?&#x27;★ Επιλογή&#x27;:&#x27;✓ Εφικτή&#x27;)+&#x27;\nσύνολο &#x27;+n(c.total,3)+&#x27; s&#x27;:&#x27;× &#x27;+c.reasons[0];check.style.whiteSpace=&#x27;pre-line&#x27;;tr.append(check);el(&#x27;candidate-table&#x27;).append(tr);
+      }
+      el(&#x27;candidate-detail&#x27;).textContent=&#x27;Για αυτή τη βολή: vₓ = d/T = &#x27;+n(choice.shot.local[0])+&#x27; m/s · vz = h/T + gₑT/2 = &#x27;+n(choice.shot.local[2])+&#x27; m/s · κάθοδος &#x27;+n(-choice.trace.entryAngle,1)+&#x27;°.&#x27;;
+    }
+
+    let project,scale;
+    function shownSearchCandidates() {
+      if(!scene.plan)return [];
+      const values=[...scene.plan.representative,scene.choice];
+      return [...new Map(values.map(c=&gt;[c.shot.t,c])).values()];
+    }
+    function setupProjection() {
+      const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+      const raw=p=&gt;{
+        const [x,y,z]=p;
+        if(view===&#x27;side&#x27;) return [x,z,y];
+        if(view===&#x27;top&#x27;) return [x,-y,z];
+        return [cy*x-sy*y,cp*z-sp*(sy*x+cy*y),cp*(sy*x+cy*y)+sp*z];
+      };
+      const g=geometry(),refs=[];
+      for(const c of g.cells)refs.push(...c.front,...c.back);
+      for(const b of g.beams)refs.push(b.a,b.b);
+      if(view!==&#x27;hive&#x27;){
+        const o=origin(state.d);refs.push([o[0]-.28,o[1]-.3,0],[o[0]+.28,o[1]+.3,HS]);
+        for(const p of scene.trace.points)if(p[2]&gt;0)refs.push(p);
+        for(const candidate of shownSearchCandidates())for(const p of candidate.trace.points)if(p[2]&gt;0)refs.push(p);
+        if(state.other&amp;&amp;scene.other)for(let i=0;i&lt;=30;i++)refs.push(position(scene.other,state.d,scene.other.t*i/30));
+      }
+      const pts=refs.map(raw),xs=pts.map(p=&gt;p[0]),ys=pts.map(p=&gt;p[1]);
+      const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+      scale=Math.min((width-62)/(maxX-minX||1),(height-64)/(maxY-minY||1));
+      const ox=(width-(maxX-minX)*scale)/2-minX*scale,oy=(height+(maxY-minY)*scale)/2+minY*scale;
+      project=p=&gt;{const q=raw(p);return [ox+q[0]*scale,oy-q[1]*scale,q[2]];};
+    }
+    function line(points,color=palette.border,lw=1,dash=[],alpha=1) {
+      if(points.length&lt;2)return;
+      ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.globalAlpha=alpha;ctx.setLineDash(dash);ctx.beginPath();
+      points.forEach((p,i)=&gt;{const q=project(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.stroke();ctx.restore();
+    }
+    function polygon(points,color,alpha=1) {
+      ctx.save();ctx.fillStyle=color;ctx.globalAlpha=alpha;ctx.beginPath();
+      points.forEach((p,i)=&gt;{const q=project(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();ctx.fill();ctx.restore();
+    }
+    function circle(p,r,color,stroke=false) { const q=project(p);ctx.save();ctx.beginPath();ctx.arc(q[0],q[1],r,0,Math.PI*2);if(stroke){ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();}else{ctx.fillStyle=color;ctx.fill();}ctx.restore(); }
+    function label(text,p,dx=0,dy=0,align=&#x27;center&#x27;) {
+      const q=project(p);ctx.save();ctx.fillStyle=palette.fg;ctx.textAlign=align;ctx.textBaseline=&#x27;middle&#x27;;ctx.font=getComputedStyle(root).font;
+      const w=ctx.measureText(text).width;const x=Math.max(w/2+5,Math.min(width-w/2-5,q[0]+dx));
+      const y=Math.max(12,Math.min(height-12,q[1]+dy));ctx.globalAlpha=.94;ctx.fillStyle=palette.bg;ctx.fillRect(x-w/2-4,y-9,w+8,18);ctx.globalAlpha=1;ctx.fillStyle=palette.fg;ctx.fillText(text,x,y);ctx.restore();
+    }
+    function box(min,max,color,opacity=.75) {
+      const [x,y,z]=min,[X,Y,Z]=max;
+      const vs=[[x,y,z],[X,y,z],[X,Y,z],[x,Y,z],[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]];
+      const faces=[[0,1,2,3],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]];
+      faces.sort((a,b)=&gt;a.reduce((s,i)=&gt;s+project(vs[i])[2],0)-b.reduce((s,i)=&gt;s+project(vs[i])[2],0));
+      faces.forEach(f=&gt;{const p=f.map(i=&gt;vs[i]);polygon(p,color,opacity);line([...p,p[0]],palette.border,1,[],.65);});
+    }
+    function arrow(a,b,color) {
+      line([a,b],color,2);const A=project(a),B=project(b),ang=Math.atan2(B[1]-A[1],B[0]-A[0]);
+      ctx.save();ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(B[0],B[1]);ctx.lineTo(B[0]-8*Math.cos(ang-.38),B[1]-8*Math.sin(ang-.38));ctx.lineTo(B[0]-8*Math.cos(ang+.38),B[1]-8*Math.sin(ang+.38));ctx.closePath();ctx.fill();ctx.restore();
+    }
+    function draw() {
+      if(!scene||!ctx)return;
+      ctx.clearRect(0,0,width,height);setupProjection();
+      const d=state.d,g=geometry(),cell=active(),muzzle=origin(d),forward=-cell.side;
+      const mainColor=scene.plan?(scene.inspected?palette.three:state.stage===3&amp;&amp;scene.valid?palette.one:state.stage&gt;1&amp;&amp;!scene.valid?palette.two:palette.muted):palette.one;
+      const xmin=Math.floor(Math.min(muzzle[0]-.4,-.9)*2)/2,xmax=Math.ceil(Math.max(muzzle[0]+.4,.9)*2)/2;
+      for(let x=xmin;x&lt;=xmax+.001;x+=.5)line([[x,-1.1,0],[x,1.1,0]],palette.border,1,[],.34);
+      for(let y=-1;y&lt;=1.001;y+=.5)line([[xmin,y,0],[xmax,y,0]],palette.border,1,[],.34);
+      ctx.save();ctx.lineCap=&#x27;round&#x27;;
+      for(const b of g.beams)line([b.a,b.b],palette.muted,Math.max(1,2*b.r*scale),[],.75);
+      ctx.restore();
+      const cells=[...g.cells].sort((a,b)=&gt;project(a.center)[2]-project(b.center)[2]);
+      for(const c of cells){
+        const color=palette[c.team];
+        const faces=g.faces.filter(f=&gt;f.team===c.team&amp;&amp;f.poly.some(v=&gt;c.front.includes(v)||c.back.includes(v)));
+        faces.sort((a,b)=&gt;a.poly.reduce((s,p)=&gt;s+project(p)[2],0)-b.poly.reduce((s,p)=&gt;s+project(p)[2],0));
+        for(const face of faces)polygon(face.poly,palette.muted,.14);
+        for(let i=0;i&lt;5;i++)line([c.front[i],c.back[i]],palette.muted,1,[],.75);
+        line([...c.back,c.back[0]],color,2.2,[],.9);
+        line([...c.front,c.front[0]],color,Math.max(2.2,scale*.008));
+        // Four schematic tags on the underside of the CELL, with no encoded IDs.
+        for(const Y of [-.176,-.088,.088,.176]){
+          const x=c.side*(DIM.gap/2+DIM.depth*.55),z=DIM.bottom-.003,a=.04125;
+          const square=(size,fill,dx=0,dy=0)=&gt;polygon([[-size,-size],[size,-size],[size,size],[-size,size]].map(([X,Z])=&gt;c.transform([x+X+dx,Y+Z+dy,z])),fill,.96);
+          square(a,palette.bg);square(a*.79,palette.fg);
+          square(a*.24,palette.bg,-a*.24,-a*.2);square(a*.18,palette.bg,a*.28,a*.3);
+        }
+      }
+      for(const team of [&#x27;red&#x27;,&#x27;blue&#x27;]){
+        const c=g.cells.find(c=&gt;c.team===team),transform=c.transform;
+        const arm=[[-DIM.gap/2,0,DIM.bottom-.012],[-.075,0,-.025],[0,0,.012],[.075,0,-.025],[DIM.gap/2,0,DIM.bottom-.012]].map(transform);
+        line(arm,palette.muted,Math.max(2,scale*.025));
+        circle([0,c.y,DIM.pivot],Math.max(3,scale*.019),palette.fg);
+        for(const x of [-.08,.08])circle(transform([x,0,-.055]),Math.max(2,scale*.016),palette.fg);
+      }
+      // The central sign and separate pivots make the common A-frame legible.
+      polygon([[0,-.48,.94],[0,.48,.94],[0,.48,.78],[0,-.48,.78]],palette.card,.9);
+      line([[0,-.48,.94],[0,.48,.94],[0,.48,.78],[0,-.48,.78],[0,-.48,.94]],palette.border,1);
+      if(view===&#x27;hive&#x27;)label(&#x27;BIOBUZZ&#x27;,[0,0,.86]);
+      const tip=add(muzzle,mul([-cell.side*scene.actual.local[0],scene.actual.local[1],scene.actual.local[2]],.37/scene.actual.v));
+      if(view!==&#x27;hive&#x27;){
+        const ox=muzzle[0],oy=muzzle[1];
+        box([ox-.23,oy-.22,.08],[ox+.20,oy+.22,.28],palette.muted,.4);
+        for(const x of [ox-.17,ox+.14])for(const y of [oy-.25,oy+.2])box([x-.055,y,.02],[x+.055,y+.055,.14],palette.fg,.65);
+        box([ox-.06,oy-.08,.28],[ox+.06,oy+.08,HS-.03],palette.muted,.7);
+        circle(muzzle,Math.max(3,scale*.04),palette.fg);arrow(muzzle,tip,mainColor);
+      }
+      const hood=[],arc=[];
+      for(let i=0;i&lt;=26;i++){
+        const a=(-20+125*i/26)*RAD;hood.push([muzzle[0]+forward*.105*Math.cos(a)*Math.cos(scene.actual.psi),muzzle[1]+.105*Math.cos(a)*Math.sin(scene.actual.psi),HS+.105*Math.sin(a)]);
+        const b=scene.actual.theta*i/26;arc.push([muzzle[0]+forward*.28*Math.cos(b)*Math.cos(scene.actual.psi),muzzle[1]+.28*Math.cos(b)*Math.sin(scene.actual.psi),HS+.28*Math.sin(b)]);
+      }
+      if(view!==&#x27;hive&#x27;){line(hood,palette.fg,3);if(view!==&#x27;top&#x27;)line(arc,palette.muted,1.1);line([muzzle,add(muzzle,[forward*.38,0,0])],palette.border,1);}
+      if(scene.ghost){const t=evaluate(scene.ghost,d);line(t.points,palette.two,1.8,[6,5],.8);circle(t.end,4,palette.two,true);}
+      if(state.other&amp;&amp;scene.other){const t=evaluate(scene.other,d);line(t.points,palette.three,1.6,[2,5],.9);}
+      if(scene.plan){
+        for(const c of shownSearchCandidates()){
+          if(c===scene.choice||state.stage===3&amp;&amp;c===scene.plan.winner)continue;
+          const rejected=state.stage&gt;1&amp;&amp;!c.valid;
+          line(c.trace.points,rejected?palette.two:palette.muted,1.1,rejected?[4,5]:[],state.stage===3?.32:.62);
+        }
+        if(state.stage===3&amp;&amp;scene.plan.winner&amp;&amp;scene.choice!==scene.plan.winner)line(scene.plan.winner.trace.points,palette.one,2.6);
+      }
+      line(scene.trace.points,mainColor,2.6,scene.plan&amp;&amp;state.stage&gt;1&amp;&amp;!scene.valid?[5,4]:[]);
+      if(scene.trace.hit&amp;&amp;(!scene.plan||state.stage&gt;1)){circle(scene.trace.hit,7,palette.two,true);label(&#x27;Εμπόδιο&#x27;,scene.trace.hit,0,24);}
+      const t=phase===null?(view===&#x27;hive&#x27;?scene.trace.time*.91:scene.trace.time*.47):scene.trace.time*phase;
+      const ball=position(scene.actual,d,t);
+      circle(ball,Math.max(4,scale*RB),palette.pollen);
+      circle(cell.center,5,palette.one,true);
+      if(view===&#x27;hive&#x27;){
+        label(state.team.toUpperCase()+&#x27; · CELL ↑&#x27;,add(cell.center,[0,0,.32]),0,-12);
+      }else{
+        if(Math.abs(state.motion)&gt;.01)arrow([muzzle[0],muzzle[1],.3],[muzzle[0],muzzle[1]+state.motion*.4,.3],palette.three);
+        const Y=muzzle[1]-.55,q1=[muzzle[0],Y,.015],q2=[cell.center[0],Y,.015];line([q1,q2],palette.muted,1);
+        for(const X of [muzzle[0],cell.center[0]])line([[X,Y-.07,.015],[X,Y+.07,.015]],palette.muted,1);
+        label(&#x27;d = &#x27;+n(d)+&#x27; m&#x27;,[(muzzle[0]+cell.center[0])/2,Y,.015],0,17);
+        if(view===&#x27;top&#x27;)label(&#x27;ψ = &#x27;+n(scene.actual.psi/RAD,1)+&#x27;°&#x27;,muzzle,0,-33);
+        else label(&#x27;θ = &#x27;+n(scene.actual.theta/RAD,1)+&#x27;°&#x27;,tip,-5,-18);
+      }
+    }
+    function resize() {
+      const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;
+      const ratio=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);draw();
+    }
+    for(const [key,id] of Object.entries(bindings)) {
+      const input=el(id);
+      input.addEventListener(&#x27;input&#x27;,()=&gt;{state[key]=input.type===&#x27;checkbox&#x27;?input.checked:input.type===&#x27;range&#x27;?Number(input.value):input.value;state.inspectT=-1;update();});
+      input.addEventListener(&#x27;change&#x27;,persist);
+    }
+    root.querySelectorAll(&#x27;[data-view]&#x27;).forEach(button=&gt;button.addEventListener(&#x27;click&#x27;,()=&gt;{view=button.dataset.view;update();persist();}));
+    root.querySelectorAll(&#x27;[data-stage]&#x27;).forEach(button=&gt;button.addEventListener(&#x27;click&#x27;,()=&gt;{state.stage=Number(button.dataset.stage);update();persist();}));
+    el(&#x27;show-winner&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{state.inspectT=-1;state.stage=3;update();persist();});
+    el(&#x27;tilt&#x27;).addEventListener(&#x27;input&#x27;,()=&gt;{state[state.team===&#x27;red&#x27;?&#x27;redTilt&#x27;:&#x27;blueTilt&#x27;]=Number(el(&#x27;tilt&#x27;).value);state.inspectT=-1;update();});
+    el(&#x27;tilt&#x27;).addEventListener(&#x27;change&#x27;,persist);
+    el(&#x27;flip&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{const key=state.team===&#x27;red&#x27;?&#x27;redTilt&#x27;:&#x27;blueTilt&#x27;;state[key]=state[key]&lt;=0?30:-30;state.inspectT=-1;update();persist();});
+    canvas.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if(view!==&#x27;three&#x27;&amp;&amp;view!==&#x27;hive&#x27;)return;dragging={x:e.clientX,y:e.clientY,yaw,pitch};canvas.setPointerCapture(e.pointerId);});
+    canvas.addEventListener(&#x27;pointermove&#x27;,e=&gt;{if(!dragging)return;yaw=dragging.yaw+(e.clientX-dragging.x)*.008;pitch=Math.max(.08,Math.min(1.35,dragging.pitch+(e.clientY-dragging.y)*.005));draw();});
+    canvas.addEventListener(&#x27;pointerup&#x27;,()=&gt;{dragging=null;});canvas.addEventListener(&#x27;pointercancel&#x27;,()=&gt;{dragging=null;});
+    el(&#x27;play&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+      if(anim){cancelAnimationFrame(anim);anim=0;phase=null;el(&#x27;play&#x27;).textContent=&#x27;Πτήση&#x27;;draw();return;}
+      const start=performance.now(),duration=Math.max(900,scene.trace.time*1200);
+      el(&#x27;play&#x27;).textContent=&#x27;Παύση&#x27;;
+      const tick=now=&gt;{phase=Math.min(1,(now-start)/duration);draw();if(phase&lt;1)anim=requestAnimationFrame(tick);else{anim=0;el(&#x27;play&#x27;).textContent=&#x27;Ξανά πτήση&#x27;;}};
+      anim=requestAnimationFrame(tick);
+    });
+    window.addEventListener(&#x27;openai:set_globals&#x27;,event=&gt;{if(event.detail?.globals?.widgetState){restore(event.detail.globals.widgetState);update();}});
+    restore(window.openai?.widgetState);colors();
+    new ResizeObserver(resize).observe(canvas);
+    const themeWatch=new MutationObserver(()=&gt;{colors();draw();});themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:[&#x27;class&#x27;,&#x27;style&#x27;,&#x27;data-theme&#x27;]});
+    window.matchMedia(&#x27;(prefers-color-scheme: dark)&#x27;).addEventListener(&#x27;change&#x27;,()=&gt;{colors();draw();});
+    root.simulator={state,calculate,roots,entry,evaluate,update,position,geometry,active,origin,DIM,planeTime,triangleDistance,timeShot,searchPlan,shotReasons};
+    update();resize();
+  })();
+  &lt;/script&gt;
+&lt;/div&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(
+        &quot;pagehide&quot;,
+        () =&gt; {
+          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+          window.removeEventListener(&quot;resize&quot;, sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  const initialGlobals = {
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>
