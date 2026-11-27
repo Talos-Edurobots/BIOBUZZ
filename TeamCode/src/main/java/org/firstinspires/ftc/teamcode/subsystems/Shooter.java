@@ -15,9 +15,9 @@ public class Shooter {
     // Select OPEN_LOOP here to use the power ramp in MainTeleOp.
     private static final ControlMode DEFAULT_CONTROL_MODE = ControlMode.VELOCITY;
     // Benchmark gains use normalized power and rad/s at a 12 V reference.
-    public static final double ENCODER_COUNTS_PER_REVOLUTION = 28.0;
-    public static final double VELOCITY_KS = 0.0516608255;
-    public static final double VELOCITY_KV = 0.00184979817118;
+    public static final double ENCODER_COUNTS_PER_REVOLUTION = 42.0;
+    public static final double VELOCITY_KS = 0.0690594245288;
+    public static final double VELOCITY_KV = 0.00243555778284;
     // Initial feedback gain, not a benchmark result. Tune on the robot in power/(rad/s).
     public static final double VELOCITY_KP = 0.01;
     public static final double DEFAULT_TARGET_RPM = 3000.0;
