@@ -33,9 +33,32 @@ android {
     }
 }
 
+def bundledFtcLoggerVersion = '1.0.0-rc.1-laptop.1'
+def ftcLoggerVersion = providers.gradleProperty('ftcloggerVersion').getOrElse(bundledFtcLoggerVersion)
+def stagedFtcLoggerRepository = providers.gradleProperty('ftcloggerRepository').orNull
+
+repositories {
+    if (stagedFtcLoggerRepository != null || ftcLoggerVersion == bundledFtcLoggerVersion) {
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = stagedFtcLoggerRepository != null ? 'stagedFtcLogger' : 'bundledFtcLogger'
+                    url = stagedFtcLoggerRepository != null
+                            ? uri(stagedFtcLoggerRepository)
+                            : rootProject.file('libs/ftclogger/repository').toURI()
+                }
+            }
+            filter { includeGroup('io.github.manosfps1pt') }
+        }
+    } else {
+        mavenLocal {
+            content { includeGroup('io.github.manosfps1pt') }
+        }
+    }
+}
+
 dependencies {
     implementation project(':FtcRobotController')
-    def ftcLoggerVersion = findProperty('ftcloggerVersion') ?: '1.0.0-rc.1-laptop.1'
     implementation "io.github.manosfps1pt:ftclogger-nextftc:${ftcLoggerVersion}"
 
     testImplementation 'junit:junit:4.13.2'

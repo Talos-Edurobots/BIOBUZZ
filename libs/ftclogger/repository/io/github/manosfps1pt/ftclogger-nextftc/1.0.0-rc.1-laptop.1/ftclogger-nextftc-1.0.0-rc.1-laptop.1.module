@@ -1,0 +1,124 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.manosfps1pt",
+    "module": "ftclogger-nextftc",
+    "version": "1.0.0-rc.1-laptop.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.11.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "io.github.manosfps1pt",
+          "module": "ftclogger-debugger",
+          "version": {
+            "requires": "1.0.0-rc.1-laptop.1"
+          }
+        },
+        {
+          "group": "dev.nextftc.v2",
+          "module": "hardware",
+          "version": {
+            "requires": "0.3.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ftclogger-nextftc-1.0.0-rc.1-laptop.1.aar",
+          "url": "ftclogger-nextftc-1.0.0-rc.1-laptop.1.aar",
+          "size": 19470,
+          "sha512": "3493c7ea169c9f59b848d2a4d50eea4bbfc40d10280f86a59b20bd7454d7c77df991e7bb5cc202c7c1bc25ee62a27151ec3c07ec9dc5184e552fd7e3af09c093",
+          "sha256": "956e78a89264b249bc8717b208c5dc43ab46ae01c90905153c36ffc0114ed717",
+          "sha1": "8b069a0d7b71cd85a8fe83c5b19590917d9470f8",
+          "md5": "81d5e110404a9a9764bf238af0ae5ed0"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.firstinspires.ftc",
+          "module": "Hardware",
+          "version": {
+            "requires": "11.2.1"
+          }
+        },
+        {
+          "group": "dev.frozenmilk.sinister",
+          "module": "Sloth",
+          "version": {
+            "requires": "0.3.2"
+          }
+        },
+        {
+          "group": "io.github.manosfps1pt",
+          "module": "ftclogger-debugger",
+          "version": {
+            "requires": "1.0.0-rc.1-laptop.1"
+          }
+        },
+        {
+          "group": "dev.nextftc.v2",
+          "module": "hardware",
+          "version": {
+            "requires": "0.3.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ftclogger-nextftc-1.0.0-rc.1-laptop.1.aar",
+          "url": "ftclogger-nextftc-1.0.0-rc.1-laptop.1.aar",
+          "size": 19470,
+          "sha512": "3493c7ea169c9f59b848d2a4d50eea4bbfc40d10280f86a59b20bd7454d7c77df991e7bb5cc202c7c1bc25ee62a27151ec3c07ec9dc5184e552fd7e3af09c093",
+          "sha256": "956e78a89264b249bc8717b208c5dc43ab46ae01c90905153c36ffc0114ed717",
+          "sha1": "8b069a0d7b71cd85a8fe83c5b19590917d9470f8",
+          "md5": "81d5e110404a9a9764bf238af0ae5ed0"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "ftclogger-nextftc-1.0.0-rc.1-laptop.1-sources.jar",
+          "url": "ftclogger-nextftc-1.0.0-rc.1-laptop.1-sources.jar",
+          "size": 8569,
+          "sha512": "da9ec5d1e2e062b841038eda87966f9889c0e2be786feda479b374247c807974846e9e18331cd222cf74db2476660da18ee7fe17318dfd02e9336cae007c9624",
+          "sha256": "eb89ccc348e38ad960c73b4d2866397fe0e7ea421395649f001524e3606a0297",
+          "sha1": "f13bf0b485c7868c7bd41d21e3fe409bc104d2c1",
+          "md5": "d28a297d040abd82a881ea918571f6ce"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import dev.nextftc.control.drive.DriveInput;
 import dev.nextftc.control.drive.MecanumKinematics;
@@ -14,6 +17,7 @@ public class Drivetrain {
     public final NextMotor frontRight;
     public final NextMotor backLeft;
     public final NextMotor backRight;
+    public Follower follower;
 
     private final MecanumKinematics kinematics = new MecanumKinematics();
 
@@ -46,13 +50,37 @@ public class Drivetrain {
         this.frontLeft.setDirection(NextMotor.Direction.REVERSE);
         this.backLeft.setDirection(NextMotor.Direction.REVERSE);
     }
+    public Drivetrain(Follower follower) {
+        this();
+        this.follower = follower;
+    }
 
-    /** Reads the sticks and sets all four motor powers once per OpMode loop. */
+    /** Uses the direction the robot is facing at START as field forward. */
+    public void resetFieldHeading() {
+        if (follower != null) {
+            follower.setPose(Pose.zero());
+        }
+    }
+
+    /** Left stick translates and right stick turns the robot. */
     public void drive(Gamepad gamepad) {
+        double forward = -gamepad.left_stick_y;
+        double right = gamepad.left_stick_x;
+        double clockwise = gamepad.right_stick_x;
+
+        if (follower != null) {
+            // Pedro uses left-positive strafe and counterclockwise-positive rotation.
+            follower.manual(ManualDrive.fieldCentric(
+                    forward,
+                    -right,
+                    -clockwise,
+                    follower.pose().heading()
+            ));
+            follower.update();
+            return;
+        }
         MecanumWheelPowers powers = kinematics.calculate(new DriveInput(
-                gamepad.left_stick_y,
-                -gamepad.left_stick_x,
-                -gamepad.right_stick_x
+                -forward, right, clockwise
         ));
         frontLeft.setThrottle(powers.getFrontLeft());
         frontRight.setThrottle(powers.getFrontRight());
@@ -61,6 +89,7 @@ public class Drivetrain {
     }
 
     public void stop() {
+        if (follower != null) {return;}
         frontLeft.setThrottle(0.0);
         frontRight.setThrottle(0.0);
         backLeft.setThrottle(0.0);

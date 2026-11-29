@@ -38,7 +38,7 @@ public class ServoSubsystemTest {
         verify(servo).setPosition(1.0);
         gate.toggle();
         assertEquals(Gate.State.CLOSED, gate.getState());
-        verify(servo, org.mockito.Mockito.times(2)).setPosition(1.0);
+        verify(servo).setPosition(0.4);
     }
 
     @Test

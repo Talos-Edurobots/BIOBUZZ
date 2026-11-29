@@ -38,13 +38,9 @@ Control Hub motor.
 
 ## Building from source
 
-BIOBUZZ pins `ftcloggerVersion` to `1.0.0-rc.1-laptop.1`, published to this
-machine's Maven local repository. To reproduce on another machine, use the
-sibling ftclogger checkout with the laptop-arm changes and publish all modules:
+The BIOBUZZ checkout includes the ftclogger modules for laptop startup and
+arming. Build the debug APK from the BIOBUZZ repository:
 
 ```powershell
-# In ftclogger
-./gradlew.bat publishReleasePublicationToMavenLocal :debugger:publishReleasePublicationToMavenLocal :nextftc:publishReleasePublicationToMavenLocal '-Pversion=1.0.0-rc.1-laptop.1'
-# In BIOBUZZ
 ./gradlew.bat :TeamCode:assembleDebug
 ```

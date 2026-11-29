@@ -5,6 +5,7 @@
 *.aab
 
 !libs/*.aar
+!/libs/ftclogger/repository/**/*.aar
 
 # Files for the ART/Dalvik VM
 *.dex

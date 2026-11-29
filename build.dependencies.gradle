@@ -1,13 +1,9 @@
 repositories {
-    mavenLocal()
-    // Keep the staged repository available for CI and local release checks.
-    if (project.hasProperty('ftcloggerRepository')) {
-        maven { url = uri(project.property('ftcloggerRepository')) }
-    }
     mavenCentral()
     google() // Needed for androidx
     maven {
         url 'https://repo.dairy.foundation/releases'
+        content { includeGroupByRegex(/dev\.frozenmilk(\..+)?/) }
     }
 }
 

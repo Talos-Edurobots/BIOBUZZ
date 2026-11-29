@@ -1,5 +1,10 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.pedropathing.follower.Follower;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+
 /** Per-OpMode state. A failed construction cleans up every initialized subsystem. */
 public final class Robot implements AutoCloseable {
     public Drivetrain drivetrain;
@@ -9,10 +14,12 @@ public final class Robot implements AutoCloseable {
     public Gate gate;
     public Flower flower;
     public CRWheel crWheel;
+    Follower follower;
     public Fos fos;
-    public Robot() {
+    public Robot(HardwareMap hwmap) {
         try {
-            drivetrain=new Drivetrain(); intake=new Intake(); shooter=new Shooter(); fos=new Fos();
+            follower = Constants.create(hwmap);
+            drivetrain=new Drivetrain(follower); intake=new Intake(); shooter=new Shooter(); fos=new Fos();
             turret=new Turret(); gate=new Gate(); flower=new Flower(); crWheel=new CRWheel();
         } catch (RuntimeException failure) {
             try { close(); } catch (RuntimeException cleanup) { failure.addSuppressed(cleanup); }

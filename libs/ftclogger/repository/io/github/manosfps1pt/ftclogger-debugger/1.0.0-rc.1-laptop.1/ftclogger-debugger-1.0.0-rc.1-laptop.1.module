@@ -1,0 +1,96 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.manosfps1pt",
+    "module": "ftclogger-debugger",
+    "version": "1.0.0-rc.1-laptop.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.11.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "io.github.manosfps1pt",
+          "module": "ftclogger",
+          "version": {
+            "requires": "1.0.0-rc.1-laptop.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ftclogger-debugger-1.0.0-rc.1-laptop.1.aar",
+          "url": "ftclogger-debugger-1.0.0-rc.1-laptop.1.aar",
+          "size": 68965,
+          "sha512": "2ca0d15e8b173f2cbdeca55b6dffa2c7a52b80ff310576ac3d9e3324b2681d38fcebadcee001852da8bf17af8f9caf9de12600edaa2758d38963e54ebfaf3483",
+          "sha256": "320bfbbd0d31e7c60346eae5cb1e81f0a7414dc3383927cbf61659279208ab1a",
+          "sha1": "ce2c8049a161cf4fdaff03547eb3912133b8dedd",
+          "md5": "81c6bed38a5a1ef7efc36bf1d3bc89b7"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "io.github.manosfps1pt",
+          "module": "ftclogger",
+          "version": {
+            "requires": "1.0.0-rc.1-laptop.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ftclogger-debugger-1.0.0-rc.1-laptop.1.aar",
+          "url": "ftclogger-debugger-1.0.0-rc.1-laptop.1.aar",
+          "size": 68965,
+          "sha512": "2ca0d15e8b173f2cbdeca55b6dffa2c7a52b80ff310576ac3d9e3324b2681d38fcebadcee001852da8bf17af8f9caf9de12600edaa2758d38963e54ebfaf3483",
+          "sha256": "320bfbbd0d31e7c60346eae5cb1e81f0a7414dc3383927cbf61659279208ab1a",
+          "sha1": "ce2c8049a161cf4fdaff03547eb3912133b8dedd",
+          "md5": "81c6bed38a5a1ef7efc36bf1d3bc89b7"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "ftclogger-debugger-1.0.0-rc.1-laptop.1-sources.jar",
+          "url": "ftclogger-debugger-1.0.0-rc.1-laptop.1-sources.jar",
+          "size": 29026,
+          "sha512": "46057c8a181ca0b8892b650011a1d2efc0cde07137bf59d3661e9bfba34d342a41added0cdec74ed3bb6581b497294e55c3b813711a46798f1873f5686ae79be",
+          "sha256": "b5b75e9358089bfa49a53da7f6334932c2fe0c30ca71ffaee9555ac811d16618",
+          "sha1": "8e53df8c6793f4d366e32947a70a227b5c39a70a",
+          "md5": "73aed8f2af31ee64154f14973b52597b"
+        }
+      ]
+    }
+  ]
+}

@@ -34,7 +34,7 @@ public class MainTeleOp extends OpMode {
         // NextMotor binds each new instance to a shared loop. Drop stale bindings first.
         NextMotor.Companion.getMotorEventLoop().clear();
         try {
-        robot = new Robot();
+        robot = new Robot(hardwareMap);
         LoggerConfig defaults = LoggerConfig.defaults();
         client = new StructuredRobotDataClient("Main TeleOp")
                 .configure(new LoggerConfig(defaults.robotId, defaults.transport, CAPTURE_HZ, 750,
@@ -71,6 +71,7 @@ public class MainTeleOp extends OpMode {
 
     @Override
     public void start() {
+        robot.drivetrain.resetFieldHeading();
         runtime.reset();
         client.markStarted();
         robot.turret.activate();

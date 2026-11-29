@@ -1,0 +1,740 @@
+{
+  "FtcRobotController/build.gradle": {
+    "mtime": 1792083086.3690295,
+    "seen": 1795290852.7288265,
+    "ast_hash": "a675e1fee2357b41de6751f7d8a6e9e0",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/BasicOmniOpMode_Linear.java": {
+    "mtime": 1790619278.6001873,
+    "seen": 1795290852.7288265,
+    "ast_hash": "b360c739d93e17040e8180313ff89b34",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/BasicOpMode_Iterative.java": {
+    "mtime": 1790619278.6001873,
+    "seen": 1795290852.7288265,
+    "ast_hash": "35e0b0ac15f5e40907cb5b5a79417d65",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/BasicOpMode_Linear.java": {
+    "mtime": 1790619278.6018429,
+    "seen": 1795290852.7288265,
+    "ast_hash": "fb34742f949cec2103fc9a02deec2069",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTag.java": {
+    "mtime": 1790619278.6028192,
+    "seen": 1795290852.7288265,
+    "ast_hash": "4bfcf1a4f218e381400aa39012fbee8a",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagEasy.java": {
+    "mtime": 1790619278.6028192,
+    "seen": 1795290852.7288265,
+    "ast_hash": "bd0ef9b9b01f3b04676f52496bc38c23",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagLocalization.java": {
+    "mtime": 1790619278.6038184,
+    "seen": 1795290852.7288265,
+    "ast_hash": "5fdc4c3e1c901666dff95134e175cf93",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagMultiPortal.java": {
+    "mtime": 1790619278.6038184,
+    "seen": 1795290852.7288265,
+    "ast_hash": "45adde4f376bbcff0cbfb2ef8a148450",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagOptimizeExposure.java": {
+    "mtime": 1790619278.6050851,
+    "seen": 1795290852.7288265,
+    "ast_hash": "068a2baf9d043827f80310623f0640cc",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptAprilTagSwitchableCameras.java": {
+    "mtime": 1790619278.6050851,
+    "seen": 1795290852.7288265,
+    "ast_hash": "002399b27d8481c03534023b5ef9f5d0",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptBlackboard.java": {
+    "mtime": 1790619278.6060812,
+    "seen": 1795290852.7288265,
+    "ast_hash": "7811c1e9240ace84ad2bb1b992e432c6",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptExploringIMUOrientation.java": {
+    "mtime": 1790619278.6060812,
+    "seen": 1795290852.7288265,
+    "ast_hash": "ec1c889ff0f5d0bf04119976a1bb9545",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadEdgeDetection.java": {
+    "mtime": 1790619278.6060812,
+    "seen": 1795290852.7288265,
+    "ast_hash": "920ae049b28a85b841f2e39c1b92b352",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadRumble.java": {
+    "mtime": 1790619278.6073172,
+    "seen": 1795290852.7288265,
+    "ast_hash": "ec0180d4832456be4cbc3ee983d3de8c",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptGamepadTouchpad.java": {
+    "mtime": 1790619278.6073172,
+    "seen": 1795290852.7288265,
+    "ast_hash": "4f279ff054a50703798eaac34b492038",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptLEDStick.java": {
+    "mtime": 1790619278.6086655,
+    "seen": 1795290852.7288265,
+    "ast_hash": "20ec0c46a779d35da22ede27b39b6fc2",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptMotorBulkRead.java": {
+    "mtime": 1790619278.6096785,
+    "seen": 1795290852.7288265,
+    "ast_hash": "2415391cbf01520efce441012ea0ff2c",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptNullOp.java": {
+    "mtime": 1790619278.610739,
+    "seen": 1795290852.7288265,
+    "ast_hash": "d87f19a642e40fcefc36fc49235e83e2",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptRampMotorSpeed.java": {
+    "mtime": 1790619278.610739,
+    "seen": 1795290852.7288265,
+    "ast_hash": "95cd98d56a4f4dbfd74223e10183a1d1",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptRevLED.java": {
+    "mtime": 1790619278.610739,
+    "seen": 1795290852.7288265,
+    "ast_hash": "0407b1e56c3ee7fc6a458f59d71ab093",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptRevSPARKMini.java": {
+    "mtime": 1790619278.6117454,
+    "seen": 1795290852.7288265,
+    "ast_hash": "d6ebd706cafe4012030f92419668964e",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptScanServo.java": {
+    "mtime": 1790619278.6117454,
+    "seen": 1795290852.7288265,
+    "ast_hash": "e6c1adecda8b9eade81400e154705c12",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsASJava.java": {
+    "mtime": 1790619278.6130068,
+    "seen": 1795290852.7288265,
+    "ast_hash": "ba65bc021f8860c39e13713bb511ea46",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsOnBotJava.java": {
+    "mtime": 1790619278.6130068,
+    "seen": 1795290852.7288265,
+    "ast_hash": "69ef37a1916408d4f8e8223401df75da",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptSoundsSKYSTONE.java": {
+    "mtime": 1790619278.6143184,
+    "seen": 1795290852.7288265,
+    "ast_hash": "a07eeec8558abefcaee7e35ef1fd0212",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptTelemetry.java": {
+    "mtime": 1790619278.6143184,
+    "seen": 1795290852.7288265,
+    "ast_hash": "390f08965307411f4710f631ad7a2ba1",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorLocator_Circle.java": {
+    "mtime": 1790619278.6154451,
+    "seen": 1795290852.7288265,
+    "ast_hash": "dedc827f8cf19324733dca6199c01652",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorLocator_Rectangle.java": {
+    "mtime": 1790619278.6154451,
+    "seen": 1795290852.7288265,
+    "ast_hash": "00df58e8fb79940c106af80850cff9c9",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/ConceptVisionColorSensor.java": {
+    "mtime": 1790619278.6166534,
+    "seen": 1795290852.7288265,
+    "ast_hash": "2eaca21f67ca1de8f7b7153e6efed779",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveByEncoder_Linear.java": {
+    "mtime": 1790619278.6175687,
+    "seen": 1795290852.7288265,
+    "ast_hash": "7c87ccb1966ffc40f088b204e0891fe8",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveByGyro_Linear.java": {
+    "mtime": 1790619278.6191082,
+    "seen": 1795290852.7288265,
+    "ast_hash": "7f94002fa57f428f2d833c5893629d17",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveByTime_Linear.java": {
+    "mtime": 1790619278.6191082,
+    "seen": 1795290852.7288265,
+    "ast_hash": "3e9d77a16c9fdaba077a370befc5cfc8",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveToAprilTagOmni.java": {
+    "mtime": 1790619278.6201093,
+    "seen": 1795290852.7288265,
+    "ast_hash": "454944c2140db373818c2e58354ef3c4",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveToAprilTagTank.java": {
+    "mtime": 1790619278.6201093,
+    "seen": 1795290852.7288265,
+    "ast_hash": "fc94be4f83e7a8a81cbc61f406309fb4",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotAutoDriveToLine_Linear.java": {
+    "mtime": 1790619278.6213744,
+    "seen": 1795290852.7288265,
+    "ast_hash": "06b37304538a82aa7d3ac51bd95900d3",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotTeleopMecanumFieldRelativeDrive.java": {
+    "mtime": 1790619278.6213744,
+    "seen": 1795290852.7288265,
+    "ast_hash": "4b3d3ae883597e85483737477cf7a31b",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotTeleopPOV_Linear.java": {
+    "mtime": 1790619278.6223729,
+    "seen": 1795290852.7288265,
+    "ast_hash": "2c0e4952ae438ff2b9f1748f4df0e914",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/RobotTeleopTank_Iterative.java": {
+    "mtime": 1790619278.6223729,
+    "seen": 1795290852.7288265,
+    "ast_hash": "c340dadf398d53857f92f84ee39327bc",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SampleRevBlinkinLedDriver.java": {
+    "mtime": 1790619278.6237948,
+    "seen": 1795290852.7288265,
+    "ast_hash": "46c6ed2d08a051d2762ce7fab8eb702e",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkIMUNonOrthogonal.java": {
+    "mtime": 1790619278.6237948,
+    "seen": 1795290852.7288265,
+    "ast_hash": "2d25cf5c81bb0ae0dd8959fdf4dfada0",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkIMUOrthogonal.java": {
+    "mtime": 1790619278.6247942,
+    "seen": 1795290852.7288265,
+    "ast_hash": "856f0dd5191e7ef7c97abfc194e25002",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorAndyMarkTOF.java": {
+    "mtime": 1790619278.6247942,
+    "seen": 1795290852.7288265,
+    "ast_hash": "272137f2ad95fb90dcfef0cafa888a33",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorBNO055IMU.java": {
+    "mtime": 1790619278.6247942,
+    "seen": 1795290852.7288265,
+    "ast_hash": "315626dceda9106e10c2d8df89ffe80a",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorBNO055IMUCalibration.java": {
+    "mtime": 1790619278.6259935,
+    "seen": 1795290852.7288265,
+    "ast_hash": "2476d641df36859794e1ea29fa50b5b9",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorColor.java": {
+    "mtime": 1790619278.6272347,
+    "seen": 1795290852.7288265,
+    "ast_hash": "96170bb2a94c219101d78efef9275319",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorDigitalTouch.java": {
+    "mtime": 1790619278.6272347,
+    "seen": 1795290852.7288265,
+    "ast_hash": "5f6c3d92dc1899165bc14d5aa98b2b1a",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorGoBildaPinpoint.java": {
+    "mtime": 1790619278.6283672,
+    "seen": 1795290852.7288265,
+    "ast_hash": "c0bbbd8e2dc32a9f511ff44b7763817e",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorHuskyLens.java": {
+    "mtime": 1790619278.632095,
+    "seen": 1795290852.7288265,
+    "ast_hash": "20959ab3ee3436d1052b20b926f95f38",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorIMUNonOrthogonal.java": {
+    "mtime": 1790619278.632095,
+    "seen": 1795290852.7288265,
+    "ast_hash": "d5af1c1ea3a104dfcd5c2c2d3feaaa93",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorIMUOrthogonal.java": {
+    "mtime": 1790619278.6330965,
+    "seen": 1795290852.7288265,
+    "ast_hash": "1b1c87c1311e1288c167bc0a61fa0781",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorKLNavxMicro.java": {
+    "mtime": 1790619278.6330965,
+    "seen": 1795290852.7288265,
+    "ast_hash": "5f9c52a4aad7576c629b5cce25f37658",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorLimelight3A.java": {
+    "mtime": 1790619278.6341047,
+    "seen": 1795290852.7288265,
+    "ast_hash": "33c7c4cd383a56f07b69da05cfd7c144",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRColor.java": {
+    "mtime": 1790619278.6341047,
+    "seen": 1795290852.7288265,
+    "ast_hash": "cc9d390010dc0cdb4f17337a539453da",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRGyro.java": {
+    "mtime": 1790619278.6351182,
+    "seen": 1795290852.7288265,
+    "ast_hash": "257a3a2b47d55c95f4e68dbc2d402e33",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMROpticalDistance.java": {
+    "mtime": 1790619278.6351182,
+    "seen": 1795290852.7288265,
+    "ast_hash": "b4bf9e9b2139152becb7a1eccd6bcb97",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorMRRangeSensor.java": {
+    "mtime": 1790619278.6376224,
+    "seen": 1795290852.7288265,
+    "ast_hash": "b25fa2e566819a897afbe7761b6d50b9",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorOctoQuad.java": {
+    "mtime": 1790619278.6376224,
+    "seen": 1795290852.7288265,
+    "ast_hash": "8d8a3d37ac1454c61710142b732925f5",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorOctoQuadAdv.java": {
+    "mtime": 1790619278.638621,
+    "seen": 1795290852.7288265,
+    "ast_hash": "c5c9e14eae9f6587ec6c0fcdb31ff72c",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorOctoQuadLocalization.java": {
+    "mtime": 1790619278.638621,
+    "seen": 1795290852.7288265,
+    "ast_hash": "5bb0d403d01c406dec4dec0799fd9b03",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorREV2mDistance.java": {
+    "mtime": 1790619278.6396172,
+    "seen": 1795290852.7288265,
+    "ast_hash": "d75ffbf3262ee3ed986ac5decd327d6c",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorSparkFunOTOS.java": {
+    "mtime": 1790619278.6396172,
+    "seen": 1795290852.7288265,
+    "ast_hash": "a2e2f72b6e0f1916d16e8a365cb0ebc1",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/SensorTouch.java": {
+    "mtime": 1790619278.6408024,
+    "seen": 1795290852.7288265,
+    "ast_hash": "debddb2a4bd460278eb1bb61d3048add",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/UtilityCameraFrameCapture.java": {
+    "mtime": 1790619278.6408024,
+    "seen": 1795290852.7288265,
+    "ast_hash": "b0dcc117c1884d082666901c47dd29e3",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/UtilityOctoQuadConfigMenu.java": {
+    "mtime": 1790619278.6419039,
+    "seen": 1795290852.7288265,
+    "ast_hash": "ccdfe824694c2d126be39fc17c2cbc32",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/externalhardware/ConceptExternalHardwareClass.java": {
+    "mtime": 1790619278.6419039,
+    "seen": 1795290852.7288265,
+    "ast_hash": "3d3831f14c32e69d4038b446d35e6f72",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/externalhardware/RobotHardware.java": {
+    "mtime": 1790619278.6430497,
+    "seen": 1795290852.7288265,
+    "ast_hash": "8190f925c28b0625a220d04b48050c5e",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/utilities/UtilityTestGamepad.java": {
+    "mtime": 1790619278.6454737,
+    "seen": 1795290852.7288265,
+    "ast_hash": "3df5af871a801b49a994b8b23ee28d52",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/utilities/UtilityTestHardware.java": {
+    "mtime": 1790619278.6465392,
+    "seen": 1795290852.7288265,
+    "ast_hash": "3490f860583077f147ee9e8c73d146e8",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/internal/FtcOpModeRegister.java": {
+    "mtime": 1790619278.6465392,
+    "seen": 1795290852.7288265,
+    "ast_hash": "98dadb380ee0fa888641773ec443c57d",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/internal/FtcRobotControllerActivity.java": {
+    "mtime": 1790619278.6476948,
+    "seen": 1795290852.7288265,
+    "ast_hash": "6949b21261c3699c5e479a14debe3252",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/internal/PermissionValidatorWrapper.java": {
+    "mtime": 1790619278.6491697,
+    "seen": 1795290852.7288265,
+    "ast_hash": "ebfad5f76f6f7e3fe2911f14fc5a2369",
+    "semantic_hash": ""
+  },
+  "TeamCode/build.gradle": {
+    "mtime": 1793375253.4144273,
+    "seen": 1795290852.7288265,
+    "ast_hash": "338fe86143e463359f4ff1ec3a9e8e8e",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/DataTransportSetup.java": {
+    "mtime": 1792955285.702699,
+    "seen": 1795290852.7288265,
+    "ast_hash": "eb7654045d22f25de4c6d818bbd53b10",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Debugger.java": {
+    "mtime": 1794585131.8149045,
+    "seen": 1795290852.7288265,
+    "ast_hash": "f52fb6af2af8208b18efe8267bd017e1",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/MainTeleOp.java": {
+    "mtime": 1795290547.892765,
+    "seen": 1795290852.7288265,
+    "ast_hash": "4e5ee9fc73adc1d6a843ff66072438f1",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/MechanismControls.java": {
+    "mtime": 1794586100.2591698,
+    "seen": 1795290852.7288265,
+    "ast_hash": "63c906b0c122f9b8937838f53e292519",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Constants.java": {
+    "mtime": 1792955285.7102091,
+    "seen": 1795290852.7288265,
+    "ast_hash": "88a1b1575ccbc7c9f93db4a2f6310b5b",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/Tuning.java": {
+    "mtime": 1792955285.7102091,
+    "seen": 1795290852.7288265,
+    "ast_hash": "f2b22df3d050e69f3e6dcf20856e5cf8",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/ForesightTuner.java": {
+    "mtime": 1792955285.7124815,
+    "seen": 1795290852.7288265,
+    "ast_hash": "6eb139d842d850a8a778552014cea794",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/MecanumTuner.java": {
+    "mtime": 1792955285.7124815,
+    "seen": 1795290852.7288265,
+    "ast_hash": "584c09525df712f06223b65cd5c3da00",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/OTOSTuner.java": {
+    "mtime": 1792955285.7144814,
+    "seen": 1795290852.7288265,
+    "ast_hash": "94ee4994040341e4effd840d04ad7126",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/OctoQuadTuner.java": {
+    "mtime": 1792955285.7134821,
+    "seen": 1795290852.7288265,
+    "ast_hash": "d8897cd8969ab2b5b43927d66242aa88",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/PinpointTuner.java": {
+    "mtime": 1792955285.7154815,
+    "seen": 1795290852.7288265,
+    "ast_hash": "e18e62bbba4498a4e0e3bc684eac1012",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/Tests.java": {
+    "mtime": 1792955285.7154815,
+    "seen": 1795290852.7288265,
+    "ast_hash": "af59215e0d9b5a4610946bd92bda961c",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/ThreeWheelIMUTuner.java": {
+    "mtime": 1792955285.7154815,
+    "seen": 1795290852.7288265,
+    "ast_hash": "949e951297c00d9a529d88f897cbfe77",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/ThreeWheelTuner.java": {
+    "mtime": 1792955285.7168505,
+    "seen": 1795290852.7288265,
+    "ast_hash": "c9ebe8858001a35526c5cdbc118270d8",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/pedro/procedures/TwoWheelTuner.java": {
+    "mtime": 1792955285.717851,
+    "seen": 1795290852.7288265,
+    "ast_hash": "d3a8bf5fa5a45de83dda6f143347a3db",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/CRWheel.java": {
+    "mtime": 1794586099.6985385,
+    "seen": 1795290852.7288265,
+    "ast_hash": "df2bddd76a6e4ca805ca404b5f744eeb",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Drivetrain.java": {
+    "mtime": 1793629916.226,
+    "seen": 1795290852.7288265,
+    "ast_hash": "fc226c9be33aa043d6fc9b7b5ee49e02",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Flower.java": {
+    "mtime": 1793380473.258,
+    "seen": 1795290852.7288265,
+    "ast_hash": "60e2ec53580b949e794e196bbef1911f",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Fos.java": {
+    "mtime": 1794585131.0532181,
+    "seen": 1795290852.7288265,
+    "ast_hash": "9caff1ace66a8787e1653ecb779995d9",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Gate.java": {
+    "mtime": 1794506479.779,
+    "seen": 1795290852.7288265,
+    "ast_hash": "8b0d0020ee8595fa7667aee1a71669d2",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Intake.java": {
+    "mtime": 1794586019.0177867,
+    "seen": 1795290852.7288265,
+    "ast_hash": "bf9ec926723271ea64d50708c0d24664",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Robot.java": {
+    "mtime": 1794579983.963,
+    "seen": 1795290852.7288265,
+    "ast_hash": "f6dfc07e5c779230c562469e8bc8c20a",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Shooter.java": {
+    "mtime": 1794586018.6209626,
+    "seen": 1795290852.7288265,
+    "ast_hash": "29829a1086a740bc406070361fe9e189",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Template.java": {
+    "mtime": 1792955285.722939,
+    "seen": 1795290852.7288265,
+    "ast_hash": "cf1caeb2a6756d26bcb6663c4850d448",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/subsystems/Turret.java": {
+    "mtime": 1792955285.722939,
+    "seen": 1795290852.7288265,
+    "ast_hash": "76d1e5f0060437f9fbcb31981550aaca",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/subsystems/ServoSubsystemTest.java": {
+    "mtime": 1793626458.4967828,
+    "seen": 1795290852.7288265,
+    "ast_hash": "44a09d6ab61542bfb89147ca597bc294",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/test/java/org/firstinspires/ftc/teamcode/subsystems/ShooterTest.java": {
+    "mtime": 1793626110.987734,
+    "seen": 1795290852.7288265,
+    "ast_hash": "c5dffbdbeb523a75649ba199e09ae4b6",
+    "semantic_hash": ""
+  },
+  "build.common.gradle": {
+    "mtime": 1792083086.4699943,
+    "seen": 1795290852.7288265,
+    "ast_hash": "4819b65edde6b41314043314e1ff5ccd",
+    "semantic_hash": ""
+  },
+  "build.dependencies.gradle": {
+    "mtime": 1793198820.6572268,
+    "seen": 1795290852.7288265,
+    "ast_hash": "862b517838dc7093402cf4fb2e86d27b",
+    "semantic_hash": ""
+  },
+  "build.gradle": {
+    "mtime": 1792926316.681,
+    "seen": 1795290852.7288265,
+    "ast_hash": "962734b060ecb14e0c820c36859843d7",
+    "semantic_hash": ""
+  },
+  "gradlew": {
+    "mtime": 1790619278.6781876,
+    "seen": 1795290852.7288265,
+    "ast_hash": "b84dad39ab1ea2c5421d4421fcf6fd06",
+    "semantic_hash": ""
+  },
+  "settings.gradle": {
+    "mtime": 1790619278.6803958,
+    "seen": 1795290852.7288265,
+    "ast_hash": "e80351aeba6423e05f3a8005b7756006",
+    "semantic_hash": ""
+  },
+  ".github/CONTRIBUTING.md": {
+    "mtime": 1790619278.59158,
+    "seen": 1795290852.7288265,
+    "ast_hash": "e698f009df7831f5a6758434309e24a8",
+    "semantic_hash": ""
+  },
+  ".github/PULL_REQUEST_TEMPLATE.md": {
+    "mtime": 1790619278.59158,
+    "seen": 1795290852.7288265,
+    "ast_hash": "bd97fd9138aa59510544a2e4a45ea322",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/readme.md": {
+    "mtime": 1790619278.6430497,
+    "seen": 1795290852.7288265,
+    "ast_hash": "0e004e02b4f4f7f8dfbbbfafcd6c76f4",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/java/org/firstinspires/ftc/robotcontroller/external/samples/sample_conventions.md": {
+    "mtime": 1790619278.6441624,
+    "seen": 1795290852.7288265,
+    "ast_hash": "1d744fce32529de97a2c2437bca6f007",
+    "semantic_hash": ""
+  },
+  "LAB_KV_TEST.md": {
+    "mtime": 1793375365.4363365,
+    "seen": 1795290852.7288265,
+    "ast_hash": "a144fc75aaebd3ace5c15092515a9d2a",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1793199894.6517985,
+    "seen": 1795290852.7288265,
+    "ast_hash": "e48a70db358018ea88be7aeccc5b3498",
+    "semantic_hash": ""
+  },
+  "SHOOTER_CONTROL.md": {
+    "mtime": 1793626215.9104917,
+    "seen": 1795290852.7288265,
+    "ast_hash": "a305145475ff0f5a8a272a3fbc860c41",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/java/org/firstinspires/ftc/teamcode/readme.md": {
+    "mtime": 1790619278.6663225,
+    "seen": 1795290852.7288265,
+    "ast_hash": "af83c427e4d052cf5b5614b24baebf04",
+    "semantic_hash": ""
+  },
+  "TeamCode/src/main/res/raw/readme.md": {
+    "mtime": 1790619278.6676986,
+    "seen": 1795290852.7288265,
+    "ast_hash": "67c96c97b9b670140fd1dfe876adfaf0",
+    "semantic_hash": ""
+  },
+  "configuration.md": {
+    "mtime": 1790619839.642738,
+    "seen": 1795290852.7288265,
+    "ast_hash": "deb8a8d88fb55a37ee240862b0ce54db",
+    "semantic_hash": ""
+  },
+  "doc/legal/AudioBlocksSounds.txt": {
+    "mtime": 1790619278.671672,
+    "seen": 1795290852.7288265,
+    "ast_hash": "db2d371547ea089aa449842826979289",
+    "semantic_hash": ""
+  },
+  "doc/legal/Exhibit A - LEGO Open Source License Agreement.txt": {
+    "mtime": 1790619278.6730988,
+    "seen": 1795290852.7288265,
+    "ast_hash": "5a1747dee5745929495cca185e569473",
+    "semantic_hash": ""
+  },
+  "libs/README.txt": {
+    "mtime": 1790619278.6793287,
+    "seen": 1795290852.7288265,
+    "ast_hash": "1679921576aa87860fec3aeff7b9b046",
+    "semantic_hash": ""
+  },
+  "doc/legal/LEGO Open Source License.pdf": {
+    "mtime": 1790619278.675048,
+    "seen": 1795290852.7288265,
+    "ast_hash": "d2a8421a3763d402d48c8c53c1b5554a",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/res/drawable-xhdpi/icon_menu.png": {
+    "mtime": 1790619278.6503592,
+    "seen": 1795290852.7288265,
+    "ast_hash": "a102e12482c0295d6e11fb6216e93a0b",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/res/drawable-xhdpi/icon_robotcontroller.png": {
+    "mtime": 1790619278.6516562,
+    "seen": 1795290852.7288265,
+    "ast_hash": "5304bec04f011d9d8f6757c5fec3ab4c",
+    "semantic_hash": ""
+  },
+  "doc/media/PullRequest.PNG": {
+    "mtime": 1790619278.675048,
+    "seen": 1795290852.7288265,
+    "ast_hash": "9325136677ef409f63202045def2556b",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/res/raw/gold.wav": {
+    "mtime": 1790619278.6551533,
+    "seen": 1795290852.7288265,
+    "ast_hash": "e653e8151b42123f398730dfad9d85dd",
+    "semantic_hash": ""
+  },
+  "FtcRobotController/src/main/res/raw/silver.wav": {
+    "mtime": 1790619278.656181,
+    "seen": 1795290852.7288265,
+    "ast_hash": "6b3744e29dd5cd82ca032082589fbe32",
+    "semantic_hash": ""
+  }
+}

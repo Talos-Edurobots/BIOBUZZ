@@ -5,10 +5,39 @@ This repository contains the public FTC SDK for the BIOBUZZ (2026-2027) competit
 ## Welcome!
 This GitHub repository contains the source code that is used to build an Android app to control a *FIRST* Tech Challenge competition robot.  To use this SDK, download/clone the entire project to your local computer.
 
-## Requirements
-To use this Android Studio project, you will need Android Studio Narwhal 3 Feature Drop or later.
+## Build BIOBUZZ from a fresh clone
 
-To program your robot in Blocks or OnBot Java, you do not need Android Studio.
+1. Install the Android SDK through Android Studio and accept the SDK licenses.
+   BIOBUZZ uses SDK Platform 30, Build Tools 36.0.0, and NDK 21.3.6528147.
+   Gradle can download missing SDK packages once their licenses are accepted.
+   [Android SDK setup](https://developer.android.com/studio/intro/update)
+2. Use JDK 17 for the terminal build. Set `JAVA_HOME` to the JDK folder if
+   your terminal uses a different Java version. If the terminal cannot find
+   the Android SDK, set `ANDROID_HOME` to the SDK location shown in SDK
+   Manager. For IDE sync, use a version of Android Studio that supports
+   Android Gradle Plugin 9.4, such as Quail 4.
+   [Android Studio compatibility](https://developer.android.com/studio/releases#android_gradle_plugin_and_android_studio_compatibility)
+3. Clone BIOBUZZ and open its root folder.
+
+   ```sh
+   git clone https://github.com/Talos-Edurobots/BIOBUZZ.git
+   cd BIOBUZZ
+   ```
+
+4. Run the wrapper from that folder. On Windows, use PowerShell.
+
+   ```powershell
+   .\gradlew.bat build
+   ```
+
+   On macOS or Linux, run `./gradlew build`.
+
+The first build downloads Gradle and the public dependencies. The three pinned
+FTC Logger modules are included in `libs/ftclogger/repository`. After
+`BUILD SUCCESSFUL`, the debug APK is at
+`TeamCode/build/outputs/apk/debug/TeamCode-debug.apk`.
+GitHub Actions runs the same build with empty Gradle and Maven caches on
+Windows and Linux. [Clean Android build](.github/workflows/build.yml)
 
 ## Getting Started
 If you are new to robotics or new to the *FIRST* Tech Challenge, then you should consider reviewing the [FTC Blocks Tutorial](https://ftc-docs.firstinspires.org/programming_resources/blocks/Blocks-Tutorial.html) to get familiar with how to use the control system:
@@ -17,20 +46,28 @@ If you are new to robotics or new to the *FIRST* Tech Challenge, then you should
 
 Even if you are an advanced Java programmer, it is helpful to start with the [FTC Blocks tutorial](https://ftc-docs.firstinspires.org/programming_resources/blocks/Blocks-Tutorial.html), and then migrate to the [OnBot Java Tool](https://ftc-docs.firstinspires.org/programming_resources/onbot_java/OnBot-Java-Tutorial.html) or to [Android Studio](https://ftc-docs.firstinspires.org/programming_resources/android_studio_java/Android-Studio-Tutorial.html) afterwards.
 
-## Downloading the Project
-If you are an Android Studio programmer, there are several ways to download this repo.  Note that if you use the Blocks or OnBot Java Tool to program your robot, then you do not need to download this repository.
+## Your first BIOBUZZ autonomous
 
-* If you are a git user, you can clone the most current version of the repository:
+Open [TrainingAuto.java](TeamCode/src/main/java/org/firstinspires/ftc/teamcode/TrainingAuto.java).
+It uses the same `Robot` as Main TeleOp and follows three paths to pick up,
+score, and park.
 
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;git clone https://github.com/FIRST-Tech-Challenge/FtcRobotController.git</p>
-
-* Or, if you prefer, you can use the "Download Zip" button available through the main repository page.  Downloading the project as a .ZIP file will keep the size of the download manageable.
-
-* You can also download the project folder (as a .zip or .tar.gz archive file) from the Downloads subsection of the [Releases](https://github.com/FIRST-Tech-Challenge/FtcRobotController/releases) page for this repository.
-
-* The Releases page also contains prebuilt APKs.
-
-Once you have downloaded and uncompressed (if needed) your folder, you can use Android Studio to import the folder  ("Import project (Eclipse ADT, Gradle, etc.)").
+1. Read the four poses at the top, then `buildPaths()`. Each `line(a, b)`
+   connects two poses. A pose contains X and Y in inches and heading in degrees.
+2. Read the numbered cases in `autonomousPathUpdate()` in order. `pathState`
+   picks the current step. `follower.follow(...)` starts a path, `loop()`
+   keeps it moving, and `!follower.following()` means that leg is done.
+3. To test, remove `@Disabled`, leave `RUN_MECHANISMS` off, and deploy.
+   Start in a clear practice area with the robot at `startPose` and its front
+   pointing along positive X. On the Driver Station, select **Training Auto**,
+   press **INIT**, then **START**. Watch **Step** and **Pose**. Press **STOP**
+   if the robot stalls or goes the wrong way.
+4. Try changing the X coordinate of `parkPose` from `30` to `24`. Rebuild,
+   deploy, and start from the same mark to see what changed.
+5. When the paths work, set `RUN_MECHANISMS` to `true` and repeat with the
+   robot empty. Step 1 starts the shooter on the way to score. Step 2 waits
+   for the shooter to reach speed before opening the gate. The wheel command
+   in step 0 is optional and can be uncommented for a practice run.
 
 ## Getting Help
 ### User Documentation and Tutorials
@@ -1785,21 +1822,15 @@ Changes include:
 
 ## Local ftclogger development
 
-From the ftclogger checkout, install its tested artifacts into Maven Local:
+Publish all three modules under a new version from the ftclogger checkout, then
+build BIOBUZZ with that version:
 
 ```powershell
-.\scripts\install-local.bat
-```
-
-BIOBUZZ defaults to `ftclogger-nextftc:1.0.0-rc.1`. If you replace artifacts at the same version, refresh Gradle's cache:
-
-```powershell
-.\gradlew.bat --refresh-dependencies :TeamCode:assembleDebug :TeamCode:testDebugUnitTest
-```
-
-To install and use another version, pass it to the script and BIOBUZZ:
-
-```powershell
+# In ftclogger
 .\scripts\install-local.bat 1.0.0-local.2
+# In BIOBUZZ
 .\gradlew.bat --refresh-dependencies -PftcloggerVersion=1.0.0-local.2 :TeamCode:assembleDebug
 ```
+
+To test a staged Maven repository, pass `-PftcloggerRepository=<path-or-url>`.
+The staged repository must contain all three modules for the selected version.

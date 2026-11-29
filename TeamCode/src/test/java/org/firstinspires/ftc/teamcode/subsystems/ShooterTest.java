@@ -44,8 +44,8 @@ public class ShooterTest {
         shooter.update();
     }
     @Test public void benchmarkGainsAndEncoderScaleConfiguredWithoutStarting() {
-        assertEquals(0.141200930894, constants.getKS(), 1e-12);
-        assertEquals(0.00146941352322, constants.getKV(), 1e-14);
+        assertEquals(0.0690594245288, constants.getKS(), 1e-12);
+        assertEquals(0.00243555778284, constants.getKV(), 1e-14);
         assertTrue(constants.getKP() > 0);
         assertEquals(0, constants.getKI(), 0);
         assertEquals(0, constants.getKD(), 0);
@@ -53,7 +53,7 @@ public class ShooterTest {
         Shooter configured = new Shooter(mockMotor, mockHood, clock::get);
         ArgumentCaptor<Angle> angle = ArgumentCaptor.forClass(Angle.class);
         verify(mockMotor).setAnglePerCount(angle.capture());
-        assertEquals(2 * Math.PI / 28, angle.getValue().getBaseUnitMagnitude(), 1e-12);
+        assertEquals(2 * Math.PI / 42, angle.getValue().getBaseUnitMagnitude(), 1e-12);
         assertEquals(3000, configured.getTargetRpm(), 0);
         assertEquals(0, configured.getCommandedRpm(), 0);
         assertSame(shooter, Shooter.get());
@@ -162,12 +162,12 @@ public class ShooterTest {
     }
 
     @Test
-    public void changeHoodPosition_lowerBound_clampsToHalf() {
-        shooter.changeHoodPosition(-0.3); // 0.5 - 0.3 = 0.2 -> clamped to 0.5
+    public void changeHoodPosition_lowerBound_clampsToZero() {
+        shooter.changeHoodPosition(-0.8);
 
         verify(mockHood).enable();
         ArgumentCaptor<Double> captor = ArgumentCaptor.forClass(Double.class);
         verify(mockHood).setPosition(captor.capture());
-        assertEquals(0.5, captor.getValue(), 1e-6);
+        assertEquals(0.0, captor.getValue(), 1e-6);
     }
 }
