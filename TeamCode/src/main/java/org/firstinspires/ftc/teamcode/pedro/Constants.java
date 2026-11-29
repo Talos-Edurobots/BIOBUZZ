@@ -35,19 +35,7 @@ public class Constants {
         c.globalDistanceUnit.set(DistanceUnit.INCH);
         c.offsetUnits.set(DistanceUnit.INCH);
     });
-    @Tuner
-    public static Procedure mecanumTuner() {
-        return new MecanumTuner();
-    }
-    @Tuner
-    public static Procedure pinpointTuner() {
-        return new PinpointTuner();
-    }
-    @Tuner
-    public static Procedure foresightTuner() {
-        return new ForesightTuner((hardwareMap) -> new PinpointLocalizer(hardwareMap, Constants.localizerConfig), (hardwareMap) -> new Mecanum(hardwareMap, Constants.drivetrainConfig));
 
-    }
     public static MecanumConfig drivetrainConfig = new MecanumConfig(c -> {
         c.frontLeftName.set("e1");
         c.frontRightName.set("c2");
