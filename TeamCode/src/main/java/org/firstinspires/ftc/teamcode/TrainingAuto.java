@@ -29,7 +29,7 @@ import static com.pedropathing.api.Paths.line;
 @Disabled
 @Autonomous(name = "Training Auto", group = "Training")
 public final class TrainingAuto extends OpMode {
-        // =========================================================================
+    // =========================================================================
     // 1. ΡΥΘΜΙΣΕΙΣ & ΣΗΜΕΙΑ ΠΙΣΤΑΣ (ΕΔΩ ΑΛΛΑΖΟΥΜΕ ΤΗ ΔΙΑΔΡΟΜΗ ΜΑΣ)
     // =========================================================================
 
@@ -37,6 +37,13 @@ public final class TrainingAuto extends OpMode {
     // false = κινείται μόνο το drivetrain
     // true  = δουλεύουν και όλοι οι μηχανισμοί (intake, shooter, gate κ.λπ.)
     private static final boolean RUN_MECHANISMS = false; // Drive only on the first test.
+
+    // Διακόπτης Debugging βήμα-βήμα (μέχρι ποιο βήμα θα τρέξει το auto):
+    // 1 = τρέχει μόνο τη 1η διαδρομή (case 0) και σταματάει μόλις φτάσει στο pickupPose
+    // 2 = τρέχει διαδρομές 1 + 2 και σταματάει μόλις φτάσει στο scorePose
+    // 3 = τρέχει 1 + 2 + άνοιγμα/κλείσιμο gate και σταματάει πριν το park
+    // 4 = τρέχει ΟΛΟ το αυτόνομο μέχρι το parkPose
+    private static final int STOP_AT_STEP = 4;
 
     // Φτιάχνουμε poses με γωνίες σε ΜΟΙΡΕΣ (degrees) αντί για ακτίνια (radians)
     // Each pose is (x in inches, y in inches, heading in degrees).
@@ -66,7 +73,7 @@ public final class TrainingAuto extends OpMode {
     private int pathState; // Σε ποιο βήμα (case) της μηχανής καταστάσεων βρισκόμαστε
     private final ElapsedTime gateTimer = new ElapsedTime(); // Χρονόμετρο (αντί για sleep!)
 
-     // =========================================================================
+    // =========================================================================
     // 3. INIT - Τρέχει ΜΙΑ ΦΟΡΑ όταν πατάμε το κουμπί INIT στο Driver Station
     // =========================================================================
     @Override
@@ -81,21 +88,21 @@ public final class TrainingAuto extends OpMode {
 
         // Χτίζουμε όλες τις διαδρομές (Paths)
         buildPaths();
-         // Λέμε στο Pedro Pathing σε ποιο σημείο της πίστας ξεκινάει το ρομπότ
+        // Λέμε στο Pedro Pathing σε ποιο σημείο της πίστας ξεκινάει το ρομπότ
         follower.setPose(startPose);
 
         // Ξεκινάμε από το βήμα 0 στο state machine
         pathState = 0;
-    } 
-    
-   // Ενώνουμε τα σημεία (Poses) σε ευθείες διαδρομές (Paths)
+    }
+
+    // Ενώνουμε τα σημεία (Poses) σε ευθείες διαδρομές (Paths)
     private void buildPaths() {
         toPickup = line(startPose, pickupPose);
         toScore = line(pickupPose, scorePose);
         toPark = line(scorePose, parkPose);
     }
 
-     // =========================================================================
+    // =========================================================================
     // 4. Η "ΚΑΡΔΙΑ" ΤΟΥ ΑΥΤΟΝΟΜΟΥ (Μηχανή Καταστάσεων / State Machine)
     // Καλείται ξανά και ξανά μέσα από τη loop().
     // =========================================================================
@@ -113,13 +120,14 @@ public final class TrainingAuto extends OpMode {
                 break;
 
             case 1: // ΒΗΜΑ 1: Μόλις φτάσεις στο pickup, σταμάτα το intake, ετοίμασε shooter & πήγαινε στο score
-                 // Το !follower.following() γίνεται true ΟΤΑΝ το ρομπότ ολοκληρώσει τη διαδρομή
+                // Το !follower.following() γίνεται true ΟΤΑΝ το ρομπότ ολοκληρώσει τη διαδρομή
                 if (!follower.following()) {
+                    if (STOP_AT_STEP <= 1) { requestOpModeStop(); break; } // Σταματάει εδώ αν STOP_AT_STEP == 1
                     if (RUN_MECHANISMS) {
                         robot.intake.stop();
                         robot.crWheel.stop();
                         robot.flower.deactivate();
-                         // Ετοιμάζουμε τον πυργίσκο (turret) και τον εκτοξευτή (shooter) εν κινήσει!
+                        // Ετοιμάζουμε τον πυργίσκο (turret) και τον εκτοξευτή (shooter) εν κινήσει!
                         robot.turret.activate();
                         robot.turret.setPosition(0.5);
                         robot.shooter.setHoodPosition(0.5);
@@ -135,6 +143,7 @@ public final class TrainingAuto extends OpMode {
                 // ΒΗΜΑ 2: Μόλις φτάσεις στο score ΚΑΙ ο shooter πιάσει στροφές, άνοιξε το gate
                 // Περιμένουμε: (1) να τελειώσει η διαδρομή ΚΑΙ (2) είτε να μην τρέχουν μηχανισμοί είτε ο shooter να είναι στις σωστές στροφές
                 if (!follower.following() && (!RUN_MECHANISMS || robot.shooter.isAtSpeed())) {
+                    if (STOP_AT_STEP <= 2) { requestOpModeStop(); break; } // Σταματάει εδώ αν STOP_AT_STEP == 2
                     if (RUN_MECHANISMS) robot.gate.activate(); // Άνοιξε το gate για να εκτοξεύσει
                     gateTimer.reset(); // Μηδένισε το χρονόμετρο για να μετρήσουμε 0.5 δευτερόλεπτα
                     pathState = 3; // Πήγαινε στο βήμα 3
@@ -148,6 +157,7 @@ public final class TrainingAuto extends OpMode {
                         robot.gate.deactivate();
                         robot.shooter.stop();
                     }
+                    if (STOP_AT_STEP <= 3) { requestOpModeStop(); break; } // Σταματάει εδώ αν STOP_AT_STEP == 3
                     follower.follow(toPark); // Ξεκίνα τη διαδρομή toPark
                     pathState = 4; // Πήγαινε στο βήμα 4
                 }
@@ -160,11 +170,11 @@ public final class TrainingAuto extends OpMode {
         }
     }
 
-    
-// =========================================================================
+
+    // =========================================================================
     // 5. LOOP - Τρέχει ΣΥΝΕΧΕΙΑ από τη στιγμή που πατάμε PLAY μέχρι το STOP
     // (Αυτό το κομμάτι συνήθως ΔΕΝ χρειάζεται να το αλλάζουμε)
-// =========================================================================
+    // =========================================================================
     @Override
     public void loop() {
         // FTC calls loop() repeatedly. Pedro and the shooter both need updates to keep moving.
@@ -176,6 +186,7 @@ public final class TrainingAuto extends OpMode {
         // Ενημέρωση LED (fos) και οθόνης του Driver Station (Telemetry) για debugging
         if (RUN_MECHANISMS) robot.fos.showGateState(robot.gate.getState());
         telemetry.addData("Step", pathState); // Δείχνει σε ποιο case είμαστε
+        telemetry.addData("Stop At", STOP_AT_STEP); // Δείχνει μέχρι ποιο βήμα θα τρέξει
         telemetry.addData("Pose", follower.pose()); // Δείχνει πού νομίζει το ρομπότ ότι είναι
         telemetry.update();
     }
