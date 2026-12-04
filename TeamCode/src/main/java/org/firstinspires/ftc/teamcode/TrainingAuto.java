@@ -26,7 +26,7 @@ import static com.pedropathing.api.Paths.line;
 // ΠΡΟΣΟΧΗ: Το @Disabled κρύβει το πρόγραμμα από το Driver Station!
 // Όταν φτιάξουμε το auto για να το δούμε και να το επιλέξουμε, σβήνουμε
 //ή σχολιάστε (//) τη γραμμή @Disabled.
-@Disabled
+//@Disabled
 @Autonomous(name = "Training Auto", group = "Training")
 public final class TrainingAuto extends OpMode {
     // =========================================================================
@@ -43,7 +43,7 @@ public final class TrainingAuto extends OpMode {
     // 2 = τρέχει διαδρομές 1 + 2 και σταματάει μόλις φτάσει στο scorePose
     // 3 = τρέχει 1 + 2 + άνοιγμα/κλείσιμο gate και σταματάει πριν το park
     // 4 = τρέχει ΟΛΟ το αυτόνομο μέχρι το parkPose
-    private static final int STOP_AT_STEP = 4;
+    private static final int STOP_AT_STEP = 2;
 
     // Φτιάχνουμε poses με γωνίες σε ΜΟΙΡΕΣ (degrees) αντί για ακτίνια (radians)
     // Each pose is (x in inches, y in inches, heading in degrees).
@@ -56,9 +56,9 @@ public final class TrainingAuto extends OpMode {
     //https://visualizer.pedropathing.com/
     // Ορίζουμε τα βασικά σημεία του αυτόνομου: 
     //poses.of(X σε ίντσες, Y σε ίντσες, Γωνία σε μοίρες)
-    private final Pose startPose = poses.of(0, 0, 0); // αφετηρία, shoot1 
-    private final Pose pickupPose = poses.of(18, 0, 0); // σημείο συλλογής 1
-    private final Pose scorePose = poses.of(18, 18, 0); // σημείο shoot 2
+    private final Pose startPose = poses.of(56, 11, 180); // αφετηρία, shoot1
+    private final Pose pickupPose = poses.of(10, 15, 180); // σημείο συλλογής 1
+    private final Pose scorePose = poses.of(57, 127, 270); // σημείο shoot 2
     private final Pose parkPose = poses.of(30, 18, 0);
 
     // Δηλώνουμε τις διαδρομές που θα ενώσουν τα παραπάνω σημεία
@@ -97,9 +97,9 @@ public final class TrainingAuto extends OpMode {
 
     // Ενώνουμε τα σημεία (Poses) σε ευθείες διαδρομές (Paths)
     private void buildPaths() {
-        toPickup = line(startPose, pickupPose);
-        toScore = line(pickupPose, scorePose);
-        toPark = line(scorePose, parkPose);
+        toPickup = line(startPose, pickupPose).linear(startPose, pickupPose);
+        toScore = line(pickupPose, scorePose).linear(pickupPose, scorePose);
+        toPark = line(scorePose, parkPose).linear(scorePose, parkPose);
     }
 
     // =========================================================================
