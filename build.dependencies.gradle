@@ -24,7 +24,8 @@ dependencies {
     // The hardware artifact declares Sloth as runtime-only, so add it here
     // to make those types available to TeamCode's compiler.
     implementation 'dev.frozenmilk.sinister:Sloth:0.3.2'
+    implementation 'com.pedropathing:core:3.0.2'
     implementation 'com.pedropathing:revhub:3.0.2'
-    implementation 'com.pedropathing:tuning:1.0.2'
+    implementation 'com.pedropathing:tuning:1.0.3'
 }
 

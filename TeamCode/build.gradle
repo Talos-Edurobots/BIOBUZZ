@@ -59,7 +59,7 @@ repositories {
 
 dependencies {
     implementation project(':FtcRobotController')
-    implementation "io.github.manosfps1pt:ftclogger-nextftc:${ftcLoggerVersion}"
+    implementation "com.github.manosfps1pt:ftclogger:main-SNAPSHOT"
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.mockito:mockito-core:5.11.0'
