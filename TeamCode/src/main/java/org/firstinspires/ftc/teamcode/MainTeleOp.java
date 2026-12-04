@@ -155,7 +155,8 @@ public class MainTeleOp extends OpMode {
                 robot.shooter.hardware().getCurrent().getMagnitude());
         telemetry.addData("Shooter compensation voltage", "%.2f V", robot.shooter.getSupplyVoltage());
         telemetry.addData("Shooter voltage valid", robot.shooter.isVoltageValid());
-        telemetry.addData("Logger", client.isConnected() ? "Connected" : "Connecting");
+        telemetry.addData("Logger", "%s / %s", client.transportMode(), client.status());
+        telemetry.addData("Logger sample interval", "%.1f ms requested", 1000.0 / CAPTURE_HZ);
         telemetry.addData("Logger queue / dropped", "%d / %d", client.getQueuedPacketCount(), client.getDroppedPacketCount());
         telemetry.addData("Logger error", client.getLastError());
         telemetry.update();

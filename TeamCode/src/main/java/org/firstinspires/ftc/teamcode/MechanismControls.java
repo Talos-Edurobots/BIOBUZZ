@@ -1,4 +1,4 @@
-﻿package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode;
 
 import android.os.SystemClock;
 import dev.nextftc.hardware.actuators.NextMotor;
@@ -57,9 +57,13 @@ final class MechanismControls implements Tool {
 
     @Override public void init(ToolContext context) { this.context = context; }
     @Override public void start() { }
+    @Override public long maxActiveDurationMs() { return 30_000; }
 
     @Override
     public ParameterResult setParameter(String id, double value, int ttlMs) {
+        if (!context.authorized.getAsBoolean()) {
+            return ParameterResult.rejected("NOT_ARMED", "Arm the tool to change mechanism output");
+        }
         switch (id) {
             case HOOD_POSITION:
                 shooter().setHoodPosition(value);
@@ -91,6 +95,10 @@ final class MechanismControls implements Tool {
         switch (request.getCommandId()) {
             case GATE_OPEN:
             case GATE_CLOSE:
+                if (!context.authorized.getAsBoolean()) {
+                    return response.setResult(DebugCommandResult.DEBUG_COMMAND_REJECTED)
+                            .setMessage("Arm the tool to move the gate").build();
+                }
                 if (gate == null) gate = new Gate();
                 if (indicator == null) indicator = new Fos();
                 if (GATE_OPEN.equals(request.getCommandId())) gate.activate();
@@ -144,7 +152,9 @@ final class MechanismControls implements Tool {
 
     @Override
     public void loop() {
-        if (shooter != null && shooter.isRunning()) {
+        if (!context.authorized.getAsBoolean()) {
+            stopOutput();
+        } else if (shooter != null && shooter.isRunning()) {
             shooter.update();
             shooter.hardware().update();
         }

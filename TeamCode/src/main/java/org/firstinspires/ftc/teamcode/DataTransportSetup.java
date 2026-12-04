@@ -15,7 +15,8 @@ public final class DataTransportSetup extends OpMode {
 
     @Override
     public void init() {
-
+        selected = DataTransportMode.current();
+        render();
     }
 
     @Override
