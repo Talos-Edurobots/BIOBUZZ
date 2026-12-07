@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
@@ -70,12 +71,19 @@ public class Drivetrain {
 
         if (follower != null) {
             // Pedro uses left-positive strafe and counterclockwise-positive rotation.
-            follower.manual(ManualDrive.fieldCentric(
+//            follower.manual(ManualDrive.fieldCentric(
+//                    forward,
+//                    -right,
+//                    -clockwise,
+//                    follower.pose().heading()
+//            ));
+            DrivePowers powers = ManualDrive.fieldCentric(
                     forward,
                     -right,
                     -clockwise,
                     follower.pose().heading()
-            ));
+            );
+            ManualDrive.driveOrHold(follower, powers);
             follower.update();
             return;
         }

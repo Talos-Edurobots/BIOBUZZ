@@ -91,16 +91,13 @@ public class MainTeleOp extends OpMode {
 
         if (gamepad1.aWasPressed()) {
             robot.intake.intake(1.0);
-            robot.crWheel.setPower(-1.0);
         }
 
         if (gamepad1.yWasPressed()) {
             robot.intake.outtake(1.0);
-            robot.crWheel.setPower(1.0);
         }
         if (gamepad1.bWasPressed()) {
             robot.intake.stop();
-            robot.crWheel.stop();
         }
         if (gamepad1.rightTriggerWasPressed()) robot.gate.toggle();
         robot.fos.showGateState(robot.gate.getState());

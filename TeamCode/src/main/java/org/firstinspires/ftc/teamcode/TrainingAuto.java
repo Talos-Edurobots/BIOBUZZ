@@ -21,6 +21,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 // Συντόμευση για να γράφουμε line(...) αντί για Paths.line(...)
 import static com.pedropathing.api.Paths.line;
+import static com.pedropathing.api.Paths.path;
 
 
 // ΠΡΟΣΟΧΗ: Το @Disabled κρύβει το πρόγραμμα από το Driver Station!
@@ -43,7 +44,7 @@ public final class TrainingAuto extends OpMode {
     // 2 = τρέχει διαδρομές 1 + 2 και σταματάει μόλις φτάσει στο scorePose
     // 3 = τρέχει 1 + 2 + άνοιγμα/κλείσιμο gate και σταματάει πριν το park
     // 4 = τρέχει ΟΛΟ το αυτόνομο μέχρι το parkPose
-    private static final int STOP_AT_STEP = 2;
+    private static final int STOP_AT_STEP = 5;
 
     // Φτιάχνουμε poses με γωνίες σε ΜΟΙΡΕΣ (degrees) αντί για ακτίνια (radians)
     // Each pose is (x in inches, y in inches, heading in degrees).
@@ -57,12 +58,14 @@ public final class TrainingAuto extends OpMode {
     // Ορίζουμε τα βασικά σημεία του αυτόνομου: 
     //poses.of(X σε ίντσες, Y σε ίντσες, Γωνία σε μοίρες)
     private final Pose startPose = poses.of(56, 11, 180); // αφετηρία, shoot1
-    private final Pose pickupPose = poses.of(10, 15, 180); // σημείο συλλογής 1
+    private final Pose pickupPose = poses.of(10, 11, 180); // σημείο συλλογής 1
     private final Pose scorePose = poses.of(57, 127, 270); // σημείο shoot 2
-    private final Pose parkPose = poses.of(30, 18, 0);
+    private final Pose turnPose = poses.of(25, 15, -113);
+    private final Pose endPose = poses.of(56, 123, -90);
+
 
     // Δηλώνουμε τις διαδρομές που θα ενώσουν τα παραπάνω σημεία
-    private Path toPickup, toScore, toPark;
+    private Path toPickup, toScore, toTurn, toLeave, toEnd;
 
 
     // =========================================================================
@@ -98,8 +101,9 @@ public final class TrainingAuto extends OpMode {
     // Ενώνουμε τα σημεία (Poses) σε ευθείες διαδρομές (Paths)
     private void buildPaths() {
         toPickup = line(startPose, pickupPose).linear(startPose, pickupPose);
-        toScore = line(pickupPose, scorePose).linear(pickupPose, scorePose);
-        toPark = line(scorePose, parkPose).linear(scorePose, parkPose);
+        toTurn = line(pickupPose, turnPose).linear(pickupPose, turnPose);
+        toLeave = line(turnPose, scorePose).linear(turnPose, scorePose);
+        toEnd = line(scorePose, endPose).linear(scorePose, endPose);
     }
 
     // =========================================================================
@@ -125,7 +129,6 @@ public final class TrainingAuto extends OpMode {
                     if (STOP_AT_STEP <= 1) { requestOpModeStop(); break; } // Σταματάει εδώ αν STOP_AT_STEP == 1
                     if (RUN_MECHANISMS) {
                         robot.intake.stop();
-                        robot.crWheel.stop();
                         robot.flower.deactivate();
                         // Ετοιμάζουμε τον πυργίσκο (turret) και τον εκτοξευτή (shooter) εν κινήσει!
                         robot.turret.activate();
@@ -134,7 +137,7 @@ public final class TrainingAuto extends OpMode {
                         robot.shooter.setTargetRpm(Shooter.DEFAULT_TARGET_RPM);
                         robot.shooter.start();
                     }
-                    follower.follow(toScore); // Ξεκίνα τη διαδρομή toScore
+                    follower.follow(toTurn); // Ξεκίνα τη διαδρομή toScore
                     pathState = 2; // Πήγαινε στο βήμα 2
                 }
                 break; // προσοχή να μην ξεχνάμε τα break
@@ -146,19 +149,20 @@ public final class TrainingAuto extends OpMode {
                     if (STOP_AT_STEP <= 2) { requestOpModeStop(); break; } // Σταματάει εδώ αν STOP_AT_STEP == 2
                     if (RUN_MECHANISMS) robot.gate.activate(); // Άνοιξε το gate για να εκτοξεύσει
                     gateTimer.reset(); // Μηδένισε το χρονόμετρο για να μετρήσουμε 0.5 δευτερόλεπτα
+                    follower.follow(toLeave); // Ξεκίνα τη διαδρομή toLeave
                     pathState = 3; // Πήγαινε στο βήμα 3
                 }
                 break;
 
             case 3: // Close the gate after half a second, then drive to park.
                 // ΒΗΜΑ 3: Μετά από 0.5 δευτερόλεπτο, κλείσε gate/shooter και πήγαινε για παρκάρισμα
-                if (!RUN_MECHANISMS || gateTimer.seconds() >= 0.5) {
+                if (!follower.following() && (!RUN_MECHANISMS || gateTimer.seconds() >= 0.5)) {
                     if (RUN_MECHANISMS) {
                         robot.gate.deactivate();
                         robot.shooter.stop();
                     }
                     if (STOP_AT_STEP <= 3) { requestOpModeStop(); break; } // Σταματάει εδώ αν STOP_AT_STEP == 3
-                    follower.follow(toPark); // Ξεκίνα τη διαδρομή toPark
+
                     pathState = 4; // Πήγαινε στο βήμα 4
                 }
                 break;
@@ -166,6 +170,13 @@ public final class TrainingAuto extends OpMode {
             case 4: // Finish when the parking path ends.
                 // ΒΗΜΑ 4: Μόλις φτάσεις στο παρκάρισμα, τερμάτισε το αυτόνομο
                 if (!follower.following()) requestOpModeStop();
+                follower.follow(toEnd); // Ξεκίνα τη διαδρομή toPark
+                pathState = 5;
+                break;
+            case 5:
+                if (!follower.following()) {
+                    requestOpModeStop();
+                }
                 break;
         }
     }
