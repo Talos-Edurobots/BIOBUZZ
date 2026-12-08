@@ -17,8 +17,7 @@ public final class Robot implements AutoCloseable {
     public Fos fos;
     public Robot(HardwareMap hwmap) {
         try {
-            follower = Constants.create(hwmap);
-            drivetrain=new Drivetrain(follower); intake=new Intake(); shooter=new Shooter(); fos=new Fos();
+            drivetrain=new Drivetrain(hwmap); intake=new Intake(); shooter=new Shooter(); fos=new Fos();
             turret=new Turret(); gate=new Gate(); flower=new Flower();
         } catch (RuntimeException failure) {
             try { close(); } catch (RuntimeException cleanup) { failure.addSuppressed(cleanup); }

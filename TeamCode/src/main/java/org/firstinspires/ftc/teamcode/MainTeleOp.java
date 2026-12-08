@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -12,6 +14,7 @@ import io.github.manosfps1pt.ftclogger.NextBindings;
 import io.github.manosfps1pt.ftclogger.SignalChannel;
 import io.github.manosfps1pt.ftclogger.protocol.ChannelRole;
 
+import org.firstinspires.ftc.teamcode.subsystems.AimingMath;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
@@ -20,6 +23,8 @@ import java.util.Map;
 
 @TeleOp(name = "Main TeleOp")
 public class MainTeleOp extends OpMode {
+    private final PoseFactory poses = PoseFactory.degrees();
+    private final Pose startPose = poses.of(133, 8, 90);
     private static final int CAPTURE_HZ = 100;
     private final Map<LynxModule, LynxModule.BulkCachingMode> previousBulkCachingModes =
             new LinkedHashMap<>();
@@ -28,6 +33,7 @@ public class MainTeleOp extends OpMode {
     private StructuredRobotDataClient client;
     private final ElapsedTime runtime = new ElapsedTime();
     double dt = 0, lastTime = 0;
+    private boolean turret_auto_tracking = false, isRed=false;
 
     @Override
     public void init() {
@@ -75,6 +81,7 @@ public class MainTeleOp extends OpMode {
         runtime.reset();
         client.markStarted();
         robot.turret.activate();
+        robot.drivetrain.setPose(startPose);
     }
 
     @Override
@@ -89,17 +96,27 @@ public class MainTeleOp extends OpMode {
 
         robot.drivetrain.drive(gamepad1);
 
-        if (gamepad1.aWasPressed()) {
+        if (gamepad1.rightBumperWasPressed()) {
+            if (robot.intake.getCurrentPower()==0){
+                robot.gate.activate();
+                robot.intake.intake(1.0);
+                robot.flower.deactivate();
+            }
+            else{
+                robot.intake.stop();
+                robot.flower.deactivate();
+            }
+        } else if (gamepad1.right_trigger_pressed) {
+            robot.flower.activate();
             robot.intake.intake(1.0);
+            robot.gate.activate();
+        } else {
+            robot.flower.deactivate();
         }
 
         if (gamepad1.yWasPressed()) {
             robot.intake.outtake(1.0);
         }
-        if (gamepad1.bWasPressed()) {
-            robot.intake.stop();
-        }
-        if (gamepad1.rightTriggerWasPressed()) robot.gate.toggle();
         robot.fos.showGateState(robot.gate.getState());
 //        robot.fos.changeBrightness(gamepad1.right_stick_y * dt);
         if (gamepad1.xWasPressed()) {
@@ -109,20 +126,34 @@ public class MainTeleOp extends OpMode {
                 robot.shooter.start();
             }
         }
-        if (gamepad1.leftTriggerWasPressed()) {
-            robot.flower.toggle();
-        }
         if (gamepad1.dpadUpWasPressed()) robot.shooter.adjustTargetRpm(Shooter.TARGET_STEP_RPM);
         if (gamepad1.dpadDownWasPressed()) robot.shooter.adjustTargetRpm(-Shooter.TARGET_STEP_RPM);
+        if (gamepad1.left_trigger_pressed) {
+            robot.gate.deactivate();
+            robot.intake.intake(1.0);
+            robot.flower.shooting();
+        }
+        else {
+            robot.gate.activate();
+        }
+        if (gamepad1.leftTriggerWasPressed()) isRed^=true;
+        if (gamepad1.bWasPressed()) turret_auto_tracking ^= true;
+
+        if (turret_auto_tracking) {
+            robot.turret.setPosition(robot.turret.degToPos(AimingMath.getTurretAngleDegrees(robot.drivetrain.follower.pose(), isRed)));
+        } else {
+            if (gamepad1.dpadRightWasPressed()) robot.turret.adjustPosition(0.1);
+            if (gamepad1.dpadLeftWasPressed()) robot.turret.adjustPosition(-0.1);
+        }
 
 
-        if (gamepad1.dpadLeftWasPressed()) robot.turret.adjustPosition(-0.1);
-        if (gamepad1.dpadRightWasPressed()) robot.turret.adjustPosition(0.1);
+
+
         if (gamepad1.startWasPressed()) robot.turret.activate();
         if (gamepad1.backWasPressed()) robot.turret.deactivate();
 
         if (gamepad1.leftBumperWasPressed()) robot.shooter.changeHoodPosition(-0.1);
-        if (gamepad1.rightBumperWasPressed()) robot.shooter.changeHoodPosition(0.1);
+        if (gamepad1.aWasPressed()) robot.shooter.changeHoodPosition(0.1);
 
         robot.shooter.update();
         // NextMotor applies the requested powers when its motor loop is polled.
@@ -134,7 +165,7 @@ public class MainTeleOp extends OpMode {
         if (displayNow - lastDisplayNanos < 100_000_000L) return;
         lastDisplayNanos = displayNow;
 
-        telemetry.addLine("Controls: A intake + wheel | B stop intake + wheel | Y outtake + wheel | Right trigger gate | X shooter on/off | D-pad Up/Down shooter +/-250 RPM | D-pad Left/Right turret position | Start/Back turret PWM on/off | Bumpers hood");
+        telemetry.addLine("Controls: RB intake on/off | RT hold intake + flower | Y outtake | LT shoot + toggle alliance | X shooter on/off | B auto-track on/off | LB/A hood -/+ | D-pad Up/Down shooter RPM | D-pad Left/Right manual turret | Start/Back turret PWM on/off");
         telemetry.addData("Shooter state", robot.shooter.isRunning() ? "RUNNING" : "OFF");
         telemetry.addData("Shooter target", "%.0f RPM", robot.shooter.getTargetRpm());
         telemetry.addData("Shooter ramped command", "%.0f RPM", robot.shooter.getCommandedRpm());
@@ -152,6 +183,7 @@ public class MainTeleOp extends OpMode {
                 robot.shooter.hardware().getCurrent().getMagnitude());
         telemetry.addData("Shooter compensation voltage", "%.2f V", robot.shooter.getSupplyVoltage());
         telemetry.addData("Shooter voltage valid", robot.shooter.isVoltageValid());
+        telemetry.addData("Is Red", isRed);
         telemetry.addData("Logger", "%s / %s", client.transportMode(), client.status());
         telemetry.addData("Logger sample interval", "%.1f ms requested", 1000.0 / CAPTURE_HZ);
         telemetry.addData("Logger queue / dropped", "%d / %d", client.getQueuedPacketCount(), client.getDroppedPacketCount());

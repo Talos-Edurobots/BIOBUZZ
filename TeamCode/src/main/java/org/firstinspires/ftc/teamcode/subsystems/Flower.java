@@ -4,7 +4,7 @@ import dev.nextftc.hardware.RobotController;
 import dev.nextftc.hardware.actuators.NextServo;
 
 public class Flower {
-    public enum State { ACTIVE, INACTIVE }
+    public enum State { ACTIVE, INACTIVE, SHOOTING }
 
     private static final int SERVO_PORT_1 = 3;
     private static final int SERVO_PORT_2 = 5;
@@ -43,6 +43,11 @@ public class Flower {
     public void deactivate() {
         setPosition(INACTIVE_POSITION);
         state = State.INACTIVE;
+    }
+
+    public void shooting() {
+        setPosition(0.7);
+        state = State.SHOOTING;
     }
 
     public void toggle() {
