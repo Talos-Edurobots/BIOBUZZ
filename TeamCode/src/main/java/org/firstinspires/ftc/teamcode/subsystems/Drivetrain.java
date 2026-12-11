@@ -40,9 +40,10 @@ public class Drivetrain {
     public void resetFieldHeading() {
         if (follower != null) {
             Pose current = follower.pose();
-            follower.setPose(new Pose(current.x(), current.y(), 0.0));
+            follower.setPose(new Pose(current.x(), current.y(), Math.toRadians(180)));
         }
     }
+
     public void setPose(Pose pose) {
         if (follower != null) {
             follower.setPose(pose);
@@ -63,8 +64,8 @@ public class Drivetrain {
 //                    follower.pose().heading()
 //            ));
         DrivePowers powers = ManualDrive.fieldCentric(
-                forward,
-                -right,
+                -forward,
+                right,
                 -clockwise,
                 follower.pose().heading()
         );

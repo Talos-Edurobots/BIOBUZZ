@@ -9,9 +9,9 @@ public class Turret {
     private final NextServo servo;
     private double targetPosition = 0.5;
     static final double ANGLE_RANGE = 350.0;     // Axon MK2 in Full Range Servo mode (500-2500 us)
-    static final double FACE_FRONT_POS = 0.55;   // Calibrated setPosition() value when turret faces 0 deg
+    static final double FACE_FRONT_POS = 0.39;   // Calibrated setPosition() value when turret faces 0 deg
     static final double GEAR_RATIO = 1.0;        // Servo rotations per 1 turret rotation
-    static final double DIRECTION = 1.0;         // +1.0 if positive deg increases setPosition(), -1.0 if reversed (rarely tweaked)
+    static final double DIRECTION = -1.0;         // +1.0 if positive deg increases setPosition(), -1.0 if reversed (rarely tweaked)
 
     static final double MIN_POS = 0;          // Software stop matching your left limit
     static final double MAX_POS = 1;          // Software stop matching your right limit

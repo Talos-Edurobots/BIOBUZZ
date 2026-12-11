@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
 
+@TeleOp
 public class CalibrateTurret extends OpMode {
     Robot robot;
     double pos = 0.5;
@@ -18,12 +20,12 @@ public class CalibrateTurret extends OpMode {
 
     @Override
     public void loop() {
-        if (gamepad1.dpad_up) {
+        if (gamepad1.dpadUpWasPressed()) {
             pos += FINE_STEP;
-        } else if (gamepad1.dpad_down) {
+        } else if (gamepad1.dpadDownWasPressed()) {
             pos -= FINE_STEP;
         }
-        if (gamepad1.dpad_left) {
+        if (gamepad1.dpadLeftWasPressed()) {
             pos -= 0.01;
         } else if (gamepad1.dpad_right) {
             pos += 0.01;

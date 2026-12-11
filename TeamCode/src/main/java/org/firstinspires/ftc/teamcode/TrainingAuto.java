@@ -58,7 +58,7 @@ public final class TrainingAuto extends OpMode {
     // Ορίζουμε τα βασικά σημεία του αυτόνομου: 
     //poses.of(X σε ίντσες, Y σε ίντσες, Γωνία σε μοίρες)
     private final Pose startPose = poses.of(56, 11, 180); // αφετηρία, shoot1
-    private final Pose pickupPose = poses.of(10, 11, 180); // σημείο συλλογής 1
+    private final Pose pickupPose = poses.of(12, 11, 180); // σημείο συλλογής 1
     private final Pose scorePose = poses.of(57, 127, 270); // σημείο shoot 2
     private final Pose turnPose = poses.of(25, 15, -113);
     private final Pose endPose = poses.of(56, 123, -90);

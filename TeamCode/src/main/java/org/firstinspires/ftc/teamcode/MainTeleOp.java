@@ -24,7 +24,7 @@ import java.util.Map;
 @TeleOp(name = "Main TeleOp")
 public class MainTeleOp extends OpMode {
     private final PoseFactory poses = PoseFactory.degrees();
-    private final Pose startPose = poses.of(133, 8, 90);
+    private final Pose startPose = poses.of(133, 8, 180);
     private static final int CAPTURE_HZ = 100;
     private final Map<LynxModule, LynxModule.BulkCachingMode> previousBulkCachingModes =
             new LinkedHashMap<>();
@@ -32,8 +32,8 @@ public class MainTeleOp extends OpMode {
     private Robot robot;
     private StructuredRobotDataClient client;
     private final ElapsedTime runtime = new ElapsedTime();
-    double dt = 0, lastTime = 0;
-    private boolean turret_auto_tracking = false, isRed=false;
+    double dt = 0, lastTime = 0, target_degrees = 0;
+    private boolean turret_auto_tracking = false, isRed=false, shooting=false;
 
     @Override
     public void init() {
@@ -98,20 +98,20 @@ public class MainTeleOp extends OpMode {
 
         if (gamepad1.rightBumperWasPressed()) {
             if (robot.intake.getCurrentPower()==0){
-                robot.gate.activate();
+                robot.gate.deactivate();
                 robot.intake.intake(1.0);
-                robot.flower.deactivate();
+                robot.flower.activate();
             }
             else{
                 robot.intake.stop();
-                robot.flower.deactivate();
+                robot.flower.activate();
             }
         } else if (gamepad1.right_trigger_pressed) {
-            robot.flower.activate();
-            robot.intake.intake(1.0);
-            robot.gate.activate();
-        } else {
             robot.flower.deactivate();
+            robot.intake.intake(1.0);
+            robot.gate.deactivate();
+        } else if (!shooting){
+            robot.flower.activate();
         }
 
         if (gamepad1.yWasPressed()) {
@@ -129,24 +129,25 @@ public class MainTeleOp extends OpMode {
         if (gamepad1.dpadUpWasPressed()) robot.shooter.adjustTargetRpm(Shooter.TARGET_STEP_RPM);
         if (gamepad1.dpadDownWasPressed()) robot.shooter.adjustTargetRpm(-Shooter.TARGET_STEP_RPM);
         if (gamepad1.left_trigger_pressed) {
-            robot.gate.deactivate();
+            robot.gate.activate(); //
             robot.intake.intake(1.0);
             robot.flower.shooting();
+            shooting=true;
         }
         else {
-            robot.gate.activate();
+            shooting=false;
+            robot.gate.deactivate();
         }
         if (gamepad1.leftTriggerWasPressed()) isRed^=true;
         if (gamepad1.bWasPressed()) turret_auto_tracking ^= true;
 
         if (turret_auto_tracking) {
-            robot.turret.setPosition(robot.turret.degToPos(AimingMath.getTurretAngleDegrees(robot.drivetrain.follower.pose(), isRed)));
+            target_degrees = AimingMath.getTurretAngleDegrees(robot.drivetrain.follower.pose(), isRed);
+            robot.turret.setPosition(robot.turret.degToPos(target_degrees));
         } else {
             if (gamepad1.dpadRightWasPressed()) robot.turret.adjustPosition(0.1);
             if (gamepad1.dpadLeftWasPressed()) robot.turret.adjustPosition(-0.1);
         }
-
-
 
 
         if (gamepad1.startWasPressed()) robot.turret.activate();
@@ -175,6 +176,10 @@ public class MainTeleOp extends OpMode {
         telemetry.addData("Shooter applied power", "%.2f", robot.shooter.getAppliedPower());
         telemetry.addData("Turret commanded position", "%.2f", robot.turret.getTargetPosition());
         telemetry.addData("Turret PWM active", robot.turret.isActive());
+        telemetry.addData("target_degrees", "%.2f", target_degrees);
+        telemetry.addData("X coord", "%.2f", robot.drivetrain.follower.pose().x());
+        telemetry.addData("Y coord", "%.2f", robot.drivetrain.follower.pose().y());
+        telemetry.addData("heading", "%.2f", robot.drivetrain.follower.pose().heading());
         telemetry.addData("Intake power", "%.2f", robot.intake.getCurrentPower());
         telemetry.addData("Gate state", robot.gate.getState());
         telemetry.addData("Intake current", "%.2f A",
