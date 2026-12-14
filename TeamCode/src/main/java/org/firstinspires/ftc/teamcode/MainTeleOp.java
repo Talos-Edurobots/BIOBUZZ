@@ -96,7 +96,17 @@ public class MainTeleOp extends OpMode {
 
         robot.drivetrain.drive(gamepad1);
 
-        if (gamepad1.rightBumperWasPressed()) {
+        if (gamepad1.right_trigger_pressed) {
+            robot.flower.deactivate();
+            robot.intake.intake(1.0);
+            robot.gate.deactivate();
+        }
+        else if (gamepad1.rightTriggerWasReleased()) {
+            robot.flower.activate();
+            robot.intake.stop();
+            robot.gate.deactivate();
+        }
+        else if (gamepad1.rightBumperWasPressed()) {
             if (robot.intake.getCurrentPower()==0){
                 robot.gate.deactivate();
                 robot.intake.intake(1.0);
@@ -106,12 +116,6 @@ public class MainTeleOp extends OpMode {
                 robot.intake.stop();
                 robot.flower.activate();
             }
-        } else if (gamepad1.right_trigger_pressed) {
-            robot.flower.deactivate();
-            robot.intake.intake(1.0);
-            robot.gate.deactivate();
-        } else if (!shooting){
-            robot.flower.activate();
         }
 
         if (gamepad1.yWasPressed()) {
@@ -128,7 +132,7 @@ public class MainTeleOp extends OpMode {
         }
         if (gamepad1.dpadUpWasPressed()) robot.shooter.adjustTargetRpm(Shooter.TARGET_STEP_RPM);
         if (gamepad1.dpadDownWasPressed()) robot.shooter.adjustTargetRpm(-Shooter.TARGET_STEP_RPM);
-        if (gamepad1.left_trigger_pressed) {
+        if (gamepad1.left_bumper) {
             robot.gate.activate(); //
             robot.intake.intake(1.0);
             robot.flower.shooting();
@@ -153,8 +157,10 @@ public class MainTeleOp extends OpMode {
         if (gamepad1.startWasPressed()) robot.turret.activate();
         if (gamepad1.backWasPressed()) robot.turret.deactivate();
 
-        if (gamepad1.leftBumperWasPressed()) robot.shooter.changeHoodPosition(-0.1);
-        if (gamepad1.aWasPressed()) robot.shooter.changeHoodPosition(0.1);
+//        if (gamepad1.leftBumperWasPressed()) robot.shooter.changeHoodPosition(-0.1);
+//        if (gamepad1.aWasPressed()) robot.shooter.changeHoodPosition(0.1);
+
+        robot.shooter.changeHoodPosition(gamepad1.right_stick_y*dt*.5);
 
         robot.shooter.update();
         // NextMotor applies the requested powers when its motor loop is polled.
@@ -166,7 +172,7 @@ public class MainTeleOp extends OpMode {
         if (displayNow - lastDisplayNanos < 100_000_000L) return;
         lastDisplayNanos = displayNow;
 
-        telemetry.addLine("Controls: RB intake on/off | RT hold intake + flower | Y outtake | LT shoot + toggle alliance | X shooter on/off | B auto-track on/off | LB/A hood -/+ | D-pad Up/Down shooter RPM | D-pad Left/Right manual turret | Start/Back turret PWM on/off");
+        telemetry.addLine("Controls: RB toggle intake mode (intake on, flower/gate off) | RT hold flower mode (flower/intake on, gate off) | Y outtake | LB shoot | LT toggle alliance | X shooter on/off | B auto-track on/off | Right stick Y hood | D-pad Up/Down shooter RPM | D-pad Left/Right manual turret | Start/Back turret PWM on/off");
         telemetry.addData("Shooter state", robot.shooter.isRunning() ? "RUNNING" : "OFF");
         telemetry.addData("Shooter target", "%.0f RPM", robot.shooter.getTargetRpm());
         telemetry.addData("Shooter ramped command", "%.0f RPM", robot.shooter.getCommandedRpm());

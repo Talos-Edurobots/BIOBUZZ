@@ -29,11 +29,12 @@ public class Turret {
     }
 
     public Turret() {
-        this(new NextServo(RobotController.controlHub(), 1));
+        this(new NextServo(RobotController.controlHub(), 1, 0.002));
     }
 
     public Turret(NextServo servo) {
         this.servo = servo;
+        servo.setPwmRange(500.0, 2500.0);
     }
 
     /** Enables PWM and commands the servo to its last selected position. */
@@ -74,5 +75,8 @@ public class Turret {
     public double degToPos(double deg) {
         double rawPos = FACE_FRONT_POS + DIRECTION * ((deg * GEAR_RATIO) / ANGLE_RANGE);
         return Math.max(MIN_POS, Math.min(MAX_POS, rawPos));
+    }
+    public NextServo getServo() {
+        return servo;
     }
 }

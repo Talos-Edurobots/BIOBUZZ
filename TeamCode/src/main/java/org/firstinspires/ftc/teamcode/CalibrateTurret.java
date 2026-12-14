@@ -36,6 +36,7 @@ public class CalibrateTurret extends OpMode {
             pos -= 0.1;
         }
         telemetry.addData("Position", "%.4f", pos);
+        telemetry.addData("Turret tolerance (power)", robot.turret.getServo().getCacheTolerance());
         telemetry.addLine("Press D-pad up/down to change position by 0.FINE_STEP");
         telemetry.addLine("Press D-pad left/right to change position by 0.01");
         telemetry.update();
