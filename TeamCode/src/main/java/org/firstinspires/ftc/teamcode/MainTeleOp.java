@@ -95,29 +95,40 @@ public class MainTeleOp extends OpMode {
         lastTime = runtime.seconds();
 
         robot.drivetrain.drive(gamepad1);
-
-        if (gamepad1.right_trigger_pressed) {
-            robot.flower.deactivate();
-            robot.intake.intake(1.0);
-            robot.gate.deactivate();
-        }
-        else if (gamepad1.rightTriggerWasReleased()) {
+        if (gamepad1.leftBumperWasReleased()) {
             robot.flower.activate();
-            robot.intake.stop();
-            robot.gate.deactivate();
-        }
-        else if (gamepad1.rightBumperWasPressed()) {
-            if (robot.intake.getCurrentPower()==0){
-                robot.gate.deactivate();
-                robot.intake.intake(1.0);
-                robot.flower.activate();
-            }
-            else{
-                robot.intake.stop();
-                robot.flower.activate();
-            }
         }
 
+        if (gamepad1.left_bumper) {
+            robot.gate.activate(); //
+            robot.intake.intake(1.0);
+            robot.flower.shooting();
+            shooting=true;
+        }
+        else {
+            shooting=false;
+            robot.gate.deactivate();
+        }
+        if (!shooting) {
+            if (gamepad1.right_trigger_pressed) {
+                robot.flower.deactivate();
+                robot.intake.intake(1.0);
+                robot.gate.deactivate();
+            } else if (gamepad1.rightTriggerWasReleased()) {
+                robot.flower.activate();
+                robot.intake.stop();
+                robot.gate.deactivate();
+            } else if (gamepad1.rightBumperWasPressed()) {
+                if (robot.intake.getCurrentPower() == 0) {
+                    robot.gate.deactivate();
+                    robot.intake.intake(1.0);
+                    robot.flower.activate();
+                } else {
+                    robot.intake.stop();
+                    robot.flower.activate();
+                }
+            }
+        }
         if (gamepad1.yWasPressed()) {
             robot.intake.outtake(1.0);
         }
@@ -132,16 +143,7 @@ public class MainTeleOp extends OpMode {
         }
         if (gamepad1.dpadUpWasPressed()) robot.shooter.adjustTargetRpm(Shooter.TARGET_STEP_RPM);
         if (gamepad1.dpadDownWasPressed()) robot.shooter.adjustTargetRpm(-Shooter.TARGET_STEP_RPM);
-        if (gamepad1.left_bumper) {
-            robot.gate.activate(); //
-            robot.intake.intake(1.0);
-            robot.flower.shooting();
-            shooting=true;
-        }
-        else {
-            shooting=false;
-            robot.gate.deactivate();
-        }
+
         if (gamepad1.leftTriggerWasPressed()) isRed^=true;
         if (gamepad1.bWasPressed()) turret_auto_tracking ^= true;
 
