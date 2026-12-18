@@ -20,6 +20,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 // Συντόμευση για να γράφουμε line(...) αντί για Paths.line(...)
+import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.api.Paths.path;
 
@@ -58,10 +59,13 @@ public final class TrainingAuto extends OpMode {
     // Ορίζουμε τα βασικά σημεία του αυτόνομου: 
     //poses.of(X σε ίντσες, Y σε ίντσες, Γωνία σε μοίρες)
     private final Pose startPose = poses.of(56, 11, 180); // αφετηρία, shoot1
-    private final Pose pickupPose = poses.of(12, 11, 180); // σημείο συλλογής 1
-    private final Pose scorePose = poses.of(57, 127, 270); // σημείο shoot 2
-    private final Pose turnPose = poses.of(25, 15, -113);
+    private final Pose pickupPose = poses.of(12, 12, 180); // σημείο συλλογής 1
+    private final Pose scorePose = poses.of(28, 122, 90); // σημείο shoot 2
+    private final Pose turnPose = poses.of(25, 15, 180);
     private final Pose endPose = poses.of(56, 123, -90);
+    private final Pose cp1 = poses.of(22, 9.5, 0);
+
+
 
 
     // Δηλώνουμε τις διαδρομές που θα ενώσουν τα παραπάνω σημεία
@@ -101,7 +105,7 @@ public final class TrainingAuto extends OpMode {
     // Ενώνουμε τα σημεία (Poses) σε ευθείες διαδρομές (Paths)
     private void buildPaths() {
         toPickup = line(startPose, pickupPose).linear(startPose, pickupPose);
-        toTurn = line(pickupPose, turnPose).linear(pickupPose, turnPose);
+        toTurn = curve(pickupPose, cp1, turnPose).linear(pickupPose, turnPose);
         toLeave = line(turnPose, scorePose).linear(turnPose, scorePose);
         toEnd = line(scorePose, endPose).linear(scorePose, endPose);
     }
