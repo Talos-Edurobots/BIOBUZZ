@@ -94,7 +94,7 @@ public class MainTeleOp extends OpMode {
         dt = runtime.seconds() - lastTime;
         lastTime = runtime.seconds();
 
-        robot.drivetrain.drive(gamepad1);
+        robot.drivetrain.drive(gamepad1, 1);
         if (gamepad1.leftBumperWasReleased()) {
             robot.flower.activate();
         }

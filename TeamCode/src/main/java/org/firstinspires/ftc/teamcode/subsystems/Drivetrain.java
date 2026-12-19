@@ -51,10 +51,10 @@ public class Drivetrain {
     }
 
     /** Left stick translates and right stick turns the robot. */
-    public void drive(Gamepad gamepad) {
-        double forward = -gamepad.left_stick_y;
-        double right = gamepad.left_stick_x;
-        double clockwise = gamepad.right_stick_x;
+    public void drive(Gamepad gamepad, double vel) {
+        double forward = -gamepad.left_stick_y * vel;
+        double right = gamepad.left_stick_x * vel;
+        double clockwise = gamepad.right_stick_x * vel;
 
         // Pedro uses left-positive strafe and counterclockwise-positive rotation.
 //            follower.manual(ManualDrive.fieldCentric(
