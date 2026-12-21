@@ -1,15 +1,17 @@
 repositories {
+    mavenLocal()
     mavenCentral()
     google() // Needed for androidx
+    maven { url 'https://jitpack.io' }
     maven {
         url 'https://repo.dairy.foundation/releases'
-        content { includeGroupByRegex(/dev\.frozenmilk(\..+)?/) }
     }
 }
 
 dependencies {
     implementation 'org.firstinspires.ftc:Inspection:12.0.0'
     implementation 'org.firstinspires.ftc:Blocks:12.0.0'
+    implementation 'dev.anygeneric:blazeftc:0.1.36'
     implementation 'org.firstinspires.ftc:RobotCore:12.0.0'
     implementation 'org.firstinspires.ftc:RobotServer:12.0.0'
     implementation 'org.firstinspires.ftc:OnBotJava:12.0.0'
