@@ -8,15 +8,12 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import io.github.manosfps1pt.ftclogger.StructuredRobotDataClient;
-import io.github.manosfps1pt.ftclogger.LoggerConfig;
 import dev.nextftc.hardware.actuators.NextMotor;
-import io.github.manosfps1pt.ftclogger.NextBindings;
-import io.github.manosfps1pt.ftclogger.SignalChannel;
-import io.github.manosfps1pt.ftclogger.protocol.ChannelRole;
 
 import org.firstinspires.ftc.teamcode.subsystems.AimingMath;
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.subsystems.RobotLogger;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -25,7 +22,6 @@ import java.util.Map;
 public class MainTeleOp extends OpMode {
     private final PoseFactory poses = PoseFactory.degrees();
     private final Pose startPose = poses.of(133, 8, 180);
-    private static final int CAPTURE_HZ = 100;
     private final Map<LynxModule, LynxModule.BulkCachingMode> previousBulkCachingModes =
             new LinkedHashMap<>();
     private long lastDisplayNanos;
@@ -41,28 +37,7 @@ public class MainTeleOp extends OpMode {
         NextMotor.Companion.getMotorEventLoop().clear();
         try {
         robot = new Robot(hardwareMap);
-        LoggerConfig defaults = LoggerConfig.defaults();
-        client = new StructuredRobotDataClient("Main TeleOp")
-                .configure(new LoggerConfig(defaults.robotId, defaults.transport, CAPTURE_HZ, 750,
-                        1024, defaults.retainedRecordings, defaults.recordingBytes))
-                .addRuntime(runtime).addGamepads(gamepad1, gamepad2);
-        java.util.Iterator<com.qualcomm.robotcore.hardware.VoltageSensor> voltages = hardwareMap.voltageSensor.iterator();
-        if (voltages.hasNext()) client.addVoltageSensor(voltages.next());
-        NextBindings.addMotor(client,"intake","Intake Motor",robot.intake.hardware(),robot.intake::getCurrentPower);
-        NextBindings.addMotor(client,"shooter","Shooter Motor",robot.shooter.hardware(),robot.shooter::getAppliedPower);
-        client.addRgbIndicator("fos", "Gate RGB Indicator", robot.fos.getIndicator()::getPosition);
-        client.addChannel(SignalChannel.number("shooter.targetRpm", "Shooter target RPM", "shooter", "velocity", "RPM", ChannelRole.TARGET, CAPTURE_HZ, robot.shooter::getTargetRpm));
-        client.addChannel(SignalChannel.number("shooter.commandedRpm", "Shooter ramped RPM", "shooter", "velocity", "RPM", ChannelRole.COMMAND, CAPTURE_HZ, robot.shooter::getCommandedRpm));
-        client.addChannel(SignalChannel.number("shooter.measuredRpm", "Shooter measured RPM", "shooter", "velocity", "RPM", ChannelRole.MEASURED, CAPTURE_HZ, robot.shooter::getMeasuredRpm));
-        client.addChannel(SignalChannel.number("shooter.speedErrorRpm", "Shooter speed error", "shooter", "velocity", "RPM", ChannelRole.ERROR, CAPTURE_HZ, robot.shooter::getSpeedErrorRpm));
-        client.addChannel(SignalChannel.flag("shooter.atSpeed", "Shooter at speed", "shooter", ChannelRole.STATUS, CAPTURE_HZ, robot.shooter::isAtSpeed));
-        NextBindings.addMotor(client,"drivetrain.frontLeft","Front Left Motor",robot.drivetrain.frontLeft);
-        NextBindings.addMotor(client,"drivetrain.frontRight","Front Right Motor",robot.drivetrain.frontRight);
-        NextBindings.addMotor(client,"drivetrain.backLeft","Back Left Motor",robot.drivetrain.backLeft);
-        NextBindings.addMotor(client,"drivetrain.backRight","Back Right Motor",robot.drivetrain.backRight);
-        client.addChannel(SignalChannel.number("shooter.supplyVoltage", "Shooter compensation voltage", "shooter", "voltage", "V", ChannelRole.MEASURED, 20, robot.shooter::getSupplyVoltage));
-        client.addChannel(SignalChannel.flag("shooter.voltageValid", "Shooter voltage valid", "shooter", ChannelRole.STATUS, CAPTURE_HZ, robot.shooter::isVoltageValid));
-
+        client = RobotLogger.create(this, robot, runtime);
         client.start();
 
             for (LynxModule hub : hardwareMap.getAll(LynxModule.class)) {
@@ -94,7 +69,7 @@ public class MainTeleOp extends OpMode {
         dt = runtime.seconds() - lastTime;
         lastTime = runtime.seconds();
 
-        robot.drivetrain.drive(gamepad1, 1);
+        robot.drivetrain.drive(gamepad1, 1, true);
         if (gamepad1.leftBumperWasReleased()) {
             robot.flower.activate();
         }
