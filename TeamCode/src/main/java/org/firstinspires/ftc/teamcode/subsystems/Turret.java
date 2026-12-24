@@ -8,8 +8,8 @@ public class Turret {
 
     private final NextServo servo;
     private double targetPosition = 0.5;
-    static final double ANGLE_RANGE = 350.0;     // Axon MK2 in Full Range Servo mode (500-2500 us)
-    static final double FACE_FRONT_POS = 0.39;   // Calibrated setPosition() value when turret faces 0 deg
+    static final double ANGLE_RANGE = 300.0;     // Axon MK2 in Full Range Servo mode (500-2500 us) 300 for gobilda
+    static final double FACE_FRONT_POS = 0.4893;   // Calibrated setPosition() value when turret faces 0 deg
     static final double GEAR_RATIO = 1.0;        // Servo rotations per 1 turret rotation
     static final double DIRECTION = -1.0;         // +1.0 if positive deg increases setPosition(), -1.0 if reversed (rarely tweaked)
 

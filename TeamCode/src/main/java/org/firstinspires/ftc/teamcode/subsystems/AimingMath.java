@@ -9,16 +9,16 @@ public class AimingMath {
     public static double HIVE_X = 72.0;
     public static double HIVE_Y = 144.0;
 
-    public static double HIVE_BLUE_AUDIENCE_X = 84.0;
-    public static double HIVE_BLUE_AUDIENCE_Y = 60.0;
+    public static double HIVE_BLUE_AUDIENCE_X = 70.75+11; // 84.0 14.17
+    public static double HIVE_BLUE_AUDIENCE_Y = 70.75-20; // 60
 
-    public static double HIVE_RED_AUDIENCE_X = 60.0;
-    public static double HIVE_RED_AUDIENCE_Y = 60.0;
+    public static double HIVE_RED_AUDIENCE_X = 70.75-11; // 60
+    public static double HIVE_RED_AUDIENCE_Y = 70.75-20; // 60
 
-    public static double HIVE_BLUE_X = 84.0;
-    public static double HIVE_BLUE_Y = 84.0;
-    public static double HIVE_RED_X = 60.0;
-    public static double HIVE_RED_Y = 84.0;
+    public static double HIVE_BLUE_X = 70.75+11; // 84
+    public static double HIVE_BLUE_Y = 70.75+20; // 84
+    public static double HIVE_RED_X = 70.75-11; // 60
+    public static double HIVE_RED_Y = 70.75+20; // 84
 
 
     // Turret pivot offset from the robot's center of rotation in robot-local frame (+X forward, +Y left)
