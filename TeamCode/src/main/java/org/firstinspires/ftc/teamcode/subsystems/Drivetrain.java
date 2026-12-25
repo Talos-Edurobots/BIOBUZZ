@@ -71,7 +71,6 @@ public class Drivetrain {
         );
         ManualDrive.driveOrHold(follower, powers);
         follower.update();
-
     }
 
     public void stop() {

@@ -21,7 +21,7 @@ import java.util.Map;
 @TeleOp(name = "Main TeleOp")
 public class MainTeleOp extends OpMode {
     private final PoseFactory poses = PoseFactory.degrees();
-    private final Pose startPose = poses.of(133, 8, 180);
+    private final Pose startPose = poses.of(141.5-7.2, 8.6, 180);
     private final Map<LynxModule, LynxModule.BulkCachingMode> previousBulkCachingModes =
             new LinkedHashMap<>();
     private long lastDisplayNanos;
