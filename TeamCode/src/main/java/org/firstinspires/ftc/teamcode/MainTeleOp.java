@@ -32,6 +32,7 @@ public class MainTeleOp extends OpMode {
     private long lastDisplayNanos;
     private Robot robot;
     private StructuredRobotDataClient client;
+    PedroFollowerLogger pedroLogger= PedroFollowerLogger.attach(client, robot.drivetrain.follower);
     private final ElapsedTime runtime = new ElapsedTime();
     double dt = 0, lastTime = 0, target_degrees = 0;
     private boolean turret_auto_tracking = false, isRed=false, shooting=false;
@@ -57,10 +58,10 @@ public class MainTeleOp extends OpMode {
             client.addChannel(SignalChannel.number("shooter.measuredRpm", "Shooter measured RPM", "shooter", "velocity", "RPM", ChannelRole.MEASURED, CAPTURE_HZ, robot.shooter::getMeasuredRpm));
             client.addChannel(SignalChannel.number("shooter.speedErrorRpm", "Shooter speed error", "shooter", "velocity", "RPM", ChannelRole.ERROR, CAPTURE_HZ, robot.shooter::getSpeedErrorRpm));
             client.addChannel(SignalChannel.flag("shooter.atSpeed", "Shooter at speed", "shooter", ChannelRole.STATUS, CAPTURE_HZ, robot.shooter::isAtSpeed));
-            NextBindings.addMotor(client,"drivetrain.frontLeft","Front Left Motor",robot.drivetrain.frontLeft);
-            NextBindings.addMotor(client,"drivetrain.frontRight","Front Right Motor",robot.drivetrain.frontRight);
-            NextBindings.addMotor(client,"drivetrain.backLeft","Back Left Motor",robot.drivetrain.backLeft);
-            NextBindings.addMotor(client,"drivetrain.backRight","Back Right Motor",robot.drivetrain.backRight);
+//            NextBindings.addMotor(client,"drivetrain.frontLeft","Front Left Motor",robot.drivetrain.frontLeft);
+//            NextBindings.addMotor(client,"drivetrain.frontRight","Front Right Motor",robot.drivetrain.frontRight);
+//            NextBindings.addMotor(client,"drivetrain.backLeft","Back Left Motor",robot.drivetrain.backLeft);
+//            NextBindings.addMotor(client,"drivetrain.backRight","Back Right Motor",robot.drivetrain.backRight);
             client.addChannel(SignalChannel.number("shooter.supplyVoltage", "Shooter compensation voltage", "shooter", "voltage", "V", ChannelRole.MEASURED, 20, robot.shooter::getSupplyVoltage));
             client.addChannel(SignalChannel.flag("shooter.voltageValid", "Shooter voltage valid", "shooter", ChannelRole.STATUS, CAPTURE_HZ, robot.shooter::isVoltageValid));
 
@@ -170,6 +171,8 @@ public class MainTeleOp extends OpMode {
         NextMotor.Companion.getMotorEventLoop().poll();
 
         // Capture before the slower Driver Station display work. Actual rate follows loop cadence.
+        Map<String, Object> snapshot = client.createDataSnapshot();
+        pedroLogger.capture(snapshot);
         client.publishLoop();
         long displayNow = System.nanoTime();
         if (displayNow - lastDisplayNanos < 100_000_000L) return;
