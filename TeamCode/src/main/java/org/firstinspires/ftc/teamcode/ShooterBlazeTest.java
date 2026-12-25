@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import dev.anygeneric.blazeftc.DummyPlugOpMode;
+import dev.anygeneric.blazeftc.Hub;
 import dev.nextftc.hardware.actuators.NextMotor;
 
 import org.firstinspires.ftc.teamcode.subsystems.Robot;
@@ -103,6 +104,62 @@ public class ShooterBlazeTest extends DummyPlugOpMode {
             waitForStart();
             if (isStopRequested()) return;
 
+            // 2. Replace Hub.ExHub with Hub.CtrlHub if your shooter motor/encoder is plugged into the Control Hub.
+            engageBulkReadAcceleration(Hub.ExHub, PACKETS_IN_FLIGHT, () -> {
+                if (stopping) return null;
+
+                long now = System.nanoTime();
+                if (lastCallbackNanos != 0L) {
+                    long dtNanos = now - lastCallbackNanos;
+                    callbackCount++;
+                    sumDtNanos += dtNanos;
+                    if (dtNanos > maxDtNanos) {
+                        maxDtNanos = dtNanos;
+                    }
+                    long windowNanos = now - windowStartNanos;
+                    if (windowNanos >= 500_000_000L) {
+                        measuredHz = (callbackCount * 1_000_000_000.0) / windowNanos;
+                        avgLoopMs = (sumDtNanos / (double) callbackCount) / 1_000_000.0;
+                        maxLoopMs = maxDtNanos / 1_000_000.0;
+
+                        callbackCount = 0;
+                        sumDtNanos = 0L;
+                        maxDtNanos = 0L;
+                        windowStartNanos = now;
+                    }
+                } else {
+                    windowStartNanos = now;
+                }
+                lastCallbackNanos = now;
+
+                if (!BENCHMARK_RAW_BULK_ONLY) {
+                    int steps = pendingRpmSteps.getAndSet(0);
+                    if (steps != 0) {
+                        activeRobot.shooter.adjustTargetRpm(steps * Shooter.TARGET_STEP_RPM);
+                    }
+
+                    boolean shouldRun = desiredRunning.get();
+                    if (shouldRun && !activeRobot.shooter.isRunning()) {
+                        activeRobot.shooter.start();
+                    } else if (!shouldRun && activeRobot.shooter.isRunning()) {
+                        activeRobot.shooter.stop();
+                    }
+
+                    activeRobot.shooter.update();
+                    // Flush NextMotor writes requested by shooter.update() on this same fast path.
+                    NextMotor.Companion.getMotorEventLoop().poll();
+
+                    targetRpm = activeRobot.shooter.getTargetRpm();
+                    measuredRpm = activeRobot.shooter.getMeasuredRpm();
+                    appliedPower = activeRobot.shooter.getAppliedPower();
+                    supplyVoltage = activeRobot.shooter.getSupplyVoltage();
+                }
+
+                // Kotlin () -> Unit expects null (or kotlin.Unit.INSTANCE if the compiler complains).
+                return null;
+            });
+
+            // 3. Start BlazeFTC native execution after registering callbacks.
             runBlazeFTC(0);
 
             while (!isStopRequested()) {
