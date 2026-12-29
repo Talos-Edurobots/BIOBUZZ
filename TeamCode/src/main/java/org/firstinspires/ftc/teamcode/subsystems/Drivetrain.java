@@ -65,9 +65,9 @@ public class Drivetrain {
         );
         if (hold) {
             ManualDrive.driveOrHold(follower, powers);
-            return;
+        } else {
+            follower.manual(powers);
         }
-        follower.manual(powers);
         follower.update();
     }
 

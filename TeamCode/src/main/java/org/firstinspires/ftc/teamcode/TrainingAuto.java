@@ -59,17 +59,21 @@ public final class TrainingAuto extends OpMode {
     // Ορίζουμε τα βασικά σημεία του αυτόνομου: 
     //poses.of(X σε ίντσες, Y σε ίντσες, Γωνία σε μοίρες)
     private final Pose startPose = poses.of(56, 11, 180); // αφετηρία, shoot1
-    private final Pose pickupPose = poses.of(12, 12, 180); // σημείο συλλογής 1
-    private final Pose scorePose = poses.of(28, 122, 90); // σημείο shoot 2
-    private final Pose turnPose = poses.of(25, 15, 180);
-    private final Pose endPose = poses.of(56, 123, -90);
-    private final Pose cp1 = poses.of(22, 9.5, 0);
-
+    private final Pose pickupPose = poses.of(12, 12, 180); // corner pickup
+    private final Pose turnPose = poses.of(25, 15, 180); // turn curve
+    private final Pose cp1 = poses.of(22, 9.5, 0); // control point for curve
+    private final Pose acrossPose = poses.of(32, 97, 90); // moving across the field to other hive, shoot2
+    private final Pose acrossPose2 = poses.of(44, 120, 0); // finish moving
+    private final Pose startPickupPose = poses.of(44, 125, 90); //begins to intake from flower
+    private final Pose pickupFlower1Pose = poses.of(44, 129, 90); //pickup flower 1
+    private final Pose acrossPose3 = poses.of(17, 146, 136); // moves to second flower
+    private final Pose pickupFlower2Pose = poses.of(38, 19, 180);// pickup from Flower2
+    private final Pose endPose = poses.of(57, 131, 136);
 
 
 
     // Δηλώνουμε τις διαδρομές που θα ενώσουν τα παραπάνω σημεία
-    private Path toPickup, toScore, toTurn, toLeave, toEnd;
+    private Path toPickup, toTurn, moveAcross, moveAcross2, flowerPickup1, flowerPickup2, flowerStart1, moveAcross3, toEnd;
 
 
     // =========================================================================
@@ -104,10 +108,16 @@ public final class TrainingAuto extends OpMode {
 
     // Ενώνουμε τα σημεία (Poses) σε ευθείες διαδρομές (Paths)
     private void buildPaths() {
-        toPickup = line(startPose, pickupPose).linear(startPose, pickupPose);
-        toTurn = curve(pickupPose, cp1, turnPose).linear(pickupPose, turnPose);
-        toLeave = line(turnPose, scorePose).linear(turnPose, scorePose);
-        toEnd = line(scorePose, endPose).linear(scorePose, endPose);
+        toPickup = line(startPose, pickupPose).linear(startPose, pickupPose); //picks up corner pollen
+        toTurn = curve(pickupPose, cp1, turnPose).linear(pickupPose, turnPose); // first turn
+        moveAcross = line(turnPose, acrossPose).linear(turnPose, acrossPose); // moves across the field
+        moveAcross2 = line(acrossPose, acrossPose2).linear(acrossPose, acrossPose2); // finish moving across field, shoots
+        flowerStart1 = line(acrossPose2, startPickupPose).linear(acrossPose2, startPickupPose); // begins to intake from flower
+        flowerPickup1 = line(startPickupPose, pickupFlower1Pose).linear(startPickupPose, pickupFlower1Pose); // picks up from flower
+        moveAcross3 = line(pickupFlower1Pose, acrossPose3).linear(pickupFlower1Pose, acrossPose3); // moves across the field to flower2
+        flowerPickup2 = line(acrossPose3, pickupFlower2Pose).linear(acrossPose3, pickupFlower2Pose); // picks up from flower2
+        toEnd = line(pickupFlower2Pose, endPose).linear(pickupFlower2Pose, endPose); // shoots2
+
     }
 
     // =========================================================================
@@ -153,7 +163,7 @@ public final class TrainingAuto extends OpMode {
                     if (STOP_AT_STEP <= 2) { requestOpModeStop(); break; } // Σταματάει εδώ αν STOP_AT_STEP == 2
                     if (RUN_MECHANISMS) robot.gate.activate(); // Άνοιξε το gate για να εκτοξεύσει
                     gateTimer.reset(); // Μηδένισε το χρονόμετρο για να μετρήσουμε 0.5 δευτερόλεπτα
-                    follower.follow(toLeave); // Ξεκίνα τη διαδρομή toLeave
+                    follower.follow(moveAcross); // Ξεκίνα τη διαδρομή toLeave
                     pathState = 3; // Πήγαινε στο βήμα 3
                 }
                 break;
@@ -166,18 +176,43 @@ public final class TrainingAuto extends OpMode {
                         robot.shooter.stop();
                     }
                     if (STOP_AT_STEP <= 3) { requestOpModeStop(); break; } // Σταματάει εδώ αν STOP_AT_STEP == 3
-
+                    follower.follow(moveAcross2);
                     pathState = 4; // Πήγαινε στο βήμα 4
                 }
                 break;
 
-            case 4: // Finish when the parking path ends.
-                // ΒΗΜΑ 4: Μόλις φτάσεις στο παρκάρισμα, τερμάτισε το αυτόνομο
-                if (!follower.following()) requestOpModeStop();
-                follower.follow(toEnd); // Ξεκίνα τη διαδρομή toPark
-                pathState = 5;
+            case 4:
+                if(!follower.following()) {
+                    follower.follow(flowerStart1);
+                }
                 break;
             case 5:
+                if(!follower.following()) {
+                    follower.follow(flowerPickup1);
+                }
+                break;
+            case 6:
+                if(!follower.following()) {
+                    follower.follow(moveAcross3);
+                }
+                break;
+            case 7:
+                if(!follower.following()) {
+                    follower.follow(flowerPickup2);
+                }
+                break;
+            case 8:
+                if(!follower.following()) {
+                    follower.follow(toEnd);
+                }
+                break;
+//            case 4: // Finish when the parking path ends.
+                // ΒΗΜΑ 4: Μόλις φτάσεις στο παρκάρισμα, τερμάτισε το αυτόνομο
+ //               if (!follower.following()) requestOpModeStop();
+ //               follower.follow(toEnd2); // Ξεκίνα τη διαδρομή toPark
+//                pathState = 5;
+ //               break;
+            case 9:
                 if (!follower.following()) {
                     requestOpModeStop();
                 }

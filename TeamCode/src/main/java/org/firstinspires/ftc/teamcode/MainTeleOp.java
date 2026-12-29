@@ -32,7 +32,7 @@ public class MainTeleOp extends OpMode {
     private long lastDisplayNanos;
     private Robot robot;
     private StructuredRobotDataClient client;
-    PedroFollowerLogger pedroLogger= PedroFollowerLogger.attach(client, robot.drivetrain.follower);
+    private PedroFollowerLogger pedroLogger;
     private final ElapsedTime runtime = new ElapsedTime();
     double dt = 0, lastTime = 0, target_degrees = 0;
     private boolean turret_auto_tracking = false, isRed=false, shooting=false;
@@ -64,6 +64,7 @@ public class MainTeleOp extends OpMode {
 //            NextBindings.addMotor(client,"drivetrain.backRight","Back Right Motor",robot.drivetrain.backRight);
             client.addChannel(SignalChannel.number("shooter.supplyVoltage", "Shooter compensation voltage", "shooter", "voltage", "V", ChannelRole.MEASURED, 20, robot.shooter::getSupplyVoltage));
             client.addChannel(SignalChannel.flag("shooter.voltageValid", "Shooter voltage valid", "shooter", ChannelRole.STATUS, CAPTURE_HZ, robot.shooter::isVoltageValid));
+            pedroLogger = PedroFollowerLogger.attach(client, robot.drivetrain.follower);
 
             client.start();
 
