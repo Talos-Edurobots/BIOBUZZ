@@ -38,14 +38,14 @@ public final class TrainingAuto extends OpMode {
     // Διακόπτης ασφαλείας:
     // false = κινείται μόνο το drivetrain
     // true  = δουλεύουν και όλοι οι μηχανισμοί (intake, shooter, gate κ.λπ.)
-    private static final boolean RUN_MECHANISMS = false; // Drive only on the first test.
+    private static final boolean RUN_MECHANISMS = true; // Drive only on the first test.
 
     // Διακόπτης Debugging βήμα-βήμα (μέχρι ποιο βήμα θα τρέξει το auto):
     // 1 = τρέχει μόνο τη 1η διαδρομή (case 0) και σταματάει μόλις φτάσει στο pickupPose
     // 2 = τρέχει διαδρομές 1 + 2 και σταματάει μόλις φτάσει στο scorePose
     // 3 = τρέχει 1 + 2 + άνοιγμα/κλείσιμο gate και σταματάει πριν το park
     // 4 = τρέχει ΟΛΟ το αυτόνομο μέχρι το parkPose
-    private static final int STOP_AT_STEP = 5;
+    private static final int STOP_AT_STEP = 4;
 
     // Φτιάχνουμε poses με γωνίες σε ΜΟΙΡΕΣ (degrees) αντί για ακτίνια (radians)
     // Each pose is (x in inches, y in inches, heading in degrees).
@@ -63,9 +63,9 @@ public final class TrainingAuto extends OpMode {
     private final Pose turnPose = poses.of(25, 15, 180); // turn curve
     private final Pose cp1 = poses.of(22, 9.5, 0); // control point for curve
     private final Pose acrossPose = poses.of(32, 97, 90); // moving across the field to other hive, shoot2
-    private final Pose acrossPose2 = poses.of(44, 120, 0); // finish moving
-    private final Pose startPickupPose = poses.of(44, 125, 90); //begins to intake from flower
-    private final Pose pickupFlower1Pose = poses.of(44, 129, 90); //pickup flower 1
+    private final Pose acrossPose2 = poses.of(40, 108, 0); // finish moving
+    private final Pose startPickupPose = poses.of(40, 110, 90); //begins to intake from flower
+    private final Pose pickupFlower1Pose = poses.of(40, 112, 90); //pickup flower 1
     private final Pose acrossPose3 = poses.of(17, 146, 136); // moves to second flower
     private final Pose pickupFlower2Pose = poses.of(38, 19, 180);// pickup from Flower2
     private final Pose endPose = poses.of(57, 131, 136);
@@ -143,7 +143,7 @@ public final class TrainingAuto extends OpMode {
                     if (STOP_AT_STEP <= 1) { requestOpModeStop(); break; } // Σταματάει εδώ αν STOP_AT_STEP == 1
                     if (RUN_MECHANISMS) {
                         robot.intake.stop();
-                        robot.flower.deactivate();
+                        robot.flower.activate();
                         // Ετοιμάζουμε τον πυργίσκο (turret) και τον εκτοξευτή (shooter) εν κινήσει!
                         robot.turret.activate();
                         robot.turret.setPosition(0.5);
@@ -161,7 +161,7 @@ public final class TrainingAuto extends OpMode {
                 // Περιμένουμε: (1) να τελειώσει η διαδρομή ΚΑΙ (2) είτε να μην τρέχουν μηχανισμοί είτε ο shooter να είναι στις σωστές στροφές
                 if (!follower.following() && (!RUN_MECHANISMS || robot.shooter.isAtSpeed())) {
                     if (STOP_AT_STEP <= 2) { requestOpModeStop(); break; } // Σταματάει εδώ αν STOP_AT_STEP == 2
-                    if (RUN_MECHANISMS) robot.gate.activate(); // Άνοιξε το gate για να εκτοξεύσει
+                    if (RUN_MECHANISMS) {robot.gate.activate();robot.intake.intake(1);} // Άνοιξε το gate για να εκτοξεύσει
                     gateTimer.reset(); // Μηδένισε το χρονόμετρο για να μετρήσουμε 0.5 δευτερόλεπτα
                     follower.follow(moveAcross); // Ξεκίνα τη διαδρομή toLeave
                     pathState = 3; // Πήγαινε στο βήμα 3
@@ -172,6 +172,7 @@ public final class TrainingAuto extends OpMode {
                 // ΒΗΜΑ 3: Μετά από 0.5 δευτερόλεπτο, κλείσε gate/shooter και πήγαινε για παρκάρισμα
                 if (!follower.following() && (!RUN_MECHANISMS || gateTimer.seconds() >= 0.5)) {
                     if (RUN_MECHANISMS) {
+                        robot.intake.stop();
                         robot.gate.deactivate();
                         robot.shooter.stop();
                     }
@@ -184,26 +185,31 @@ public final class TrainingAuto extends OpMode {
             case 4:
                 if(!follower.following()) {
                     follower.follow(flowerStart1);
+                    pathState = 5;
                 }
                 break;
             case 5:
                 if(!follower.following()) {
                     follower.follow(flowerPickup1);
+                    pathState = 6;
                 }
                 break;
             case 6:
                 if(!follower.following()) {
                     follower.follow(moveAcross3);
+                    pathState = 7;
                 }
                 break;
             case 7:
                 if(!follower.following()) {
                     follower.follow(flowerPickup2);
+                    pathState = 8;
                 }
                 break;
             case 8:
                 if(!follower.following()) {
                     follower.follow(toEnd);
+                    pathState = 9;
                 }
                 break;
 //            case 4: // Finish when the parking path ends.

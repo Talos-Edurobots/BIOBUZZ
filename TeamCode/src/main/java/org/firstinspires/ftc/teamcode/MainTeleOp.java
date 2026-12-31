@@ -64,12 +64,18 @@ public class MainTeleOp extends OpMode {
             NextBindings.addMotor(client,"drivetrain.backRight","Back Right Motor",robot.drivetrain.backRight);
             client.addChannel(SignalChannel.number("shooter.supplyVoltage", "Shooter compensation voltage", "shooter", "voltage", "V", ChannelRole.MEASURED, CAPTURE_HZ, robot.shooter::getSupplyVoltage));
             client.addChannel(SignalChannel.flag("shooter.voltageValid", "Shooter voltage valid", "shooter", ChannelRole.STATUS, CAPTURE_HZ, robot.shooter::isVoltageValid));
+            client.addDevice("turret", "Turret", "turret", "servo");
             client.addChannel(SignalChannel.number("turret.targetPosition", "Turret target position", "turret", "position", "deg", ChannelRole.TARGET, CAPTURE_HZ, robot.turret::getTargetPosition));
             client.addChannel(SignalChannel.flag("turret.active", "Turret PWM active", "turret", ChannelRole.STATUS, CAPTURE_HZ, robot.turret::isActive));
+            client.addDevice("aiming", "Aiming", "aiming", "controller");
             client.addChannel(SignalChannel.number("aiming.targetDegrees", "Aiming target degrees", "aiming", "angle", "deg", ChannelRole.TARGET, CAPTURE_HZ, () -> target_degrees));
             client.addChannel(SignalChannel.flag("aiming.autoTracking", "Turret auto-tracking", "aiming", ChannelRole.STATUS, CAPTURE_HZ, () -> turret_auto_tracking));
+            client.addDevice("match", "Match State", "match", "state");
             client.addChannel(SignalChannel.flag("alliance.isRed", "Alliance is Red", "match", ChannelRole.STATUS, CAPTURE_HZ, () -> isRed));
-            client.addPose("localization", "Follower Pose", (StructuredRobotDataClient.PoseSupplier) robot.drivetrain.follower);
+            client.addPose("localization", "Follower Pose", () -> {
+                Pose pose = robot.drivetrain.follower.pose();
+                return StructuredRobotDataClient.PoseValue.of(pose.x(), pose.y(), pose.heading());
+            });
             pedroLogger = PedroFollowerLogger.attach(client, robot.drivetrain.follower);
 
             client.start();
