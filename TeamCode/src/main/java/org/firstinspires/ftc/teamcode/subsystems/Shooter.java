@@ -20,7 +20,7 @@ public class Shooter {
     public static final double VELOCITY_KV = 0.00243555778284;
     // Initial feedback gain, not a benchmark result. Tune on the robot in power/(rad/s).
     public static final double VELOCITY_KP = 0.01;
-    public static final double DEFAULT_TARGET_RPM = 3000.0;
+    public static final double DEFAULT_TARGET_RPM = 2500.0;
     public static final double MAX_TARGET_RPM = 6000.0;
     public static final double TARGET_STEP_RPM = 250.0;
     public static final double RAMP_RPM_PER_SECOND = 1500.0;
