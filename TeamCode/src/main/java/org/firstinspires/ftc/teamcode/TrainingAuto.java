@@ -63,12 +63,14 @@ public final class TrainingAuto extends OpMode {
     private final Pose turnPose = poses.of(25, 15, 180); // turn curve
     private final Pose cp1 = poses.of(22, 9.5, 0); // control point for curve
     private final Pose acrossPose = poses.of(32, 97, 90); // moving across the field to other hive, shoot2
-    private final Pose acrossPose2 = poses.of(40, 108, 0); // finish moving
-    private final Pose startPickupPose = poses.of(40, 110, 90); //begins to intake from flower
-    private final Pose pickupFlower1Pose = poses.of(40, 112, 90); //pickup flower 1
-    private final Pose acrossPose3 = poses.of(17, 146, 136); // moves to second flower
-    private final Pose pickupFlower2Pose = poses.of(38, 19, 180);// pickup from Flower2
-    private final Pose endPose = poses.of(57, 131, 136);
+    private final Pose acrossPose2 = poses.of(42, 108, 0); // finish moving
+    private final Pose startPickupPose = poses.of(46, 120, 90); //begins to intake from flower
+    private final Pose pickupFlower1Pose = poses.of(46, 128, 90); //pickup flower 1
+    private final Pose acrossPose3 = poses.of(17, 46, 136); // moves to second flower
+    private final Pose cp2 = poses.of(12, 105, 136); // control point for across curve
+
+    private final Pose pickupFlower2Pose = poses.of(15, 46, 180);// pickup from Flower2
+    private final Pose endPose = poses.of(38, 19, 136);
 
 
 
@@ -114,7 +116,7 @@ public final class TrainingAuto extends OpMode {
         moveAcross2 = line(acrossPose, acrossPose2).linear(acrossPose, acrossPose2); // finish moving across field, shoots
         flowerStart1 = line(acrossPose2, startPickupPose).linear(acrossPose2, startPickupPose); // begins to intake from flower
         flowerPickup1 = line(startPickupPose, pickupFlower1Pose).linear(startPickupPose, pickupFlower1Pose); // picks up from flower
-        moveAcross3 = line(pickupFlower1Pose, acrossPose3).linear(pickupFlower1Pose, acrossPose3); // moves across the field to flower2
+        moveAcross3 = curve(pickupFlower1Pose, cp2, acrossPose3).linear(pickupFlower1Pose, acrossPose3); // moves across the field to flower2
         flowerPickup2 = line(acrossPose3, pickupFlower2Pose).linear(acrossPose3, pickupFlower2Pose); // picks up from flower2
         toEnd = line(pickupFlower2Pose, endPose).linear(pickupFlower2Pose, endPose); // shoots2
 
@@ -129,7 +131,7 @@ public final class TrainingAuto extends OpMode {
             case 0: // ΒΗΜΑ 0: Άναψε το intake και ξεκίνα προς το σημείο συλλογής
                 if (RUN_MECHANISMS) {
                     robot.gate.deactivate(); // Κλείσε την πύλη (gate)
-                    robot.flower.activate(); // Ενεργοποίησε τον μηχανισμό flower
+                     // Ενεργοποίησε τον μηχανισμό flower
                     robot.intake.intake(1.0); // Βάλε το intake σε πλήρη ισχύ
                     // robot.crWheel.setPower(-1.0); // Optional inward wheel, as in Main TeleOp.
                 }
@@ -144,6 +146,7 @@ public final class TrainingAuto extends OpMode {
                     if (RUN_MECHANISMS) {
                         robot.intake.stop();
                         robot.flower.activate();
+
                         // Ετοιμάζουμε τον πυργίσκο (turret) και τον εκτοξευτή (shooter) εν κινήσει!
                         robot.turret.activate();
                         robot.turret.setPosition(0.5);
@@ -185,6 +188,7 @@ public final class TrainingAuto extends OpMode {
             case 4:
                 if(!follower.following()) {
                     follower.follow(flowerStart1);
+                    robot.flower.deactivate();
                     pathState = 5;
                 }
                 break;
